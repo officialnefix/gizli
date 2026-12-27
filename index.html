@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d16">
+  <meta name="description" content="Kişisel ders programı, odak sayacı ve günlük ilerleme paneli.">
+  <title>Studyflow — Kişisel Ders Alanın</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#090c14;--bg-soft:#0d1220;--surface:#111827;--surface-2:#151e2e;--surface-3:#1a2638;
+      --line:rgba(179,198,230,.10);--line-strong:rgba(179,198,230,.17);
+      --text:#edf2fb;--muted:#8d9bb2;--muted-2:#65738a;
+      --blue:#7c9cff;--cyan:#65d9e8;--violet:#a78bfa;--lime:#b8ed79;--orange:#ffb86b;--pink:#ff8eae;
+      --shadow:0 22px 70px rgba(0,0,0,.28);--radius:22px;--sidebar:252px;
+      --font:'DM Sans',system-ui,sans-serif;--display:'Manrope','DM Sans',system-ui,sans-serif;
+    }
+    [data-theme="light"]{
+      color-scheme:light;--bg:#f2f5fa;--bg-soft:#f8faff;--surface:#fff;--surface-2:#f0f4fb;--surface-3:#e8eef8;
+      --line:rgba(43,62,92,.09);--line-strong:rgba(43,62,92,.17);--text:#172338;--muted:#62718a;--muted-2:#8996aa;
+      --blue:#5578ef;--cyan:#249eae;--violet:#8061d8;--lime:#6b9d2d;--orange:#c77a2b;--pink:#cf5f83;
+      --shadow:0 18px 55px rgba(47,69,107,.10);
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:14px/1.55 var(--font);overflow-x:hidden;transition:background .25s,color .25s}
+    button,input,textarea{font:inherit}button{color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+    ::selection{background:rgba(124,156,255,.3)}
+    .ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 70% 0%,rgba(88,111,215,.13),transparent 34%),radial-gradient(ellipse at 0% 70%,rgba(65,190,190,.07),transparent 32%)}
+    .ambient:before,.ambient:after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.15}.ambient:before{width:340px;height:340px;right:4%;top:12%;background:#6155db}.ambient:after{width:250px;height:250px;left:12%;bottom:2%;background:#20a6ae}
+    [data-theme="light"] .ambient{background:radial-gradient(ellipse at 75% 0%,rgba(93,122,235,.11),transparent 36%),radial-gradient(ellipse at 0% 75%,rgba(60,174,180,.08),transparent 32%)}
+    .app-shell{min-height:100vh}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);padding:26px 17px 18px;background:color-mix(in srgb,var(--bg-soft) 88%,transparent);border-right:1px solid var(--line);backdrop-filter:blur(18px);display:flex;flex-direction:column;z-index:20}
+    .brand{display:flex;align-items:center;gap:12px;padding:2px 9px 30px}
+    .brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#91aaff,#7068dd 58%,#4ac6cb);display:grid;place-items:center;color:white;box-shadow:0 8px 25px rgba(104,123,236,.25)}
+    .brand-mark svg{width:22px;height:22px}.brand-name{font:800 16px/1 var(--display);letter-spacing:.13em}.brand-sub{font:600 9px/1.4 var(--font);color:var(--muted);letter-spacing:.18em;margin-top:6px}
+    .side-label{padding:0 11px;margin:8px 0 9px;color:var(--muted-2);font:700 10px var(--font);letter-spacing:.16em;text-transform:uppercase}
+    .nav-list{display:grid;gap:5px}
+    .nav-btn{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid transparent;background:transparent;color:var(--muted);padding:11px 12px;border-radius:13px;cursor:pointer;transition:.2s}
+    .nav-btn:hover{background:var(--surface-2);color:var(--text)}.nav-btn.active{background:linear-gradient(110deg,rgba(124,156,255,.17),rgba(124,156,255,.06));border-color:rgba(124,156,255,.17);color:var(--text)}
+    .nav-btn svg{width:18px;height:18px;opacity:.9}.nav-btn span{font-size:13px;font-weight:600}.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);margin-left:auto;opacity:0}.nav-btn.active .nav-dot{opacity:1}
+    .side-focus{margin-top:28px;padding:15px;border-radius:17px;border:1px solid var(--line);background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface-2) 75%,transparent));position:relative;overflow:hidden}
+    .side-focus:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-42px;top:-44px;background:rgba(124,156,255,.13);filter:blur(9px)}
+    .side-focus-head{font-size:11px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;align-items:center}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px rgba(184,237,121,.55)}
+    .side-focus strong{display:block;font:800 23px var(--display);letter-spacing:-.04em;margin:12px 0 3px}.side-focus p{margin:0;color:var(--muted);font-size:11px}
+    .side-bottom{margin-top:auto}.rule-mini{padding:14px 12px;border-top:1px solid var(--line);margin-top:18px}.rule-mini-label{color:var(--lime);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.rule-mini p{font-size:11px;color:var(--muted);line-height:1.65;margin:7px 0 0}.local-note{display:flex;align-items:center;gap:8px;padding:12px 10px;color:var(--muted-2);font-size:10px}.local-note svg{width:14px;height:14px;flex:none}
+    .main{margin-left:var(--sidebar);min-height:100vh;padding:26px clamp(22px,3.5vw,54px) 60px;max-width:1800px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:35px}.crumb{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px}.crumb b{color:var(--text);font-weight:600}.crumb-mark{width:7px;height:7px;border-radius:2px;background:var(--lime);transform:rotate(45deg)}
+    .top-actions{display:flex;align-items:center;gap:9px}.date-chip{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--surface);padding:8px 12px;border-radius:12px;color:var(--muted);font-size:11px}.date-chip svg{width:15px;height:15px;color:var(--blue)}
+    .icon-btn{width:37px;height:37px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;transition:.2s}.icon-btn:hover{border-color:var(--line-strong);transform:translateY(-1px)}.icon-btn svg{width:17px;height:17px;color:var(--muted)}
+    .view{display:none;animation:rise .32s ease both}.view.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:"";width:18px;height:1px;background:currentColor}
+    .page-title{font:800 clamp(27px,3.1vw,40px)/1.16 var(--display);letter-spacing:-.055em;margin:11px 0 7px}.page-sub{color:var(--muted);font-size:13px;margin:0}
+    .welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px}.day-stamp{text-align:right;flex:none}.day-stamp strong{display:block;font:700 15px var(--display)}.day-stamp span{color:var(--muted);font-size:11px}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(310px,.82fr);gap:17px;margin-bottom:18px}
+    .hero-card{position:relative;overflow:hidden;min-height:236px;border-radius:var(--radius);padding:27px 29px;background:linear-gradient(115deg,#202c52 0%,#252c55 48%,#183b4b 100%);box-shadow:0 20px 55px rgba(12,22,54,.25);color:#f7f9ff}
+    .hero-card:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-72px;top:-175px;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 25px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02),0 0 0 95px rgba(255,255,255,.015)}
+    .hero-card:after{content:"";position:absolute;right:13%;bottom:-88px;width:220px;height:170px;background:rgba(94,202,204,.2);filter:blur(55px);border-radius:50%}
+    .hero-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid rgba(255,255,255,.15);border-radius:99px;background:rgba(255,255,255,.07);font-size:10px;letter-spacing:.12em;font-weight:700;position:relative;z-index:1}.hero-kicker i{width:6px;height:6px;border-radius:50%;background:#c5f58a;box-shadow:0 0 10px #c5f58a}
+    .hero-card h2{position:relative;z-index:1;font:800 clamp(24px,2.6vw,34px)/1.17 var(--display);letter-spacing:-.05em;max-width:480px;margin:18px 0 9px}.hero-card p{position:relative;z-index:1;margin:0;color:rgba(240,245,255,.72);font-size:12px;max-width:420px;line-height:1.7}
+    .hero-bottom{display:flex;align-items:center;gap:16px;margin-top:22px;position:relative;z-index:1}.primary-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:12px;padding:11px 15px;background:var(--lime);color:#1b2a15;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(184,237,121,.15);transition:.2s}.primary-btn:hover{transform:translateY(-2px);filter:brightness(1.04)}.primary-btn svg{width:15px;height:15px}.hero-hint{font-size:10px;color:rgba(240,245,255,.64)}
+    .timer-card{position:relative;border:1px solid var(--line);background:linear-gradient(145deg,var(--surface),var(--surface-2));border-radius:var(--radius);padding:20px 22px;min-height:236px;box-shadow:var(--shadow);display:flex;flex-direction:column}.card-topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.card-label{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}.timer-status{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:30px;background:rgba(184,237,121,.1);color:var(--lime);font-size:9px;font-weight:700}.timer-status span{width:5px;height:5px;background:currentColor;border-radius:50%}
+    .timer-body{display:flex;align-items:center;justify-content:center;gap:24px;flex:1;padding:11px 0 3px}.timer-ring{position:relative;width:142px;height:142px;flex:none}.timer-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.timer-ring circle{fill:none;stroke-width:6}.timer-ring .track{stroke:var(--surface-3)}.timer-ring .progress{stroke:var(--blue);stroke-linecap:round;stroke-dasharray:364.4;stroke-dashoffset:0;transition:stroke-dashoffset .35s linear,stroke .2s}.timer-numbers{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.timer-numbers strong{font:800 30px/.95 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}.timer-numbers span{margin-top:8px;font-size:9px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+    .timer-info{min-width:0;max-width:170px}.timer-info .subject{font:700 14px/1.35 var(--display);margin:0 0 6px}.timer-info .detail{font-size:10px;color:var(--muted);line-height:1.65;margin:0}.timer-info .time-range{display:block;margin-top:9px;color:var(--blue);font:600 10px var(--font)}
+    .timer-controls{display:flex;align-items:center;gap:7px}.timer-controls .primary-btn{padding:9px 13px;font-size:11px}.timer-controls .icon-btn{width:34px;height:34px}.timer-footer{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:7px}.timer-footer small{font-size:9px;color:var(--muted-2)}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}.metric{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:15px 16px;min-width:0}.metric-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px}.metric-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--surface-2);color:var(--blue)}.metric-icon svg{width:15px;height:15px}.metric strong{display:block;font:800 22px var(--display);letter-spacing:-.04em;margin:8px 0 1px;font-variant-numeric:tabular-nums}.metric small{font-size:10px;color:var(--muted-2)}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:27px 0 13px}.section-head h3{font:800 17px var(--display);letter-spacing:-.035em;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.text-btn{border:0;background:transparent;color:var(--blue);font-size:11px;font-weight:700;cursor:pointer;padding:6px 0}.text-btn:hover{text-decoration:underline}
+    .progress-overview{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.75fr);gap:14px;margin-bottom:18px}.progress-card,.rules-card,.block-card,.note-card,.summary-card{border:1px solid var(--line);background:var(--surface);border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,.04)}
+    .progress-card{padding:17px 19px}.progress-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.progress-top strong{font:700 13px var(--display)}.progress-top span{font-size:10px;color:var(--muted)}.progress-track{height:8px;border-radius:20px;background:var(--surface-3);overflow:hidden;margin:16px 0 9px}.progress-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--lime));transition:width .35s}.progress-caption{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:10px}.rules-card{padding:16px 18px;display:flex;gap:12px;align-items:flex-start}.rules-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(184,237,121,.11);color:var(--lime);flex:none}.rules-icon svg{width:17px;height:17px}.rules-card strong{font:700 12px var(--display);display:block;margin:1px 0 4px}.rules-card p{font-size:10px;color:var(--muted);margin:0;line-height:1.6}
+    .block-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.block-card{padding:16px 17px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}.block-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}.block-head{display:flex;align-items:center;gap:11px}.subject-icon{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;font:800 17px var(--display);flex:none}.subject-icon.violet{background:rgba(167,139,250,.13);color:var(--violet)}.subject-icon.blue{background:rgba(124,156,255,.13);color:var(--blue)}.subject-icon.cyan{background:rgba(101,217,232,.12);color:var(--cyan)}.subject-icon.orange{background:rgba(255,184,107,.13);color:var(--orange)}
+    .block-title{min-width:0;flex:1}.block-title h4{font:800 14px var(--display);letter-spacing:-.02em;margin:0 0 3px}.block-title p{font-size:9px;letter-spacing:.12em;color:var(--muted);margin:0}.block-time{font:600 10px var(--font);color:var(--muted);white-space:nowrap}.block-progress{height:4px;background:var(--surface-3);border-radius:9px;overflow:hidden;margin:14px 0 11px}.block-progress i{display:block;height:100%;width:0;background:var(--block-color,var(--blue));border-radius:9px;transition:width .3s}
+    .block-foot{display:flex;align-items:center;justify-content:space-between;gap:9px}.block-foot span{font-size:10px;color:var(--muted)}.block-foot b{font:700 11px var(--display);color:var(--text)}.block-foot .block-open{border:0;background:transparent;color:var(--blue);font-size:10px;font-weight:700;cursor:pointer;padding:4px}
+    .schedule-layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px;align-items:start}.schedule-main{min-width:0}.schedule-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px}.schedule-intro .page-title{margin-bottom:6px}.schedule-aside{display:grid;gap:12px;position:sticky;top:18px}.summary-card{padding:17px}.summary-card h4{font:800 13px var(--display);margin:0 0 12px}.summary-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:10px;color:var(--muted)}.summary-line:last-child{border:0;padding-bottom:0}.summary-line b{color:var(--text);font-size:11px}
+    .goal-card{padding:15px 16px;border-radius:16px;background:linear-gradient(145deg,rgba(124,156,255,.13),rgba(101,217,232,.07));border:1px solid rgba(124,156,255,.16)}.goal-card label{font-size:10px;font-weight:700;color:var(--blue);letter-spacing:.1em;text-transform:uppercase}.goal-card p{font-size:10px;color:var(--muted);margin:5px 0 11px}.goal-card input{width:100%;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);padding:9px 10px;color:var(--text);font-size:11px}
+    .block-detail{border:1px solid var(--line);background:var(--surface);border-radius:19px;padding:17px 18px;margin-bottom:13px}.block-detail-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}.block-detail-header .subject-icon{width:42px;height:42px}.block-detail-header .block-title h4{font-size:16px}.block-detail-header .block-time{margin-left:auto}.goal-inline{margin:9px 0 13px;padding:10px 11px;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;display:flex;align-items:center;gap:10px}.goal-inline svg{width:15px;height:15px;color:var(--lime);flex:none}.goal-inline input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-size:11px}.goal-inline input::placeholder{color:var(--muted-2)}
+    .event-list{display:grid;gap:6px}.event-row{display:grid;grid-template-columns:83px 24px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;border:1px solid transparent;cursor:pointer;transition:.18s}.event-row:hover{background:var(--surface-2)}.event-row.selected{background:rgba(124,156,255,.08);border-color:rgba(124,156,255,.2)}.event-row.completed{opacity:.65}.event-time{font:600 10px var(--font);font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}.event-mark{width:22px;height:22px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:8px;color:var(--muted-2)}.event-mark svg{width:12px;height:12px}.event-row.focus .event-mark{border-radius:7px}.event-row.break .event-mark{border-radius:50%;color:var(--cyan)}.event-row.long .event-mark{color:var(--orange);background:rgba(255,184,107,.08)}.event-info{min-width:0}.event-info strong{display:block;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.event-info small{display:block;color:var(--muted);font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}.event-tag{font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);padding:4px 6px;border:1px solid var(--line);border-radius:7px;white-space:nowrap}.event-row.completed .event-info strong{text-decoration:line-through;text-decoration-color:var(--muted-2)}.event-row.completed .event-mark{background:var(--lime);border-color:var(--lime);color:#26341b}
+    .between-break{display:flex;align-items:center;gap:11px;padding:0 17px;margin:-2px 0 11px;color:var(--muted-2)}.between-break:before,.between-break:after{content:"";height:1px;background:var(--line);flex:1}.between-break span{font-size:9px;white-space:nowrap}.between-break b{color:var(--orange);font-weight:600}
+    .rules-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}.rule-card{padding:15px;border:1px solid var(--line);background:var(--surface);border-radius:16px}.rule-number{font:800 11px var(--display);color:var(--lime);letter-spacing:.1em}.rule-card h4{font:800 12px var(--display);margin:9px 0 5px}.rule-card p{margin:0;color:var(--muted);font-size:10px;line-height:1.65}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:21px 0}.stat-box{padding:18px;border:1px solid var(--line);background:var(--surface);border-radius:17px}.stat-box span{font-size:10px;color:var(--muted)}.stat-box strong{display:block;font:800 25px var(--display);margin-top:5px;letter-spacing:-.05em}.chart-card{padding:20px;border:1px solid var(--line);background:var(--surface);border-radius:18px}.chart-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.chart-title h3{font:800 14px var(--display);margin:0}.chart-title span{font-size:10px;color:var(--muted)}.week-chart{height:176px;display:flex;align-items:flex-end;justify-content:space-around;gap:12px;padding:20px 10px 0}.day-bar{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;flex:1;max-width:64px}.bar-track{height:125px;width:min(100%,34px);border-radius:9px;background:var(--surface-2);display:flex;align-items:flex-end;overflow:hidden}.bar-fill{width:100%;border-radius:9px;background:linear-gradient(180deg,var(--cyan),var(--blue));min-height:2px;transition:height .35s}.bar-day{font-size:9px;color:var(--muted)}.bar-value{font-size:9px;color:var(--muted-2);font-variant-numeric:tabular-nums}
+    .progress-lower{display:grid;grid-template-columns:1.1fr .9fr;gap:13px;margin-top:14px}.check-list{display:grid;gap:11px;margin-top:15px}.check-line{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--muted)}.check-line i{width:8px;height:8px;border-radius:3px;background:var(--blue)}.check-line b{margin-left:auto;color:var(--text);font-size:11px}
+    .notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:21px}.note-card{padding:18px}.note-card.full{grid-column:1/-1}.note-card label{display:flex;align-items:center;gap:8px;font:800 12px var(--display);margin-bottom:9px}.note-card label svg{width:15px;height:15px;color:var(--blue)}.note-card textarea{display:block;width:100%;min-height:116px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface-2);color:var(--text);font-size:11px;line-height:1.7}.note-card textarea::placeholder{color:var(--muted-2)}.save-hint{color:var(--muted-2);font-size:10px;margin:14px 0 0}
+    .empty-state{padding:22px;border-radius:14px;background:var(--surface-2);color:var(--muted);font-size:11px;text-align:center}
+    .toast{position:fixed;right:24px;bottom:24px;z-index:80;padding:12px 16px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--text);box-shadow:var(--shadow);border-radius:13px;font-size:11px;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translateY(0)}
+    .mobile-brand{display:none}
+    @media(max-width:1180px){:root{--sidebar:225px}.hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(290px,.9fr)}.timer-body{gap:12px}.timer-ring{width:126px;height:126px}.timer-numbers strong{font-size:27px}.schedule-layout{grid-template-columns:minmax(0,1fr) 255px}}
+    @media(max-width:980px){.sidebar{width:72px;padding:20px 10px}.brand{justify-content:center;padding:2px 0 25px}.brand-copy,.side-label,.nav-btn span,.nav-dot,.side-focus,.rule-mini,.local-note span{display:none}.nav-btn{justify-content:center;padding:12px 8px}.nav-btn svg{width:20px;height:20px}.main{margin-left:72px;padding-left:24px;padding-right:24px}.schedule-layout{grid-template-columns:minmax(0,1fr) 230px}.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr)}}
+    @media(max-width:760px){.main{padding:20px 17px 42px}.topbar{margin-bottom:25px}.crumb{display:none}.topbar:before{content:"STUDYFLOW";font:800 12px var(--display);letter-spacing:.15em}.date-chip{font-size:0;padding:9px}.date-chip svg{width:16px;height:16px}.hero-grid{grid-template-columns:1fr}.hero-card{min-height:215px}.timer-card{min-height:220px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.progress-overview{grid-template-columns:1fr}.block-grid{grid-template-columns:1fr}.schedule-layout{grid-template-columns:1fr}.schedule-aside{position:static;grid-template-columns:1fr 1fr}.schedule-aside .summary-card{grid-column:1/-1}.rules-grid{grid-template-columns:1fr}.progress-lower{grid-template-columns:1fr}.welcome{align-items:flex-start}.day-stamp{display:none}.notes-grid{grid-template-columns:1fr}.note-card.full{grid-column:auto}}
+    @media(max-width:500px){.sidebar{inset:auto 0 0;width:auto;height:67px;padding:7px 11px;background:color-mix(in srgb,var(--bg-soft) 94%,transparent);border-right:0;border-top:1px solid var(--line);backdrop-filter:blur(22px)}.brand,.side-focus,.side-bottom{display:none}.side-label{display:none}.nav-list{display:flex;justify-content:space-around;gap:4px;height:100%}.nav-btn{display:flex;flex-direction:column;justify-content:center;gap:3px;flex:1;padding:5px 2px;border-radius:10px}.nav-btn span{display:block;font-size:8px;line-height:1.1}.nav-btn svg{width:17px;height:17px}.nav-dot{display:none}.main{margin:0;padding:17px 14px 92px}.topbar{margin-bottom:25px}.topbar:before{font-size:11px}.top-actions{gap:6px}.icon-btn{width:34px;height:34px}.welcome{margin-bottom:19px}.page-title{font-size:29px}.page-sub{font-size:11px}.hero-card{padding:22px 20px;border-radius:19px}.hero-card h2{font-size:27px}.hero-card p{font-size:11px}.hero-bottom{gap:10px;flex-wrap:wrap}.primary-btn{padding:10px 12px}.hero-hint{font-size:9px}.timer-card{padding:17px;border-radius:19px}.timer-body{justify-content:space-around;gap:8px}.timer-ring{width:124px;height:124px}.timer-info{max-width:145px}.timer-info .subject{font-size:12px}.timer-info .detail{font-size:9px}.timer-numbers strong{font-size:26px}.metrics{gap:8px}.metric{padding:12px}.metric strong{font-size:20px}.metric-top{font-size:9px}.metric-icon{width:25px;height:25px}.section-head{margin-top:23px}.section-head h3{font-size:15px}.progress-card{padding:15px}.schedule-intro{display:block}.schedule-intro .page-title{font-size:28px}.schedule-aside{grid-template-columns:1fr}.schedule-aside .summary-card{grid-column:auto}.block-detail{padding:13px 10px}.block-detail-header{gap:9px}.block-detail-header .subject-icon{width:36px;height:36px}.block-detail-header .block-title h4{font-size:13px}.block-detail-header .block-time{font-size:9px}.event-row{grid-template-columns:69px 21px minmax(0,1fr);gap:7px;padding:8px 5px}.event-tag{display:none}.event-time{font-size:9px}.event-info strong{font-size:10px}.event-info small{font-size:8px}.event-mark{width:20px;height:20px}.rules-grid{gap:8px}.stats-grid{grid-template-columns:1fr 1fr;gap:8px}.stat-box{padding:13px}.stat-box:last-child{grid-column:1/-1}.chart-card{padding:15px}.week-chart{gap:5px;padding-left:0;padding-right:0}.bar-track{width:27px}.toast{right:12px;bottom:80px;left:12px;text-align:center}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 17.5 12 4l7 13.5M8 13h8M7 20h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="brand-copy"><div class="brand-name">STUDYFLOW</div><div class="brand-sub">YOUR PERSONAL SPACE</div></div>
+      </div>
+      <div class="side-label">ÇALIŞMA ALANIN</div>
+      <nav class="nav-list" aria-label="Ana menü">
+        <button class="nav-btn active" data-view="dashboard" aria-current="page"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="3" width="8" height="5" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="10" width="8" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.7"/></svg><span>Genel Bakış</span><i class="nav-dot"></i></button>
+        <button class="nav-btn" data-view="schedule"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4.5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 2.8v3.4M16.5 2.8v3.4M3.5 9h17M7.5 13h3M7.5 16.5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Ders Programı</span><i class="nav-dot"></i></button>
+        <button class="nav-btn" data-view="progress"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5M4 19h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m7 15 4-4 3 2 6-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 6h4v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>İlerlemem</span><i class="nav-dot"></i></button>
+        <button class="nav-btn" data-view="notes"><svg viewBox="0 0 24 24" fill="none"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v6h6M8 13h8M8 17h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Not Defterim</span><i class="nav-dot"></i></button>
+      </nav>
+      <div class="side-focus">
+        <div class="side-focus-head"><span>BUGÜNÜN RİTMİ</span><i class="live-dot"></i></div>
+        <strong>25 + 5</strong><p>Odaklan · kısa mola ver · devam et.</p>
+      </div>
+      <div class="side-bottom">
+        <div class="rule-mini"><div class="rule-mini-label">Küçük hatırlatma</div><p>Mükemmel olmak zorunda değilsin. Sadece sıradaki 25 dakikayı tamamla.</p></div>
+        <div class="local-note"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.6"/></svg><span>Notların bu tarayıcıda saklanır.</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb"><i class="crumb-mark"></i><span>Çalışma Alanı</span><span>/</span><b id="crumb-current">Genel Bakış</b></div>
+        <div class="top-actions">
+          <div class="date-chip"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M7 3v4M17 3v4M3 10h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="top-date">—</span></div>
+          <button class="icon-btn" id="export-btn" title="Verilerimi indir" aria-label="Verilerimi indir"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="icon-btn" id="theme-btn" title="Temayı değiştir" aria-label="Temayı değiştir"><svg id="theme-icon" viewBox="0 0 24 24" fill="none"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5a8.8 8.8 0 1 0 11.7 11.7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome">
+          <div><div class="eyebrow">YENİ BİR GÜN, YENİ BİR FIRSAT</div><h1 class="page-title" id="welcome-title">Bugün kendin için ilerle.</h1><p class="page-sub" id="welcome-sub">Planın hazır. Şimdi sadece ilk adıma odaklan.</p></div>
+          <div class="day-stamp"><strong id="full-date">—</strong><span>Her küçük adım sayılır.</span></div>
+        </div>
+
+        <div class="hero-grid">
+          <section class="hero-card">
+            <div class="hero-kicker"><i></i> BUGÜNÜN HEDEFİ · 260 DK ODAK</div>
+            <h2>Bir seferde sadece<br>bir adım.</h2>
+            <p>Bütün günü düşünme. Önündeki küçük hedefi tamamla, molanı ver ve bir sonraki adıma geç.</p>
+            <div class="hero-bottom"><button class="primary-btn" id="start-focus-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9 5.2a1 1 0 0 1 0 1.8l-9 5.2c-.7.4-1.6-.1-1.6-.9V5.8Z"/></svg> Odağa geç</button><span class="hero-hint">Küçük hedefini yaz, gerisini akışa bırak.</span></div>
+          </section>
+
+          <section class="timer-card" aria-label="Odak zamanlayıcısı">
+            <div class="card-topline"><span class="card-label">ODAK ZAMANLAYICISI</span><span class="timer-status" id="timer-status"><span></span> HAZIR</span></div>
+            <div class="timer-body">
+              <div class="timer-ring"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="track" cx="66" cy="66" r="58"/><circle class="progress" id="timer-progress" cx="66" cy="66" r="58"/></svg><div class="timer-numbers"><strong id="timer-display">25:00</strong><span id="timer-mode">ODAK SÜRESİ</span></div></div>
+              <div class="timer-info"><p class="subject" id="timer-subject">Konu / formül tekrarı</p><p class="detail" id="timer-detail">Tek bir alt başlık seç ve sadece ona odaklan.</p><span class="time-range" id="timer-range">09:00 — 09:25</span></div>
+            </div>
+            <div class="timer-footer"><div class="timer-controls"><button class="primary-btn" id="timer-toggle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9 5.2a1 1 0 0 1 0 1.8l-9 5.2c-.7.4-1.6-.1-1.6-.9V5.8Z"/></svg> Başlat</button><button class="icon-btn" id="timer-reset" title="Sıfırla" aria-label="Zamanlayıcıyı sıfırla"><svg viewBox="0 0 24 24" fill="none"><path d="M4 11a8 8 0 1 1 2.3 6M4 5v6h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="icon-btn" id="timer-next" title="Sonraki çalışma" aria-label="Sonraki çalışma"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5v14l11-7L5 5ZM19 5v14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><small id="timer-footnote">Hazır olduğunda başlat.</small></div>
+          </section>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><div class="metric-top"><span>Planlanan odak</span><i class="metric-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i></div><strong>4s 20dk</strong><small>Günün toplam çalışma süresi</small></div>
+          <div class="metric"><div class="metric-top"><span>Tamamlanan odak</span><i class="metric-icon" style="color:var(--lime)"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div><strong id="metric-done">0 / 11</strong><small id="metric-done-sub">Henüz ilk tikini atmadın.</small></div>
+          <div class="metric"><div class="metric-top"><span>Odaklanan süre</span><i class="metric-icon" style="color:var(--cyan)"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v9l6 3M5.6 5.6A9 9 0 1 0 19 5.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i></div><strong id="metric-minutes">0 dk</strong><small>İşaretlediğin odak blokları</small></div>
+          <div class="metric"><div class="metric-top"><span>Ders sayısı</span><i class="metric-icon" style="color:var(--orange)"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5ZM4 6h16" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></i></div><strong>04</strong><small>Bugünün çalışma başlığı</small></div>
+        </div>
+
+        <div class="progress-overview">
+          <div class="progress-card"><div class="progress-top"><strong>Günün ilerlemesi</strong><span id="progress-percent">%0 tamamlandı</span></div><div class="progress-track"><div class="progress-fill" id="main-progress"></div></div><div class="progress-caption"><span id="progress-caption-left">11 odak parçası seni bekliyor.</span><span>Hedef: 260 dk</span></div></div>
+          <div class="rules-card"><div class="rules-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 14 9l6 2-6 2-2 6-2-6-6-2 6-2 2-6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div><strong>Bugünün küçük kuralı</strong><p>Her bloğun başında defterine yalnızca o bloğun küçük hedefini yaz. Büyük hedefleri küçük adımlara böl.</p></div></div>
+        </div>
+
+        <div class="section-head"><div><h3>Bugünkü derslerin</h3><p>Programına göz at, sıradaki adımını seç.</p></div><button class="text-btn" data-go="schedule">Tüm programı gör ↗</button></div>
+        <div class="block-grid" id="dashboard-blocks"></div>
+      </section>
+
+      <section class="view" id="view-schedule">
+        <div class="schedule-intro"><div><div class="eyebrow">ZAMANINI SEN YÖNET</div><h1 class="page-title">Günlük ders programı</h1><p class="page-sub">Her parçayı sırayla tamamla. Mola vermek de programın bir parçası.</p></div></div>
+        <div class="schedule-layout"><div class="schedule-main" id="schedule-blocks"></div><aside class="schedule-aside">
+          <div class="summary-card"><h4>Günün özeti</h4><div class="summary-line"><span>İlk başlangıç</span><b>09:00</b></div><div class="summary-line"><span>Program bitişi</span><b>15:20</b></div><div class="summary-line"><span>Odak süresi</span><b>4 sa. 20 dk.</b></div><div class="summary-line"><span>Kısa molalar</span><b>7 × 5 dk.</b></div><div class="summary-line"><span>Uzun molalar</span><b>25 + 60 dk.</b></div></div>
+          <div class="goal-card"><label for="daily-goal">★ Günün ana hedefi</label><p>Bugün bitirdiğinde kendinle gurur duyacağın şey ne?</p><input id="daily-goal" maxlength="120" placeholder="Örn. AYT matematikte 15 soru..."></div>
+          <div class="summary-card"><h4>Çalışma prensibi</h4><div class="summary-line"><span>Odak</span><b>25 dakika</b></div><div class="summary-line"><span>Kısa mola</span><b>5 dakika</b></div><div class="summary-line"><span>Günün odağı</span><b>Tek küçük hedef</b></div><p style="color:var(--muted);font-size:10px;line-height:1.65;margin:11px 0 0">20 ve 30 dakikalık özel oturumlar da programındaki süreleriyle korunur.</p></div>
+        </aside></div>
+        <div class="section-head"><div><h3>Masanda dursun</h3><p>Gün boyunca kendine hatırlatacağın üç kural.</p></div></div>
+        <div class="rules-grid">
+          <article class="rule-card"><div class="rule-number">01 / DEVAM ET</div><h4>Sıkılınca kuralı</h4><p>20. dakikada sıkılırsan masadan kalkma. Yalnızca o 25 dakikalık bloğun sonuna kadar dayan; blok bitince 5 dakika mola ver.</p></article>
+          <article class="rule-card"><div class="rule-number">02 / DİKKATİNİ KORU</div><h4>Bilgisayar kuralı</h4><p>Kütüphane süresince bilgisayar kapalı/çantada kalır. Takılma ve serbest zamanını gün bittikten sonraya bırak.</p></article>
+          <article class="rule-card"><div class="rule-number">03 / KENDİNİ TAKDİR ET</div><h4>Gün sonu tik</h4><p>Her bloğun yanına tikini koy. Eksik kalan kutular için suçluluk duyma; nereden devam edeceğini gösterir.</p></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-progress">
+        <div class="eyebrow">İSTİKRARINI GÖR</div><h1 class="page-title">İlerlemen</h1><p class="page-sub">Küçük tamamlamalar zamanla büyük bir birikime dönüşür.</p>
+        <div class="stats-grid"><div class="stat-box"><span>Bugün tamamlanan odak</span><strong id="stats-count">0 / 11</strong></div><div class="stat-box"><span>Bugün çalıştığın süre</span><strong id="stats-minutes">0 dk</strong></div><div class="stat-box"><span>Günlük hedefe ulaşma</span><strong id="stats-percent">%0</strong></div></div>
+        <div class="chart-card"><div class="chart-title"><h3>Son 7 gün</h3><span>Takip edilen odak süresi</span></div><div class="week-chart" id="week-chart"></div></div>
+        <div class="progress-lower"><div class="chart-card"><div class="chart-title"><h3>Ders bazında ilerleme</h3><span>Bugün</span></div><div class="check-list" id="subject-progress"></div></div><div class="chart-card"><div class="chart-title"><h3>Bugünün dengesi</h3><span>Planlanan süre</span></div><div class="check-list"><div class="check-line"><i style="background:var(--blue)"></i><span>Odaklanma</span><b>260 dk</b></div><div class="check-line"><i style="background:var(--orange)"></i><span>Kısa molalar</span><b>35 dk</b></div><div class="check-line"><i style="background:var(--cyan)"></i><span>Uzun molalar</span><b>85 dk</b></div><div class="check-line"><i style="background:var(--violet)"></i><span>Toplam program</span><b>6 sa. 20 dk.</b></div></div></div></div>
+      </section>
+
+      <section class="view" id="view-notes">
+        <div class="eyebrow">AKLINDA KALANLAR</div><h1 class="page-title">Not defterin</h1><p class="page-sub">Öğrendiklerini, takıldığın noktaları ve yarına bırakacağın ilk adımı burada tut.</p>
+        <div class="notes-grid">
+          <article class="note-card"><label for="note-learned"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Bugün ne öğrendim?</label><textarea id="note-learned" placeholder="Önemli formüller, yeni öğrendiğin bilgiler..."></textarea></article>
+          <article class="note-card"><label for="note-hard"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Hangi konuda zorlandım?</label><textarea id="note-hard" placeholder="Yanlış yaptığın soru tipi, karıştırdığın kavram..."></textarea></article>
+          <article class="note-card full"><label for="note-tomorrow"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h11M4 17h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m17 15 3 2.5-3 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Yarın ilk ne yapacağım?</label><textarea id="note-tomorrow" placeholder="Yarın masaya oturduğunda hiç düşünmeden başlayacağın ilk küçük adım..."></textarea></article>
+        </div>
+        <p class="save-hint" id="save-hint">Notların otomatik olarak bu tarayıcıya kaydedilir.</p>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    'use strict';
+    const STORAGE_KEY = 'studyflow-personal-v1';
+    const TOTAL_FOCUS_MINUTES = 260;
+    const FOCUS_COUNT = 11;
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+    const pad = value => String(value).padStart(2, '0');
+    const timeLabel = minutes => `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
+    const dateKey = (date = new Date()) => `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`;
+    const dateText = new Intl.DateTimeFormat('tr-TR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    const shortDateText = new Intl.DateTimeFormat('tr-TR', { day:'numeric', month:'short' });
+
+    function makeEvent(id, start, duration, type, title, detail, blockId) {
+      return { id, start, duration, end:start+duration, type, title, detail, blockId };
+    }
+    function focus(id,start,duration,title,detail,blockId){return makeEvent(id,start,duration,'focus',title,detail,blockId)}
+    function pause(id,start,duration,type,title,detail,blockId=null){return makeEvent(id,start,duration,type,title,detail,blockId)}
+
+    const blocks = [
+      {id:'ayt',name:'AYT Matematik',tag:'TEKRAR + TEST',start:540,end:650,icon:'∑',tone:'violet',color:'var(--violet)',events:[
+        focus('ayt-1',540,25,'Konu / formül tekrarı','Tek bir alt başlık seç; formülleri ve çözümlü örnekleri gözden geçir.','ayt'),
+        pause('ayt-b1',565,5,'break','Kısa mola','Masadan kalk, esne; ekrana bakma.','ayt'),
+        focus('ayt-2',570,25,'Temel / orta seviye test','Seçtiğin konudan temel ve orta seviye sorular çöz.','ayt'),
+        pause('ayt-b2',595,5,'break','Kısa mola','Biraz yürü ve su iç.','ayt'),
+        focus('ayt-3',600,25,'Test + yanlış analizi','Teste devam et; yanlış ve boş soruların nedenini bul.','ayt'),
+        pause('ayt-b3',625,5,'break','Kısa mola','Gözlerini dinlendir.','ayt'),
+        focus('ayt-4',630,20,'Kapanış ve kısa not','1–2 soru tipi daha çöz; günün AYT Matematik notunu yaz.','ayt')
+      ],pauseAfter:pause('morning-rest',650,25,'long','Uzun mola','Su, kahve veya atıştırmalık al; gözlerini dinlendir. Bilgisayardan uzak kal.',null)},
+      {id:'tyt',name:'TYT Matematik',tag:'İŞLEM + PROBLEM',start:675,end:750,icon:'π',tone:'blue',color:'var(--blue)',events:[
+        focus('tyt-1',675,25,'İşlem / problem testi','Süre tutmadan veya sakin tempoda sorulara başla.','tyt'),
+        pause('tyt-b1',700,5,'break','Kısa mola','Kısa bir nefes arası ver.','tyt'),
+        focus('tyt-2',705,25,'Soru çözümüne devam','Aynı konu üzerinden çözüm pratiğini sürdür.','tyt'),
+        pause('tyt-b2',730,5,'break','Kısa mola','Son değerlendirme öncesi dinlen.','tyt'),
+        focus('tyt-3',735,15,'Yanlışlara bak ve not al','Yapamadığın soruları incele; kısa çözüm notu çıkar.','tyt')
+      ],pauseAfter:pause('lunch',750,60,'long','Öğle arası','Yemeğini ye ve tamamen dersten uzaklaş. Kendine zaman ayır.',null)},
+      {id:'paragraph',name:'Paragraf',tag:'OKUMA + ANALİZ',start:810,end:860,icon:'¶',tone:'cyan',color:'var(--cyan)',events:[
+        focus('par-1',810,25,'Paragraf soru bloğu','Her sorunun neden doğru veya yanlış olduğunu bir cümleyle fark et.','paragraph'),
+        pause('par-b1',835,5,'break','Kısa mola','Gözlerini dinlendir, biraz hareket et.','paragraph'),
+        focus('par-2',840,20,'İkinci paragraf + yanlış analizi','İkinci soru bloğunu çöz ve yanlışlarını incele.','paragraph')
+      ]},
+      {id:'literature',name:'Edebiyat',tag:'TEKRAR + TEST',start:860,end:920,icon:'✎',tone:'orange',color:'var(--orange)',events:[
+        focus('edebiyat-1',860,25,'Dönem / yazar / eser tekrarı','Önceden çıkardığın özet veya defterden tekrar yap.','literature'),
+        pause('edebiyat-b1',885,5,'break','Kısa mola','Kısa bir mola ver, son bloğa hazırlan.','literature'),
+        focus('edebiyat-2',890,30,'Test ve kavramları pekiştirme','İlgili başlıktan test çöz; karıştırdığın isim ve kavramları yaz.','literature')
+      ]}
+    ];
+    const allEvents = blocks.flatMap(block => [...block.events, ...(block.pauseAfter ? [block.pauseAfter] : [])]).sort((a,b)=>a.start-b.start);
+    const focusEvents = allEvents.filter(event => event.type === 'focus');
+    const eventById = new Map(allEvents.map(event => [event.id,event]));
+    const blockById = new Map(blocks.map(block => [block.id,block]));
+
+    const defaults = () => ({
+      day:dateKey(), done:[], goals:{}, dailyGoal:'', notes:{learned:'',hard:'',tomorrow:''},
+      history:{}, theme:'dark', activeId:null, timer:{remaining:null,running:false,endsAt:null}
+    });
+    let state = defaults();
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (raw && typeof raw === 'object') state = {...state,...raw,notes:{...defaults().notes,...(raw.notes||{})},goals:raw.goals||{},history:raw.history||{},done:Array.isArray(raw.done)?raw.done:[]};
+    } catch (error) { console.warn('Studyflow verileri okunamadı:', error); }
+
+    // Her yeni takvim gününde günlük tikleri ve notları yeni güne taşır; önceki günün odak süresini geçmişte tutar.
+    const todayKey = dateKey();
+    if (state.day !== todayKey) {
+      state.history[state.day] = focusEvents.filter(event => state.done.includes(event.id)).reduce((sum,event)=>sum+event.duration,0);
+      const savedTheme = state.theme;
+      state = {...defaults(),theme:savedTheme,history:state.history};
+    }
+    if (!state.activeId || !eventById.has(state.activeId)) {
+      const now = new Date(); const minute = now.getHours()*60+now.getMinutes();
+      const current = allEvents.find(event => minute >= event.start && minute < event.end);
+      state.activeId = current?.id || focusEvents.find(event => !state.done.includes(event.id))?.id || focusEvents[0].id;
+    }
+    if (state.timer.running && state.timer.endsAt) {
+      state.timer.remaining = Math.max(0,Math.ceil((state.timer.endsAt-Date.now())/1000));
+      if (state.timer.remaining === 0) { state.timer.running=false;state.timer.endsAt=null;state.done=[...new Set([...state.done,state.activeId])]; }
+    }
+
+    let ticker = null;
+    let toastTimer = null;
+    function save() {
+      try { localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); }
+      catch(error) { console.warn('Studyflow verileri kaydedilemedi:',error); }
+    }
+    function toast(message) {
+      const node=$('#toast');node.textContent=message;node.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove('show'),2600);
+    }
+    function eventDone(id){return state.done.includes(id)}
+    function completedFocusCount(){return focusEvents.filter(event=>eventDone(event.id)).length}
+    function completedFocusMinutes(){return focusEvents.filter(event=>eventDone(event.id)).reduce((sum,event)=>sum+event.duration,0)}
+    function percent(){return Math.round(completedFocusCount()/FOCUS_COUNT*100)}
+    function activeEvent(){return eventById.get(state.activeId)||focusEvents[0]}
+    function formatRange(event){return `${timeLabel(event.start)} — ${timeLabel(event.end)}`}
+    function iconSvg(name){
+      const icons={check:'<path d="m5 12 4.5 4.5L19 7"/>',play:'<path d="m8 5.8 10 5.2-10 5.2V5.8Z" fill="currentColor" stroke="none"/>',pause:'<path d="M8 5v14M16 5v14"/>',coffee:'<path d="M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8ZM17 10h1a2 2 0 1 1 0 4h-2M7 4v2M11 4v2"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5ZM4 6h16"/>'};
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]||icons.clock}</svg>`;
+    }
+
+    function renderDashboardBlocks(){
+      $('#dashboard-blocks').innerHTML=blocks.map(block=>{
+        const focus=block.events.filter(event=>event.type==='focus');
+        const done=focus.filter(event=>eventDone(event.id)).length;
+        const pct=Math.round(done/focus.length*100);
+        return `<article class="block-card" style="--block-color:${block.color}">
+          <div class="block-head"><div class="subject-icon ${block.tone}">${block.icon}</div><div class="block-title"><h4>${block.name}</h4><p>${block.tag}</p></div><span class="block-time">${timeLabel(block.start)}–${timeLabel(block.end)}</span></div>
+          <div class="block-progress"><i style="width:${pct}%"></i></div><div class="block-foot"><span><b>${done}/${focus.length}</b> odak parçası tamamlandı</span><button class="block-open" data-open-block="${block.id}">Programı aç ↗</button></div>
+        </article>`;
+      }).join('');
+    }
+    function eventRow(event){
+      const done=eventDone(event.id),selected=state.activeId===event.id;
+      const typeLabel=event.type==='focus'?'ODAK':event.type==='break'?'MOLA':'UZUN MOLA';
+      const mark=done?iconSvg('check'):event.type==='focus'?'<span style="font-size:8px">●</span>':event.type==='break'?iconSvg('coffee'):iconSvg('sun');
+      return `<div class="event-row ${event.type} ${done?'completed':''} ${selected?'selected':''}">
+        <span class="event-time">${formatRange(event)}</span><button class="event-mark" type="button" data-toggle-event="${event.id}" aria-label="${done?'Tamamlandı işaretini kaldır':'Tamamlandı olarak işaretle'}: ${event.title}" aria-pressed="${done}">${mark}</button>
+        <button class="event-info event-select" type="button" data-event-id="${event.id}" aria-pressed="${selected}" title="${event.title} — sayacı bu parçaya ayarla"><strong>${event.title}</strong><small>${event.detail}</small></button><span class="event-tag">${done?'TAMAM':typeLabel}</span>
+      </div>`;
+    }
+    function renderSchedule(){
+      $('#schedule-blocks').innerHTML=blocks.map((block,index)=>{
+        const focus=block.events.filter(event=>event.type==='focus');
+        const done=focus.filter(event=>eventDone(event.id)).length;
+        const events=block.events.map(eventRow).join('');
+        const pauseAfter=block.pauseAfter?`<div class="between-break"><span><b>${block.pauseAfter.duration} dk</b> · ${block.pauseAfter.title}</span></div>${eventRow(block.pauseAfter)}`:'';
+        return `<section class="block-detail" id="detail-${block.id}">
+          <div class="block-detail-header"><div class="subject-icon ${block.tone}">${block.icon}</div><div class="block-title"><h4>${block.name}</h4><p>${block.tag} · ${done}/${focus.length} TAMAMLANDI</p></div><span class="block-time">${timeLabel(block.start)} — ${timeLabel(block.end)}</span></div>
+          <div class="goal-inline">${iconSvg('check')}<input maxlength="100" data-goal="${block.id}" placeholder="Bu bloğun küçük hedefi (Örn. 15 soru çöz)" value="${escapeAttr(state.goals[block.id]||'')}"></div>
+          <div class="event-list">${events}</div>${pauseAfter}
+        </section>`;
+      }).join('');
+    }
+    function escapeAttr(value){return String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+
+    function renderProgress(){
+      const count=completedFocusCount(),minutes=completedFocusMinutes(),pct=percent();
+      $('#stats-count').textContent=`${count} / ${FOCUS_COUNT}`;$('#stats-minutes').textContent=`${minutes} dk`;$('#stats-percent').textContent=`%${pct}`;
+      const today=dateKey();
+      const days=[];
+      for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const key=dateKey(d);const val=key===today?minutes:(state.history[key]||0);days.push({key,label:new Intl.DateTimeFormat('tr-TR',{weekday:'short'}).format(d).replace('.',''),value:val,isToday:i===0});}
+      const max=Math.max(260,...days.map(day=>day.value));
+      $('#week-chart').innerHTML=days.map(day=>`<div class="day-bar"><span class="bar-value">${day.value?day.value+' dk':'—'}</span><div class="bar-track"><div class="bar-fill" style="height:${Math.max(day.value?3:0,day.value/max*100)}%;${day.isToday?'filter:saturate(1.25)':''}"></div></div><span class="bar-day" style="${day.isToday?'color:var(--text);font-weight:700':''}">${day.label}</span></div>`).join('');
+      $('#subject-progress').innerHTML=blocks.map(block=>{const focus=block.events.filter(event=>event.type==='focus');const done=focus.filter(event=>eventDone(event.id)).length;const mins=focus.filter(event=>eventDone(event.id)).reduce((s,e)=>s+e.duration,0);return `<div class="check-line"><i style="background:${block.color}"></i><span>${block.name}</span><b>${done}/${focus.length} · ${mins} dk</b></div>`}).join('');
+    }
+    function updateMetrics(){
+      const done=completedFocusCount(),minutes=completedFocusMinutes(),pct=percent();
+      $('#metric-done').textContent=`${done} / ${FOCUS_COUNT}`;$('#metric-done-sub').textContent=done===0?'İlk tikini atmaya hazırsın.':done===FOCUS_COUNT?'Bugünün tüm odakları tamamlandı!':`${FOCUS_COUNT-done} odak parçası kaldı.`;
+      $('#metric-minutes').textContent=`${minutes} dk`;$('#progress-percent').textContent=`%${pct} tamamlandı`;
+      $('#main-progress').style.width=`${pct}%`;$('#progress-caption-left').textContent=done===FOCUS_COUNT?'Harika iş. Bugünün planını tamamladın.':`${FOCUS_COUNT-done} odak parçası seni bekliyor.`;
+      $('#welcome-title').textContent=done===FOCUS_COUNT?'Bugün kendin için başardın.':'Bugün kendin için ilerle.';
+      $('#welcome-sub').textContent=done===FOCUS_COUNT?'Planındaki bütün odak parçalarını tamamladın. Emeğinin keyfini çıkar.':'Planın hazır. Şimdi sadece sıradaki küçük adıma odaklan.';
+      $('#start-focus-btn').innerHTML=done===FOCUS_COUNT?`${iconSvg('check')} Gün tamamlandı`:`${iconSvg('play')} Odağa geç`;
+      $('#start-focus-btn').disabled=done===FOCUS_COUNT;$('#start-focus-btn').style.opacity=done===FOCUS_COUNT?'.7':'1';
+    }
+    function updateClockLabels(){
+      const now=new Date();$('#top-date').textContent=new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'short'}).format(now);$('#full-date').textContent=dateText.format(now);$('#crumb-current').textContent=({dashboard:'Genel Bakış',schedule:'Ders Programı',progress:'İlerlemem',notes:'Not Defterim'})[currentView];
+    }
+
+    function setActive(id){
+      if(!eventById.has(id))return;
+      if(state.timer.running)pauseTimer(false);
+      state.activeId=id;const event=activeEvent();state.timer.remaining=event.duration*60;state.timer.running=false;state.timer.endsAt=null;save();renderTimer();renderSchedule();
+    }
+    function toggleEvent(id){
+      if(!eventById.has(id))return;
+      const wasDone=eventDone(id);
+      if(wasDone)state.done=state.done.filter(value=>value!==id);
+      else state.done=[...new Set([...state.done,id])];
+      if(id===state.activeId){
+        pauseTimer(false);
+        if(!wasDone)state.timer.remaining=0;
+        else state.timer.remaining=timerDuration();
+      }
+      save();renderAll();toast(wasDone?'Tamamlandı işareti kaldırıldı.':'Parça tamamlandı. Güzel ilerliyorsun!');
+    }
+    function timerDuration(){return activeEvent().duration*60}
+    function remainingSeconds(){
+      if(state.timer.running&&state.timer.endsAt)return Math.max(0,Math.ceil((state.timer.endsAt-Date.now())/1000));
+      return Number.isFinite(state.timer.remaining)?Math.max(0,state.timer.remaining):timerDuration();
+    }
+    function pauseTimer(shouldSave=true){
+      if(state.timer.running){state.timer.remaining=remainingSeconds();state.timer.running=false;state.timer.endsAt=null;clearInterval(ticker);ticker=null;if(shouldSave)save();renderTimer();}
+    }
+    function finishActive(){
+      const finished=activeEvent();state.done=[...new Set([...state.done,finished.id])];state.timer.running=false;state.timer.endsAt=null;state.timer.remaining=0;clearInterval(ticker);ticker=null;save();
+      const next=allEvents.find(event=>event.start>=finished.end&&!eventDone(event.id));
+      if(next){state.activeId=next.id;state.timer.remaining=next.duration*60;}
+      renderAll();toast(finished.type==='focus'?'Odak bloğu tamamlandı. Eline sağlık!':'Mola tamamlandı. Hazırsan devam edebilirsin.');
+    }
+    function startTimer(){
+      if(state.timer.running){pauseTimer();return;}
+      const event=activeEvent();
+      if(eventDone(event.id)){toast('Bu parçayı zaten tamamlamışsın. Sonraki parçaya geçebilirsin.');return;}
+      if(remainingSeconds()<=0)state.timer.remaining=timerDuration();
+      state.timer.running=true;state.timer.endsAt=Date.now()+remainingSeconds()*1000;save();
+      clearInterval(ticker);ticker=setInterval(()=>{
+        if(remainingSeconds()<=0){finishActive();return;}
+        renderTimer();
+      },250);
+      renderTimer();
+    }
+    function resetTimer(){pauseTimer(false);state.timer.remaining=timerDuration();state.timer.running=false;state.timer.endsAt=null;save();renderTimer();toast('Sayaç sıfırlandı.');}
+    function nextEvent(){
+      pauseTimer(false);const index=allEvents.findIndex(event=>event.id===state.activeId);let next=null;
+      for(let step=1;step<=allEvents.length;step++){const candidate=allEvents[(index+step+allEvents.length)%allEvents.length];if(!eventDone(candidate.id)){next=candidate;break;}}
+      if(!next){toast('Bütün program parçalarını tamamladın.');return;}
+      state.activeId=next.id;state.timer.remaining=next.duration*60;state.timer.running=false;state.timer.endsAt=null;save();renderTimer();renderSchedule();
+    }
+    function renderTimer(){
+      const event=activeEvent(),remaining=remainingSeconds(),mins=Math.floor(remaining/60),secs=remaining%60;
+      $('#timer-display').textContent=`${pad(mins)}:${pad(secs)}`;$('#timer-subject').textContent=event.title;$('#timer-detail').textContent=event.detail;$('#timer-range').textContent=formatRange(event);
+      $('#timer-mode').textContent=event.type==='focus'?'ODAK SÜRESİ':event.type==='break'?'KISA MOLA':'UZUN MOLA';
+      const done=eventDone(event.id);const label=done?'TAMAMLANDI':state.timer.running?'ÇALIŞIYOR':'HAZIR';$('#timer-status').innerHTML=`<span></span> ${label}`;
+      $('#timer-status').style.color=done?'var(--lime)':state.timer.running?'var(--cyan)':'var(--lime)';
+      $('#timer-toggle').innerHTML=state.timer.running?`${iconSvg('pause')} Duraklat`:`${iconSvg('play')} ${event.type==='focus'?'Başlat':'Molayı başlat'}`;
+      $('#timer-toggle').disabled=done;$('#timer-toggle').style.opacity=done?'.5':'1';
+      const ratio=remaining/(event.duration*60);const circle=$('#timer-progress');circle.style.strokeDashoffset=String(364.4*(1-Math.max(0,Math.min(1,ratio))));
+      circle.style.stroke=event.type==='focus'?'var(--blue)':event.type==='break'?'var(--cyan)':'var(--orange)';
+      $('#timer-footnote').textContent=state.timer.running?'Sayaç çalışıyor · odağını koru.':done?'Bu parça tamamlandı.':'Hazır olduğunda başlat.';
+    }
+
+    function renderAll(){updateMetrics();renderDashboardBlocks();renderSchedule();renderProgress();renderTimer();updateClockLabels();}
+    let currentView='dashboard';
+    function setView(view){
+      if(!['dashboard','schedule','progress','notes'].includes(view))return;
+      currentView=view;$$('.view').forEach(node=>node.classList.toggle('active',node.id===`view-${view}`));
+      $$('.nav-btn').forEach(button=>{const active=button.dataset.view===view;button.classList.toggle('active',active);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});
+      updateClockLabels();window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    // Menü ve gezinme
+    $$('.nav-btn').forEach(button=>button.addEventListener('click',()=>setView(button.dataset.view)));
+    $$('[data-go]').forEach(button=>button.addEventListener('click',()=>setView(button.dataset.go)));
+    $('#dashboard-blocks').addEventListener('click',event=>{const button=event.target.closest('[data-open-block]');if(!button)return;setView('schedule');setTimeout(()=>$('#detail-'+button.dataset.openBlock)?.scrollIntoView({behavior:'smooth',block:'start'}),80)});
+    $('#schedule-blocks').addEventListener('click',event=>{
+      const toggle=event.target.closest('[data-toggle-event]');
+      if(toggle){toggleEvent(toggle.dataset.toggleEvent);return;}
+      const row=event.target.closest('[data-event-id]');if(row)setActive(row.dataset.eventId);
+    });
+    $('#schedule-blocks').addEventListener('change',event=>{const input=event.target.closest('[data-goal]');if(!input)return;state.goals[input.dataset.goal]=input.value;save();toast('Blok hedefin kaydedildi.')});
+    $('#daily-goal').value=state.dailyGoal||'';$('#daily-goal').addEventListener('input',event=>{state.dailyGoal=event.target.value;save()});
+    const noteBindings=[['note-learned','learned'],['note-hard','hard'],['note-tomorrow','tomorrow']];
+    noteBindings.forEach(([id,key])=>{const input=$('#'+id);input.value=state.notes[key]||'';input.addEventListener('input',()=>{state.notes[key]=input.value;save();$('#save-hint').textContent='Kaydedildi · '+new Intl.DateTimeFormat('tr-TR',{hour:'2-digit',minute:'2-digit'}).format(new Date())})});
+
+    $('#timer-toggle').addEventListener('click',startTimer);$('#timer-reset').addEventListener('click',resetTimer);$('#timer-next').addEventListener('click',nextEvent);
+    $('#start-focus-btn').addEventListener('click',()=>{
+      const next=focusEvents.find(event=>!eventDone(event.id));
+      if(!next){toast('Bugünün bütün odakları tamamlandı. Harika iş!');return;}
+      if(state.activeId!==next.id)setActive(next.id);
+      setView('dashboard');startTimer();
+    });
+    $('#theme-btn').addEventListener('click',()=>{
+      state.theme=state.theme==='dark'?'light':'dark';document.body.dataset.theme=state.theme;
+      $('#theme-icon').innerHTML=state.theme==='dark'?'<path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5a8.8 8.8 0 1 0 11.7 11.7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>':'<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>';
+      save();
+    });
+    $('#export-btn').addEventListener('click',()=>{
+      const payload={exportedAt:new Date().toISOString(),description:'Studyflow kişisel ders programı yedeği',state};
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=`studyflow-yedek-${dateKey()}.json`;document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);toast('Yedek dosyan indirildi.');
+    });
+
+    document.body.dataset.theme=state.theme||'dark';
+    $('#theme-icon').innerHTML=state.theme==='light'?'<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>':'<path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5a8.8 8.8 0 1 0 11.7 11.7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>';
+    renderAll();save();
+    if(state.timer.running){
+      ticker=setInterval(()=>{if(remainingSeconds()<=0)finishActive();else renderTimer();},250);
+    }
+  })();
+  </script>
+</body>
+</html>
