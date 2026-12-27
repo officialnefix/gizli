@@ -4,976 +4,329 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090d18">
-<meta name="description" content="Kişisel ders çalışma alanı. Programını yönet, odaklan, ilerlemeni takip et.">
-<title>StudyFlow — Kişisel Çalışma Alanın</title>
+<meta name="theme-color" content="#f5f7fc">
+<meta name="description" content="Kişisel YKS çalışma alanı">
+<title>Rota — Kişisel YKS Çalışma Alanı</title>
 <style>
-:root{color-scheme:dark;--bg:#080c16;--bg2:#0c1220;--panel:#111a2b;--panel2:#151f33;--panel3:#1a2740;--line:rgba(160,181,220,.12);--line2:rgba(160,181,220,.2);--text:#edf3ff;--muted:#8f9db7;--soft:#bac6dc;--cyan:#64d9ee;--blue:#7798ff;--violet:#a68bff;--green:#57d6a0;--amber:#ffc978;--rose:#ff8f9d;--shadow:0 24px 70px rgba(0,0,0,.28);--radius:22px;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{color-scheme:light;--bg:#f4f6fb;--surface:#fff;--surface2:#f8f9fd;--line:#e5e9f1;--ink:#1b2438;--muted:#748097;--accent:#566fe5;--accent-soft:#edf0ff;--teal:#168c91;--green:#23835d;--green-soft:#eaf7f0;--amber:#a96d19;--amber-soft:#fff5e5;--red:#b64e5a;--red-soft:#fff0f1;--shadow:0 10px 28px rgba(29,44,77,.055);--r:17px;--font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-family:var(--font)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 78% -15%,rgba(105,125,255,.16),transparent 34%),radial-gradient(ellipse at 4% 34%,rgba(72,211,223,.07),transparent 30%),var(--bg);color:var(--text);font:14px/1.55 var(--sans);min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--font);min-height:100vh}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer;color:inherit}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-a{color:inherit;text-decoration:none}
-.app{min-height:100vh}
-.sidebar{position:fixed;inset:0 auto 0 0;width:252px;background:rgba(10,15,27,.88);border-right:1px solid var(--line);backdrop-filter:blur(20px);padding:26px 17px 18px;display:flex;flex-direction:column;z-index:20}
-.brand{display:flex;align-items:center;gap:12px;padding:0 10px 34px}
-.brand-mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,var(--cyan),var(--blue) 55%,var(--violet));display:grid;place-items:center;color:#08101c;box-shadow:0 8px 24px rgba(100,217,238,.2)}
-.brand-mark svg{width:22px;height:22px}
-.brand-name{font-size:16px;font-weight:800;letter-spacing:.13em}
-.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:1px}
-.nav-label{padding:0 12px 10px;color:#64728d;font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
-.nav{display:flex;align-items:center;gap:13px;width:100%;border:1px solid transparent;background:transparent;color:var(--muted);padding:11px 13px;border-radius:13px;text-align:left;margin:2px 0;transition:.2s}
-.nav:hover{background:rgba(255,255,255,.04);color:var(--text)}
-.nav.active{background:linear-gradient(100deg,rgba(100,217,238,.13),rgba(119,152,255,.09));border-color:rgba(100,217,238,.17);color:var(--text);box-shadow:inset 3px 0 0 var(--cyan)}
-.nav-icon{width:20px;text-align:center;font-size:17px}
-.nav small{margin-left:auto;color:var(--muted);font-size:10px}
-.side-bottom{margin-top:auto}
-.streak-card{padding:16px;border-radius:17px;background:linear-gradient(145deg,rgba(255,201,120,.12),rgba(255,143,157,.06));border:1px solid rgba(255,201,120,.14);margin:16px 3px}
-.streak-top{display:flex;align-items:center;justify-content:space-between}
-.streak-num{font-size:26px;font-weight:800;line-height:1.2}
-.streak-card p{margin:6px 0 0;color:var(--muted);font-size:11px}
-.side-foot{padding:8px 12px;color:#586680;font-size:10px;letter-spacing:.04em}
-.main{margin-left:252px;max-width:1600px;padding:25px clamp(22px,4vw,58px) 58px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:31px}
-.crumb{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px}
-.crumb b{color:var(--soft);font-weight:600}
-.top-actions{display:flex;align-items:center;gap:10px}
-.date-pill,.icon-btn,.user-pill{border:1px solid var(--line);background:rgba(17,26,43,.72);border-radius:12px;color:var(--soft);padding:9px 12px}
-.date-pill{font-size:12px}
-.icon-btn{width:39px;height:39px;display:grid;place-items:center;font-size:16px}
-.icon-btn:hover,.date-pill:hover{border-color:var(--line2);background:var(--panel2)}
-.user-pill{display:flex;gap:9px;align-items:center;padding:5px 11px 5px 5px;font-size:12px}
-.avatar{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#8be6e9,#8d9eff);color:#101a2b;font-weight:800}
-.page{display:none;animation:rise .35s ease}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hidden{display:none!important}
+body.dark{color-scheme:dark;--bg:#101522;--surface:#171f30;--surface2:#1c2639;--line:#293449;--ink:#eaf0fb;--muted:#9aa7bc;--accent:#9aa8ff;--accent-soft:#252e50;--green-soft:#1e382f;--amber-soft:#3a3021;--red-soft:#3b272e;--shadow:0 10px 30px rgba(0,0,0,.16)}
+.sidebar{position:fixed;inset:0 auto 0 0;width:242px;background:var(--surface);border-right:1px solid var(--line);padding:23px 15px;display:flex;flex-direction:column;z-index:10}
+.brand{display:flex;align-items:center;gap:11px;padding:3px 9px 29px}
+.logo{width:39px;height:39px;border-radius:13px;background:var(--ink);color:var(--surface);display:grid;place-items:center}
+.logo svg{width:24px;height:24px}
+.brand b{font-size:15px;letter-spacing:.12em}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.13em}
+.nav-label{font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--muted);padding:0 11px 9px}
+.nav{display:flex;align-items:center;gap:11px;width:100%;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--muted);padding:10px 11px;text-align:left;margin:2px 0;font-size:12px}
+.nav:hover{background:var(--surface2);color:var(--ink)}
+.nav.active{background:var(--accent-soft);color:var(--accent);font-weight:750;border-color:color-mix(in srgb,var(--accent) 18%,transparent)}
+.nav i{font-style:normal;width:19px;text-align:center;font-size:15px}
+.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:15px 9px 0;color:var(--muted);font-size:10px;line-height:1.7}
+.side-bottom b{color:var(--accent)}
+main{max-width:1540px;margin-left:242px;padding:23px clamp(18px,3.5vw,52px) 55px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:27px}
+.crumb{color:var(--muted);font-size:11px}
+.crumb b{color:var(--ink)}
+.top-actions{display:flex;align-items:center;gap:8px}
+.pill,.icon-btn{background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--muted);padding:8px 11px;font-size:11px}
+.icon-btn{width:36px;height:36px;display:grid;place-items:center;font-size:16px}
+.page{display:none;animation:in .2s ease}
 .page.active{display:block}
-@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
-.page-title{font-size:clamp(25px,3vw,36px);letter-spacing:-.045em;line-height:1.13;margin:8px 0 8px}
-.page-sub{margin:0;color:var(--muted);font-size:13px}
-.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:24px;flex-wrap:wrap}
-.head-note{color:var(--muted);font-size:12px}
-.card{background:linear-gradient(155deg,rgba(19,29,48,.96),rgba(14,22,37,.96));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 21px 0}
-.card-title{font-weight:750;font-size:14px;letter-spacing:-.01em}
-.card-kicker{font-size:10px;color:var(--muted);margin-top:3px}
-.link-btn{border:0;background:none;color:var(--cyan);font-size:11px;font-weight:700;padding:5px}
-.link-btn:hover{color:white}
-.btn{border:1px solid var(--line2);border-radius:12px;background:rgba(255,255,255,.045);padding:10px 15px;color:var(--soft);font-size:12px;font-weight:700;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn:hover{background:rgba(255,255,255,.09);border-color:rgba(100,217,238,.35);color:var(--text);transform:translateY(-1px)}
-.btn.primary{border:0;background:linear-gradient(110deg,#64d9ee,#8aa4ff);color:#07111f;box-shadow:0 8px 22px rgba(100,217,238,.14)}
-.btn.primary:hover{filter:brightness(1.08);color:#07111f}
-.btn.danger{color:var(--rose);border-color:rgba(255,143,157,.2)}
-.btn.small{padding:7px 10px;font-size:11px;border-radius:10px}
-.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(330px,.9fr);gap:18px;margin-bottom:18px}
-.welcome{padding:25px 26px;position:relative;overflow:hidden;min-height:210px;background:radial-gradient(circle at 90% 18%,rgba(100,217,238,.15),transparent 29%),linear-gradient(115deg,#151f34,#11192b 70%)}
-.welcome:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:1px solid rgba(100,217,238,.11);right:-64px;bottom:-155px;box-shadow:0 0 0 23px rgba(100,217,238,.025),0 0 0 48px rgba(119,152,255,.025)}
-.welcome h1{font-size:clamp(24px,3vw,34px);line-height:1.16;letter-spacing:-.05em;margin:12px 0 9px;max-width:560px}
-.welcome h1 span{background:linear-gradient(90deg,var(--cyan),#b5c0ff);background-clip:text;-webkit-background-clip:text;color:transparent}
-.welcome p{max-width:490px;color:var(--muted);margin:0 0 19px;font-size:12px}
-.welcome-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.tag{font-size:10px;color:var(--soft);padding:6px 9px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.035)}
-.tag b{color:var(--cyan)}
-.progress-card{padding:20px 21px;display:flex;flex-direction:column;justify-content:space-between}
-.progress-content{display:flex;align-items:center;gap:18px;padding:17px 0 12px}
-.ring{--p:0;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--cyan) calc(var(--p)*1%),rgba(255,255,255,.07) 0);position:relative}
-.ring:before{content:"";position:absolute;inset:8px;background:#121c2f;border-radius:50%}
-.ring-inner{position:relative;text-align:center}
-.ring-inner b{font-size:24px;line-height:1;display:block}
-.ring-inner span{font-size:9px;color:var(--muted)}
-.progress-copy strong{font-size:17px;display:block}
-.progress-copy p{font-size:11px;color:var(--muted);margin:4px 0 0}
-.progress-foot{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
-.progress-foot b{color:var(--soft)}
-.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}
-.stat-card{padding:15px 17px;display:flex;align-items:center;gap:13px}
-.stat-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:17px;background:rgba(100,217,238,.1);color:var(--cyan)}
-.stat-card:nth-child(2) .stat-icon{background:rgba(166,139,255,.12);color:var(--violet)}
-.stat-card:nth-child(3) .stat-icon{background:rgba(87,214,160,.11);color:var(--green)}
-.stat-card:nth-child(4) .stat-icon{background:rgba(255,201,120,.11);color:var(--amber)}
-.stat-value{font-size:20px;font-weight:800;line-height:1.1;letter-spacing:-.04em}
-.stat-label{font-size:10px;color:var(--muted);margin-top:4px}
-.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.85fr);gap:18px}
-.timer-card{padding:0 22px 21px;overflow:hidden;position:relative}
-.timer-card:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(119,152,255,.07);filter:blur(60px);top:60px;left:calc(50% - 110px);pointer-events:none}
-.timer-tabs{display:flex;gap:5px;padding:17px 0 0;position:relative}
-.tab-btn{border:0;border-radius:10px;background:transparent;color:var(--muted);padding:8px 12px;font-size:11px;font-weight:700}
-.tab-btn.active{background:rgba(100,217,238,.12);color:var(--cyan)}
-.timer-main{position:relative;display:flex;flex-direction:column;align-items:center;padding:12px 0 4px}
-.timer-ring{--p:100;width:190px;height:190px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from -90deg,var(--cyan) calc(var(--p)*1%),rgba(255,255,255,.07) 0);position:relative;box-shadow:0 0 45px rgba(100,217,238,.06)}
-.timer-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#1b2b42,#10192b 70%);border:1px solid rgba(255,255,255,.05)}
-.timer-center{position:relative;text-align:center}
-.timer-time{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
-.timer-mode{color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-top:9px}
-.timer-task{color:var(--soft);font-size:11px;margin:15px 0 12px;max-width:260px;text-align:center}
-.timer-controls{display:flex;align-items:center;gap:8px}
-.timer-controls .btn{min-width:104px}
-.timer-hint{font-size:10px;color:var(--muted);margin-top:13px;text-align:center}
-.timer-settings{display:flex;gap:12px;justify-content:center;margin-top:14px;color:var(--muted);font-size:10px}
-.timer-settings button{background:none;border:0;color:var(--cyan);padding:0}
-.next-card{padding-bottom:10px}
-.task-list{padding:12px 14px 5px}
-.task-row{display:grid;grid-template-columns:52px 10px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 7px;border-bottom:1px solid var(--line)}
-.task-row:last-child{border:0}
-.task-time{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
-.task-dot{width:8px;height:8px;border-radius:50%;background:var(--task-color,var(--cyan));box-shadow:0 0 12px var(--task-color,var(--cyan))}
-.task-name{font-size:12px;font-weight:700}
-.task-detail{font-size:10px;color:var(--muted);margin-top:2px}
-.task-check{width:23px;height:23px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:transparent;display:grid;place-items:center;font-size:12px}
-.task-check.done{background:rgba(87,214,160,.14);border-color:rgba(87,214,160,.35);color:var(--green)}
-.focus-banner{margin:16px 16px 5px;padding:12px 13px;border-radius:13px;background:rgba(100,217,238,.06);border:1px solid rgba(100,217,238,.12);display:flex;justify-content:space-between;align-items:center;gap:12px}
-.focus-banner strong{font-size:11px}
-.focus-banner span{font-size:10px;color:var(--muted)}
-.schedule-summary{display:flex;justify-content:space-between;align-items:center;padding:0 20px 15px;color:var(--muted);font-size:10px}
-.bar{height:5px;background:rgba(255,255,255,.07);border-radius:10px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:10px;transition:width .3s}
-.section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-.schedule-list{padding:10px 19px 18px}
-.schedule-item{display:grid;grid-template-columns:92px 13px minmax(0,1fr) auto;gap:13px;align-items:start;padding:15px 5px;border-bottom:1px solid var(--line);position:relative}
-.schedule-item:last-child{border:0}
-.schedule-time{font-size:11px;font-weight:700;color:var(--soft);font-variant-numeric:tabular-nums;padding-top:2px}
-.schedule-line{display:flex;justify-content:center;position:relative;min-height:45px}
-.schedule-line:after{content:"";position:absolute;top:12px;bottom:-24px;width:1px;background:var(--line2)}
-.schedule-item:last-child .schedule-line:after{display:none}
-.schedule-dot{width:9px;height:9px;border-radius:50%;background:var(--task-color,var(--cyan));margin-top:5px;z-index:1;box-shadow:0 0 0 4px rgba(255,255,255,.035)}
-.schedule-subject{font-size:12px;font-weight:750}
-.schedule-desc{font-size:10px;color:var(--muted);margin-top:3px}
-.schedule-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-.mini-chip{font-size:9px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
-.goal-input{max-width:310px;min-width:170px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--soft);border-radius:8px;padding:5px 8px;font-size:10px}
-.goal-input::placeholder{color:var(--muted)}
-.goal-input:focus{outline:1px solid rgba(100,217,238,.55);border-color:rgba(100,217,238,.35)}
-body.light .goal-input{background:rgba(44,64,100,.025);color:#43536e;border-color:rgba(44,64,100,.15)}
-.schedule-item.is-done .schedule-subject{text-decoration:line-through;color:#76859d}
-.schedule-item.is-now{background:linear-gradient(90deg,rgba(100,217,238,.07),transparent);border-radius:12px}
-.subject-card{padding:18px}
-.subject-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.subject-name{font-size:13px;font-weight:750}
-.subject-time{font-size:10px;color:var(--muted)}
-.subject-card .bar{margin:13px 0 8px}
-.subject-bottom{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
-.form-row{display:flex;gap:9px;flex-wrap:wrap}
-.field,textarea,select{width:100%;border:1px solid var(--line2);background:#0c1423;color:var(--text);border-radius:12px;padding:11px 13px;font-size:12px}
-.field::placeholder,textarea::placeholder{color:#62718b}
-.field:focus,textarea:focus,select:focus{border-color:rgba(100,217,238,.55);outline:none}
-.field-wrap{display:flex;flex-direction:column;gap:7px;min-width:0}
-.field-label{font-size:10px;color:var(--muted);font-weight:700}
-.input-row{display:flex;gap:8px}
-.input-row .field{flex:1;min-width:0}
-.question-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:17px 0}
-.question-stat{padding:15px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025)}
-.question-stat b{font-size:22px;display:block;line-height:1.1}
-.question-stat span{color:var(--muted);font-size:10px}
-.q-entry{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:10px}
-.q-entry:last-child{border:0}
-.q-entry strong{font-size:12px}
-.q-entry p{margin:3px 0 0;font-size:10px;color:var(--muted)}
-.q-tag{font-size:9px;border-radius:7px;padding:4px 7px;align-self:start;background:rgba(255,143,157,.1);color:var(--rose)}
-.q-tag.correct{background:rgba(87,214,160,.1);color:var(--green)}
-.notes-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:18px}
-.notes-editor{padding:18px}
-.notes-editor textarea{min-height:330px;resize:vertical;line-height:1.8;padding:17px}
-.notes-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
-.notes-hint{font-size:10px;color:var(--muted)}
-.prompt-card{padding:18px;margin-bottom:12px}
-.prompt-card h3{font-size:12px;margin:0 0 7px}
-.prompt-card p{font-size:10px;color:var(--muted);margin:0;line-height:1.7}
-.analytics-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:18px}
-.chart-card{padding:20px}
-.chart{height:190px;display:flex;align-items:end;gap:clamp(8px,2vw,20px);padding:17px 4px 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 45px,rgba(255,255,255,.035) 46px)}
-.chart-col{height:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:8px}
-.chart-value{font-size:9px;color:var(--muted)}
-.chart-track{height:145px;width:min(28px,70%);display:flex;align-items:end;background:rgba(255,255,255,.025);border-radius:9px 9px 3px 3px;overflow:hidden}
-.chart-fill{width:100%;min-height:2px;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,var(--cyan),#718cff);box-shadow:0 0 18px rgba(100,217,238,.12);transition:height .4s}
-.chart-day{font-size:9px;color:var(--muted)}
-.legend{display:flex;gap:14px;margin-top:14px;color:var(--muted);font-size:10px}
-.legend i{display:inline-block;width:7px;height:7px;border-radius:3px;background:var(--cyan);margin-right:5px}
-.insight-list{padding:8px 19px 18px}
-.insight{display:flex;gap:11px;padding:14px 0;border-bottom:1px solid var(--line)}
-.insight:last-child{border:0}
-.insight-icon{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(166,139,255,.1);color:var(--violet);flex:none}
-.insight strong{font-size:11px}
-.insight p{font-size:10px;color:var(--muted);margin:3px 0 0}
-.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.setting-card{padding:20px}
-.setting-card h3{font-size:13px;margin:0 0 5px}
-.setting-card>p{font-size:10px;color:var(--muted);margin:0 0 16px}
-.setting-line{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 0;border-top:1px solid var(--line)}
-.setting-line span{font-size:11px;color:var(--soft)}
-.setting-line small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
-.setting-line input[type=number]{width:66px}
-.toggle{appearance:none;width:39px;height:22px;border-radius:15px;background:#344058;position:relative;cursor:pointer;transition:.2s}
-.toggle:before{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:white;transition:.2s}
-.toggle:checked{background:var(--cyan)}
-.toggle:checked:before{left:20px;background:#0a1822}
-.empty{padding:25px;text-align:center;color:var(--muted);font-size:11px}
-.toast{position:fixed;right:25px;bottom:25px;z-index:60;padding:12px 16px;border-radius:13px;background:#17263a;border:1px solid rgba(100,217,238,.22);box-shadow:var(--shadow);font-size:12px;color:var(--text);opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s}
-.toast.show{opacity:1;transform:translateY(0)}
-.mobile-menu{display:none}
-.mobile-nav{display:none}
+@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:13px;flex-wrap:wrap;margin-bottom:20px}
+.eyebrow{color:var(--accent);font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.title{font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.045em;margin:7px 0 6px}
+.sub{font-size:12px;color:var(--muted);margin:0}
 .muted{color:var(--muted)}
-.hide{display:none!important}
-.inline-help{font-size:10px;color:var(--muted);line-height:1.65}
-.divider{height:1px;background:var(--line);margin:15px 0}
-
-body.light{color-scheme:light;background:radial-gradient(ellipse at 78% -15%,rgba(119,152,255,.13),transparent 34%),radial-gradient(ellipse at 4% 34%,rgba(72,190,205,.10),transparent 30%),#edf2fb;color:#172238;--line:rgba(44,64,100,.12);--line2:rgba(44,64,100,.2);--text:#172238;--muted:#687894;--soft:#43536e;--shadow:0 18px 48px rgba(42,61,94,.09)}
-body.light .sidebar{background:rgba(249,251,255,.9);border-color:var(--line)}
-body.light .nav{color:#687894}
-body.light .nav:hover{background:rgba(60,90,140,.06);color:#172238}
-body.light .nav.active{background:linear-gradient(100deg,rgba(45,170,190,.12),rgba(119,152,255,.10));color:#172238}
-body.light .date-pill,body.light .icon-btn,body.light .user-pill{background:rgba(255,255,255,.8);color:#43536e}
-body.light .card{background:linear-gradient(155deg,#fff,#f8faff);border-color:rgba(44,64,100,.12);box-shadow:var(--shadow)}
-body.light .welcome{background:radial-gradient(circle at 90% 18%,rgba(100,190,220,.17),transparent 29%),linear-gradient(115deg,#fff,#edf3ff 72%)}
-body.light .welcome:after{border-color:rgba(80,130,190,.13);box-shadow:0 0 0 23px rgba(80,130,190,.035),0 0 0 48px rgba(119,152,255,.03)}
-body.light .ring:before{background:#fff}
-body.light .timer-ring:before{background:radial-gradient(circle at 50% 35%,#fff,#edf3fb 78%)}
-body.light .timer-card:before{background:rgba(119,152,255,.12)}
-body.light .stat-icon{background:rgba(45,170,190,.1)}
-body.light .task-check{background:#fff;border-color:rgba(44,64,100,.22)}
-body.light .task-check.done{background:rgba(50,180,125,.12);border-color:rgba(50,180,125,.35)}
-body.light .focus-banner{background:rgba(45,170,190,.06);border-color:rgba(45,170,190,.18)}
-body.light .field,body.light textarea,body.light select{background:#f7f9fd;color:#172238;border-color:rgba(44,64,100,.2)}
-body.light .question-stat{background:rgba(44,64,100,.025);border-color:var(--line)}
-body.light .chart{background:repeating-linear-gradient(to bottom,transparent 0,transparent 45px,rgba(44,64,100,.055) 46px)}
-body.light .chart-track{background:rgba(44,64,100,.05)}
-body.light .mini-chip{border-color:rgba(44,64,100,.15)}
-body.light .tab-btn{color:#687894}
-body.light .tab-btn.active{background:rgba(45,170,190,.11);color:#167c91}
-body.light .streak-card{background:linear-gradient(145deg,rgba(255,201,120,.18),rgba(255,143,157,.08));border-color:rgba(210,150,65,.2)}
-body.light .toast{background:#fff;color:#172238;border-color:rgba(45,170,190,.22)}
-body.light .timer-task{color:#43536e}
-body.light .bar{background:rgba(44,64,100,.09)}
-body.light .schedule-item.is-now{background:linear-gradient(90deg,rgba(45,170,190,.08),transparent)}
-body.light .mobile-nav{background:rgba(249,251,255,.95);border-color:var(--line)}
-body.light .mobile-nav button{color:#687894}
-body.light .mobile-nav button.active{color:#167c91;background:rgba(45,170,190,.08)}
-body.light .btn{background:rgba(44,64,100,.035);color:#43536e;border-color:rgba(44,64,100,.18)}
-body.light .btn:hover{background:rgba(44,64,100,.07);color:#172238}
-body.light .btn.primary{background:linear-gradient(110deg,#5bcbdc,#91a8ff);color:#07111f}
-body.light .prompt-card{background:linear-gradient(155deg,#fff,#f8faff)}
-body.light .insight-icon{background:rgba(140,112,230,.1)}
-
-@media(max-width:1180px){
-.sidebar{width:220px}
-.main{margin-left:220px;padding-left:26px;padding-right:26px}
-.hero-grid{grid-template-columns:1fr}
-.progress-card{min-height:160px}
-.dashboard-grid{grid-template-columns:1fr 1fr}
-.stat-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:820px){
-.sidebar{display:none}
-.main{margin:0;padding:17px 16px 95px}
-.topbar{margin-bottom:25px}
-.mobile-menu{display:grid}
-.crumb{display:none}
-.mobile-nav{position:fixed;display:flex;bottom:0;left:0;right:0;z-index:40;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:rgba(8,12,22,.94);backdrop-filter:blur(18px);border-top:1px solid var(--line);justify-content:space-around}
-.mobile-nav button{border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;padding:4px 10px;border-radius:10px}
-.mobile-nav button span{font-size:17px}
-.mobile-nav button.active{color:var(--cyan);background:rgba(100,217,238,.08)}
-.dashboard-grid,.notes-layout,.analytics-grid{grid-template-columns:1fr}
-.section-grid{grid-template-columns:1fr}
-.settings-grid{grid-template-columns:1fr}
-.date-pill{display:none}
-.page-title{font-size:28px}
-}
-@media(max-width:520px){
-.main{padding:14px 12px 90px}
-.top-actions{gap:6px}
-.user-pill{font-size:0;padding:5px}
-.user-pill .avatar{width:30px;height:30px}
-.welcome{padding:22px 19px;min-height:205px}
-.progress-content{gap:13px}
-.ring{width:90px;height:90px}
-.ring-inner b{font-size:21px}
-.stat-grid{gap:8px}
-.stat-card{padding:12px 11px;gap:9px}
-.stat-icon{width:33px;height:33px}
-.stat-value{font-size:18px}
-.timer-card{padding:0 13px 18px}
-.timer-ring{width:174px;height:174px}
-.timer-time{font-size:37px}
-.task-row{grid-template-columns:47px 8px minmax(0,1fr) auto;gap:8px;padding:11px 2px}
-.schedule-item{grid-template-columns:75px 10px minmax(0,1fr) auto;gap:8px;padding:13px 0}
-.schedule-time{font-size:10px}
-.question-stats{grid-template-columns:repeat(2,1fr)}
-.page-head{margin-bottom:18px}
-.card{border-radius:18px}
-.card-head{padding:16px 16px 0}
-.schedule-list{padding:8px 13px 14px}
-}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 18px 0}
+.card-title{font-size:13px;font-weight:800}
+.caption{font-size:10px;color:var(--muted);margin-top:3px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);padding:9px 12px;font-size:11px;font-weight:700}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+.btn.soft{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.btn.danger{color:var(--red)}
+.btn.small{padding:6px 9px;font-size:10px}
+.field,select,textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);font-size:11px}
+.field::placeholder,textarea::placeholder{color:var(--muted)}
+textarea{resize:vertical;line-height:1.75}
+.label{font-size:10px;color:var(--muted);font-weight:700}
+.field-wrap{display:grid;gap:6px}
+.grid{display:grid;gap:14px}
+.hero-grid{grid-template-columns:1.2fr .8fr;margin-bottom:14px}
+.welcome{padding:23px 25px;min-height:175px;overflow:hidden;position:relative;background:linear-gradient(115deg,var(--surface),var(--accent-soft))}
+.welcome:after{content:"";position:absolute;width:190px;height:190px;border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);border-radius:50%;right:-75px;top:-105px;box-shadow:0 0 0 22px color-mix(in srgb,var(--accent) 4%,transparent),0 0 0 45px color-mix(in srgb,var(--accent) 3%,transparent)}
+.welcome h1{font-size:clamp(24px,3vw,32px);line-height:1.18;letter-spacing:-.045em;margin:10px 0 7px}
+.welcome h1 span{color:var(--accent)}
+.welcome p{font-size:11px;color:var(--muted);max-width:470px;margin:0 0 13px}
+.tag{display:inline-flex;padding:5px 8px;border:1px solid var(--line);border-radius:30px;background:var(--surface);font-size:9px;color:var(--muted)}
+.progress-card{padding:17px 19px;display:flex;flex-direction:column;justify-content:space-between}
+.ring-row{display:flex;align-items:center;gap:15px;padding:15px 0}
+.ring{--p:0;width:91px;height:91px;flex:none;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface2) 0);display:grid;place-items:center;position:relative}
+.ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--surface)}
+.ring-in{position:relative;text-align:center}
+.ring-in b{display:block;font-size:22px;line-height:1.1}
+.ring-in span{font-size:8px;color:var(--muted)}
+.progress-copy b{font-size:14px}
+.progress-copy p{font-size:10px;color:var(--muted);margin:4px 0}
+.progress-bottom{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font-size:9px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}
+.stat{padding:13px 15px;display:flex;align-items:center;gap:10px}
+.stat-ico{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.stat-value{font-size:19px;font-weight:800;line-height:1.15}
+.stat-label{font-size:9px;color:var(--muted);margin-top:4px}
+.dash-grid{grid-template-columns:1.05fr .95fr}
+.timer-card{padding:0 18px 17px}
+.tabs{display:flex;gap:4px;padding:13px 0 8px;flex-wrap:wrap}
+.tab{border:0;background:transparent;color:var(--muted);border-radius:8px;padding:7px 10px;font-size:10px;font-weight:700}
+.tab.active{background:var(--accent-soft);color:var(--accent)}
+.timer-wrap{display:grid;justify-items:center;padding:9px 0 2px}
+.timer-ring{--p:100;width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface2) 0);display:grid;place-items:center;position:relative}
+.timer-ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--surface);border:1px solid var(--line)}
+.timer-center{position:relative;text-align:center}
+.timer-time{font-size:39px;font-weight:800;letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums}
+.timer-mode{font-size:9px;color:var(--muted);margin-top:7px;letter-spacing:.1em}
+.timer-task{font-size:11px;font-weight:750;margin:11px 0 2px}
+.timer-goal{font-size:10px;color:var(--muted);margin-bottom:11px;text-align:center;max-width:300px}
+.timer-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.tip{font-size:9px;color:var(--muted);text-align:center;margin:11px auto 0;max-width:340px}
+.timer-setting{font-size:9px;color:var(--muted);text-align:center;margin-top:7px}
+.next-list{padding:9px 15px 3px}
+.next-row{display:grid;grid-template-columns:43px 8px 1fr auto;gap:8px;align-items:center;padding:10px 1px;border-bottom:1px solid var(--line)}
+.next-row:last-child{border:0}
+.next-time{font-size:9px;color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--c,var(--accent))}
+.next-name{font-size:10px;font-weight:750}
+.next-desc{font-size:9px;color:var(--muted);margin-top:2px}
+.check{width:22px;height:22px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:transparent;font-size:12px;padding:0}
+.check.done{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+.bar{height:6px;border-radius:20px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:20px}
+.next-foot{padding:10px 15px 14px}
+.next-foot-top{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-bottom:6px}
+.awareness{padding:14px 17px}
+.awareness-line{display:flex;justify-content:space-between;align-items:center}
+.awareness-num{font-size:23px;font-weight:800}
+.awareness p{font-size:10px;color:var(--muted);margin:3px 0 10px}
+.group-list{display:grid;gap:13px}
+.group{overflow:hidden}
+.group-head{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;border-bottom:1px solid var(--line)}
+.group-head b{font-size:12px}
+.group-head small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.items{padding:3px 16px}
+.item{display:grid;grid-template-columns:82px 10px minmax(0,1fr) auto;align-items:start;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line);border-radius:8px;cursor:pointer}
+.item:last-child{border:0}
+.item:hover{background:var(--surface2)}
+.item.selected{background:var(--accent-soft)}
+.item-time{font-size:10px;font-weight:750;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+.item-node{width:8px;height:8px;border-radius:50%;background:var(--c,var(--accent));margin-top:5px}
+.item-title{font-size:11px;font-weight:750}
+.item-desc{font-size:9px;color:var(--muted);margin-top:3px;line-height:1.6}
+.item-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.goal-input{max-width:250px;min-width:130px;padding:5px 7px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:7px;font-size:9px}
+.item.done .item-title{text-decoration:line-through;color:var(--muted)}
+.block-card{padding:17px;margin-bottom:14px}
+.block-grid{display:grid;grid-template-columns:1fr minmax(190px,.75fr);gap:14px;align-items:end}
+.mini-stat-grid{grid-template-columns:repeat(4,1fr);margin:14px 0}
+.mini-stat{padding:12px;border:1px solid var(--line);border-radius:12px}
+.mini-stat b{font-size:19px;display:block}
+.mini-stat span{font-size:9px;color:var(--muted)}
+.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+.form-card{padding:17px}
+.form-stack{display:grid;gap:10px}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.record-list{padding:8px 17px 14px}
+.record{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:11px 0}
+.record:last-child{border:0}
+.record b{font-size:10px}
+.record p{font-size:9px;color:var(--muted);margin:3px 0 0}
+.record-actions{display:flex;align-items:center;gap:5px;flex:none}
+.resolved b{text-decoration:line-through;color:var(--muted)}
+.notes-grid{grid-template-columns:1.2fr .8fr}
+.note-box{padding:16px;margin-bottom:10px}
+.note-box h3{font-size:11px;margin:5px 0}
+.note-box p{font-size:9px;color:var(--muted);margin:0;line-height:1.7}
+.notes-area{min-height:330px}
+.analysis-grid{grid-template-columns:1.2fr .8fr}
+.chart-card{padding:17px}
+.chart{height:190px;display:flex;align-items:end;gap:12px;margin-top:12px;padding:8px 2px 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 44px,var(--line) 45px)}
+.chart-col{height:100%;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:6px}
+.chart-value,.chart-day{font-size:8px;color:var(--muted)}
+.chart-track{height:142px;width:min(25px,75%);background:var(--surface2);border-radius:7px 7px 2px 2px;display:flex;align-items:end;position:relative}
+.chart-fill{width:100%;background:var(--accent);border-radius:7px 7px 2px 2px}
+.goal-line{position:absolute;left:-5px;right:-5px;border-top:1px dashed var(--amber);z-index:1}
+.legend{font-size:9px;color:var(--muted);margin-top:11px}
+.legend i{display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:3px;margin-right:5px}
+.insights{padding:5px 17px 13px}
+.insight{display:flex;gap:9px;padding:11px 0;border-bottom:1px solid var(--line)}
+.insight:last-child{border:0}
+.insight-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:var(--accent-soft);color:var(--accent);flex:none}
+.insight b{font-size:10px}
+.insight p{font-size:9px;color:var(--muted);margin:3px 0 0}
+.subject-list{padding:7px 17px 15px}
+.subject-row{padding:9px 0}
+.subject-row-top{display:flex;justify-content:space-between;font-size:10px;margin-bottom:6px}
+.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.setting-card{padding:17px}
+.setting-card h3{font-size:12px;margin:0 0 4px}
+.setting-card>p{font-size:9px;color:var(--muted);margin:0 0 12px}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.setting-row span{font-size:10px;color:var(--muted)}
+.setting-row small{display:block;font-size:9px;color:var(--muted);margin-top:2px}
+.setting-number{width:67px;padding:7px}
+.toggle{appearance:none;width:36px;height:20px;border-radius:20px;background:var(--line);position:relative;cursor:pointer;flex:none}
+.toggle:before{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.18s}
+.toggle:checked{background:var(--accent)}
+.toggle:checked:before{left:19px}
+.hint{font-size:9px;color:var(--muted);line-height:1.7}
+.security{padding:11px 12px;border-radius:10px;background:var(--amber-soft);color:var(--amber);font-size:9px;line-height:1.6}
+.empty{padding:22px 10px;text-align:center;color:var(--muted);font-size:10px}
+.toast{position:fixed;right:20px;bottom:20px;z-index:80;background:var(--ink);color:var(--surface);padding:11px 14px;border-radius:11px;font-size:11px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.mobile-nav{display:none}
+@media(max-width:1100px){.sidebar{width:215px}main{margin-left:215px;padding-left:22px;padding-right:22px}.hero-grid{grid-template-columns:1fr}.dash-grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:780px){.sidebar{display:none}main{margin:0;padding:15px 13px 88px}.topbar{margin-bottom:21px}.crumb{display:none}.mobile-nav{position:fixed;display:flex;z-index:40;inset:auto 0 0;background:var(--surface);border-top:1px solid var(--line);padding:7px 3px calc(7px + env(safe-area-inset-bottom));justify-content:space-around}.mobile-nav button{border:0;background:transparent;color:var(--muted);border-radius:8px;padding:4px 7px;font-size:8px;display:flex;flex-direction:column;align-items:center;gap:3px}.mobile-nav button i{font-style:normal;font-size:16px}.mobile-nav button.active{background:var(--accent-soft);color:var(--accent)}.dash-grid,.notes-grid,.analysis-grid,.settings-grid{grid-template-columns:1fr}.date-pill{display:none}}
+@media(max-width:510px){.stats{gap:8px}.stat{padding:11px 9px;gap:7px}.stat-ico{width:29px;height:29px}.stat-value{font-size:17px}.welcome{padding:19px;min-height:180px}.timer-ring{width:158px;height:158px}.timer-time{font-size:35px}.item{grid-template-columns:72px 8px minmax(0,1fr) auto;gap:7px}.block-grid{grid-template-columns:1fr}.mini-stat-grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.three-col{gap:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="app">
+<div class="shell">
 <aside class="sidebar">
-<div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.7"/><path d="M3.5 12h17M12 3.3c2.4 2.5 3.5 5.4 3.5 8.7s-1.1 6.2-3.5 8.7M12 3.3C9.6 5.8 8.5 8.7 8.5 12s1.1 6.2 3.5 8.7"/></svg></div><div><div class="brand-name">STUDYFLOW</div><div class="brand-sub">YOUR STUDY SPACE</div></div></div>
-<div class="nav-label">ÇALIŞMA ALANI</div>
-<button class="nav active" data-page="home"><span class="nav-icon">⌂</span>Genel Bakış</button>
-<button class="nav" data-page="schedule"><span class="nav-icon">▦</span>Ders Programı</button>
-<button class="nav" data-page="questions"><span class="nav-icon">✎</span>Soru & Yanlış Defteri</button>
-<button class="nav" data-page="notes"><span class="nav-icon">▤</span>Not Defteri</button>
-<button class="nav" data-page="analytics"><span class="nav-icon">◷</span>İlerleme Analizi</button>
-<div class="side-bottom">
-<div class="nav-label">KİŞİSEL</div>
-<button class="nav" data-page="settings"><span class="nav-icon">⚙</span>Ayarlar & Yedekleme</button>
-<div class="streak-card"><div class="streak-top"><span class="eyebrow" style="color:var(--amber)">İSTİKRAR</span><span>✦</span></div><div class="streak-num"><span id="streakNum">0</span> gün</div><p>Bugün küçük bir adım daha at.</p></div>
-<div class="side-foot">KENDİ TEMPO'N. KENDİ YOLUN.</div>
-</div>
+ <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5 10.2 5l3.1 7.1 1.8-4.2L20 19.5M7 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>ROTA</b><small>KİŞİSEL ÇALIŞMA ALANI</small></div></div>
+ <div class="nav-label">ÇALIŞMA ALANI</div>
+ <button class="nav active" data-page="home"><i>⌂</i>Genel Bakış</button>
+ <button class="nav" data-page="schedule"><i>▦</i>Ders Programı</button>
+ <button class="nav" data-page="questions"><i>✎</i>Soru & Yanlış Defteri</button>
+ <button class="nav" data-page="notes"><i>▤</i>Not Defteri</button>
+ <button class="nav" data-page="analytics"><i>◷</i>İlerleme Analizi</button>
+ <div style="margin-top:auto"><div class="nav-label">KİŞİSEL</div><button class="nav" data-page="settings"><i>⚙</i>Ayarlar & Yedekleme</button><div class="side-bottom">Küçük adımlar, düzenli tekrar.<br><b>Kendi temponda ilerle.</b></div></div>
 </aside>
-<main class="main">
-<header class="topbar">
-<div class="crumb"><span>STUDYFLOW</span><span>／</span><b id="crumbName">Genel Bakış</b></div>
-<div class="top-actions">
-<button class="icon-btn mobile-menu" id="quickHome" aria-label="Ana sayfa">⌂</button>
-<div class="date-pill" id="datePill">Bugün</div>
-<button class="icon-btn" id="themeBtn" title="Görünümü değiştir" aria-label="Görünümü değiştir">☼</button>
-<div class="user-pill"><div class="avatar">S</div><span>Benim çalışma alanım</span></div>
-</div>
-</header>
-
-<section class="page active" id="page-home">
-<div class="hero-grid">
-<div class="card welcome"><div class="eyebrow" id="welcomeEyebrow">BUGÜNÜN PLANI</div><h1 id="welcomeTitle">Bugün kendin için<br><span>bir adım daha at.</span></h1><p>Her büyük hedef, tamamlanan küçük blokların toplamıdır. Mükemmel olmaya değil, devam etmeye odaklan.</p><div class="welcome-meta"><span class="tag">✦ <b>25 / 5</b> odak sistemi</span><span class="tag">4 ders · 1 günlük plan</span></div></div>
-<div class="card progress-card"><div class="card-head" style="padding:0"><div><div class="card-title">Günün ilerlemesi</div><div class="card-kicker">Tamamladığın çalışma parçaları</div></div><span class="eyebrow" id="progressLabel">BAŞLANGIÇ</span></div><div class="progress-content"><div class="ring" id="dayRing" style="--p:0"><div class="ring-inner"><b id="dayPercent">0%</b><span>TAMAMLANDI</span></div></div><div class="progress-copy"><strong id="taskProgressText">0 / 11 parça</strong><p id="progressMessage">İlk tikini at, ritmini yakala.</p></div></div><div class="progress-foot"><span>Bugünkü program</span><b id="progressFoot">0 / 260 dk planlı</b></div></div>
-</div>
-<div class="stat-grid">
-<div class="card stat-card"><div class="stat-icon">◷</div><div><div class="stat-value" id="statFocus">0 dk</div><div class="stat-label">Gerçek odak süresi</div></div></div>
-<div class="card stat-card"><div class="stat-icon">✎</div><div><div class="stat-value" id="statQuestions">0</div><div class="stat-label">Çözülen soru</div></div></div>
-<div class="card stat-card"><div class="stat-icon">◎</div><div><div class="stat-value" id="statAccuracy">—</div><div class="stat-label">Doğru oranı</div></div></div>
-<div class="card stat-card"><div class="stat-icon">✦</div><div><div class="stat-value" id="statDone">0 / 11</div><div class="stat-label">Biten çalışma parçası</div></div></div>
-</div>
-<div class="dashboard-grid">
-<div class="card timer-card">
-<div class="card-head" style="padding-left:0;padding-right:0"><div><div class="card-title">Odak istasyonu</div><div class="card-kicker">Dikkatini tek bir şeye ver. Gerisini sonra düşün.</div></div><span class="eyebrow" id="timerStatus">HAZIR</span></div>
-<div class="timer-tabs"><button class="tab-btn active" data-mode="focus">Odak · 25 dk</button><button class="tab-btn" data-mode="short">Kısa mola · 5 dk</button><button class="tab-btn" data-mode="long">Uzun mola · 25 dk</button></div>
-<div class="timer-main"><div class="timer-ring" id="timerRing" style="--p:100"><div class="timer-center"><div class="timer-time" id="timerTime">25:00</div><div class="timer-mode" id="timerMode">ODAK ZAMANI</div></div></div><div class="timer-task" id="timerTask">Şu an tek hedefin: başlamış olmak.</div><div class="timer-controls"><button class="btn primary" id="timerStart">▶ Başlat</button><button class="btn" id="timerReset">↺ Sıfırla</button></div><div class="timer-hint" id="timerHint">25 dakika odaklan · 5 dakika nefes al.</div><div class="timer-settings"><span>Odak <b id="focusSettingLabel">25</b> dk</span><span>•</span><span>Mola <b id="breakSettingLabel">5</b> dk</span><button data-page="settings">Değiştir</button></div></div>
-</div>
-<div class="card next-card"><div class="card-head"><div><div class="card-title">Bugünün akışı</div><div class="card-kicker">Sıradaki küçük adımını gör</div></div><button class="link-btn" data-page="schedule">Tüm program →</button></div><div class="task-list" id="upcomingList"></div><div class="focus-banner"><div><strong id="nextTaskTitle">Sıradaki adımın hazır</strong><br><span id="nextTaskTime">Programına göz at.</span></div><button class="btn small" id="startNext">Başla ↗</button></div><div class="schedule-summary"><span>Günün planı</span><span id="miniPlanProgress">0 / 11 tamamlandı</span></div><div style="padding:0 16px 16px"><div class="bar"><i id="miniPlanBar"></i></div></div></div>
-</div>
-</section>
-
-<section class="page" id="page-schedule">
-<div class="page-head"><div><div class="eyebrow">GÜNLÜK RUTİN</div><h1 class="page-title">Ders programın.</h1><p class="page-sub">Saatleri takip et, her parçaya başlamadan önce küçük hedefini belirle.</p></div><div class="head-note">09:00 — 15:20 · 4 ders bloğu</div></div>
-<div class="section-grid" style="margin-bottom:17px">
-<div class="card" style="padding:17px 19px"><div class="eyebrow">ODAK SÜRESİ</div><div style="font-size:25px;font-weight:800;margin-top:3px">260 <span class="muted" style="font-size:12px;font-weight:500">dakika</span></div><div class="inline-help">11 çalışma parçası · 25 / 5 odak düzeni</div></div>
-<div class="card" style="padding:17px 19px"><div class="eyebrow" style="color:var(--amber)">MOLA PLANI</div><div style="font-size:25px;font-weight:800;margin-top:3px">120 <span class="muted" style="font-size:12px;font-weight:500">dakika</span></div><div class="inline-help">Kısa molalar + uzun dinlenme + öğle arası</div></div>
-</div>
-<div class="card"><div class="card-head"><div><div class="card-title">Tam günlük akış</div><div class="card-kicker">Her satırın yanındaki kutuyla ilerlemeni işaretle.</div></div><span class="tag" id="scheduleDoneTag">0 / 11 bitti</span></div><div class="schedule-list" id="fullSchedule"></div></div>
-</section>
-
-<section class="page" id="page-questions">
-<div class="page-head"><div><div class="eyebrow">AKILLI TEKRAR</div><h1 class="page-title">Soru & yanlış defteri.</h1><p class="page-sub">Sadece kaç soru çözdüğünü değil, nerede gelişeceğini de takip et.</p></div></div>
-<div class="card" style="padding:19px;margin-bottom:17px"><div class="card-title">Bugünün soru özeti</div><div class="question-stats"><div class="question-stat"><b id="qTotal">0</b><span>Toplam soru</span></div><div class="question-stat"><b id="qCorrect" style="color:var(--green)">0</b><span>Doğru</span></div><div class="question-stat"><b id="qWrong" style="color:var(--rose)">0</b><span>Yanlış</span></div><div class="question-stat"><b id="qBlank" style="color:var(--amber)">0</b><span>Boş</span></div></div><div class="bar"><i id="accuracyBar"></i></div><div class="inline-help" id="accuracyText" style="margin-top:8px">İlk soru kaydını eklediğinde doğruluk oranın burada görünecek.</div></div>
-<div class="section-grid">
-<div class="card" style="padding:19px"><div class="card-title" style="margin-bottom:14px">Soru kaydı ekle</div><form id="questionForm"><div class="field-wrap" style="margin-bottom:12px"><label class="field-label" for="qSubject">Ders</label><select id="qSubject" class="field"><option>AYT Matematik</option><option>TYT Matematik</option><option>Paragraf</option><option>Edebiyat</option><option>Diğer</option></select></div><div class="form-row" style="margin-bottom:12px"><div class="field-wrap" style="flex:1"><label class="field-label" for="qCorrectInput">Doğru</label><input class="field" type="number" min="0" max="999" value="0" id="qCorrectInput"></div><div class="field-wrap" style="flex:1"><label class="field-label" for="qWrongInput">Yanlış</label><input class="field" type="number" min="0" max="999" value="0" id="qWrongInput"></div><div class="field-wrap" style="flex:1"><label class="field-label" for="qBlankInput">Boş</label><input class="field" type="number" min="0" max="999" value="0" id="qBlankInput"></div></div><div class="field-wrap" style="margin-bottom:13px"><label class="field-label" for="qDetail">Kısa not (isteğe bağlı)</label><input id="qDetail" class="field" placeholder="Örn. Problemlerde işlem hatası yaptım"></div><button class="btn primary" type="submit">＋ Kaydı ekle</button></form></div>
-<div class="card" style="padding:19px"><div class="card-title">Yanlışlarından öğren</div><p class="inline-help" style="margin:6px 0 14px">Yanlış yaptığın sorunun konusunu ve nedenini yaz. Tekrar çözdüğünde kaydını güncelleyebilirsin.</p><form id="mistakeForm"><div class="field-wrap" style="margin-bottom:10px"><label class="field-label" for="mistakeSubject">Ders / konu</label><input id="mistakeSubject" class="field" placeholder="Örn. AYT Matematik · Limit"></div><div class="field-wrap" style="margin-bottom:10px"><label class="field-label" for="mistakeWhy">Nerede takıldın?</label><textarea id="mistakeWhy" rows="3" placeholder="Sorudaki hatanı veya eksik olduğun noktayı yaz..."></textarea></div><button class="btn" type="submit">Yanlış notunu kaydet</button></form></div>
-</div>
-<div class="card" style="margin-top:17px"><div class="card-head"><div><div class="card-title">Bugünün kayıtları</div><div class="card-kicker">Soru oturumların ve üzerinde tekrar çalışacağın noktalar</div></div></div><div style="padding:5px 20px 14px" id="questionEntries"><div class="empty">Henüz kayıt yok. İlk çalışmanı ekleyebilirsin.</div></div></div>
-</section>
-
-<section class="page" id="page-notes">
-<div class="page-head"><div><div class="eyebrow">AKLINDA KALSIN</div><h1 class="page-title">Kendi not alanın.</h1><p class="page-sub">Günün hedeflerini, öğrendiklerini ve yarına bırakacaklarını burada topla.</p></div><span class="tag" id="notesSaved">Otomatik kaydedilir</span></div>
-<div class="notes-layout"><div class="card notes-editor"><div class="notes-toolbar"><div class="card-title">Bugünün çalışma notları</div><button class="btn small" id="clearNotes">Temizle</button></div><textarea id="dailyNotes" placeholder="Bugün ne öğrendim?
-
-• AYT Matematik:
-• TYT Matematik:
-• Paragraf:
-• Edebiyat:
-
-Yarın ilk yapacağım şey:"></textarea><div class="notes-toolbar" style="margin:12px 0 0"><span class="notes-hint">Yazdıkların bu tarayıcıya otomatik kaydedilir.</span><span class="notes-hint" id="noteCount">0 karakter</span></div></div>
-<div><div class="card prompt-card"><div class="eyebrow">BLOK BAŞLANGICI</div><h3>Küçük hedefini yaz.</h3><p>“15 soru çöz”, “1 sayfa özet çıkar” veya “3 formülü tekrar et.” Büyük hedefi küçült; başlamayı kolaylaştır.</p></div><div class="card prompt-card"><div class="eyebrow" style="color:var(--green)">BLOK BİTİŞİ</div><h3>Kendine üç şey sor.</h3><p>Ne öğrendim? Nerede zorlandım? Bir sonraki çalışmada neyi farklı yapacağım?</p></div><div class="card prompt-card"><div class="eyebrow" style="color:var(--amber)">GÜN SONU</div><h3>Eksik kalan, başarısızlık değildir.</h3><p>Bugün yaptıklarını gör. Yarım kalanları yarının ilk küçük adımına dönüştür.</p></div></div></div>
-</section>
-
-<section class="page" id="page-analytics">
-<div class="page-head"><div><div class="eyebrow">GELİŞİMİNİ GÖR</div><h1 class="page-title">İlerleme analizi.</h1><p class="page-sub">Kaydettiğin çalışma sürelerinden ve tamamlanan görevlerinden oluşur.</p></div><span class="tag">Son 7 gün</span></div>
-<div class="stat-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="card stat-card"><div class="stat-icon">◷</div><div><div class="stat-value" id="weekFocus">0 dk</div><div class="stat-label">7 günlük odak</div></div></div><div class="card stat-card"><div class="stat-icon">✓</div><div><div class="stat-value" id="weekTasks">0</div><div class="stat-label">Tamamlanan parça</div></div></div><div class="card stat-card"><div class="stat-icon">✦</div><div><div class="stat-value" id="weekQuestions">0</div><div class="stat-label">Çözülen soru</div></div></div></div>
-<div class="analytics-grid"><div class="card chart-card"><div class="card-title">Günlük odak süresi</div><div class="card-kicker">Zamanlayıcıyla tamamladığın odak oturumları</div><div class="chart" id="weekChart"></div><div class="legend"><span><i></i>Odak dakikası</span><span class="muted" id="chartGoalLabel">Günlük hedef: 150 dk</span></div></div><div class="card"><div class="card-head"><div><div class="card-title">Küçük içgörüler</div><div class="card-kicker">Kayıtlarına göre</div></div></div><div class="insight-list" id="insights"></div></div></div>
-<div class="card" style="margin-top:17px"><div class="card-head"><div><div class="card-title">Ders bazında ilerleme</div><div class="card-kicker">Bugünkü tamamlanma oranları</div></div></div><div style="padding:12px 20px 20px" id="subjectProgress"></div></div>
-</section>
-
-<section class="page" id="page-settings">
-<div class="page-head"><div><div class="eyebrow">KONTROL SENDE</div><h1 class="page-title">Ayarlar & yedekleme.</h1><p class="page-sub">Çalışma düzenini kendine göre ayarla ve verilerini güvenle dışa aktar.</p></div></div>
-<div class="settings-grid">
-<div class="card setting-card"><h3>Odak düzeni</h3><p>Varsayılan zamanlayıcı sürelerini belirle.</p><div class="setting-line"><div><span>Odak süresi</span><small>Bir çalışma oturumu</small></div><input id="settingFocus" class="field" type="number" min="5" max="90" value="25"></div><div class="setting-line"><div><span>Kısa mola</span><small>Odak oturumundan sonra</small></div><input id="settingBreak" class="field" type="number" min="1" max="30" value="5"></div><div class="setting-line"><div><span>Uzun mola</span><small>Daha uzun dinlenme</small></div><input id="settingLong" class="field" type="number" min="5" max="60" value="25"></div><div class="setting-line"><div><span>Günlük odak hedefi</span><small>Haftalık grafikte hedef çizgisi</small></div><input id="settingGoal" class="field" type="number" min="15" max="600" value="150"></div><button class="btn primary" id="saveSettings" style="margin-top:13px">Ayarları kaydet</button></div>
-<div class="card setting-card"><h3>Verilerini koru</h3><p>Notların, soru kayıtların ve günlük ilerlemen bu tarayıcıda tutulur. Düzenli yedek almanı öneririm.</p><div class="setting-line"><div><span>Verileri dışa aktar</span><small>JSON yedek dosyası oluşturur</small></div><button class="btn small" id="exportBtn">↓ İndir</button></div><div class="setting-line"><div><span>Yedekten geri yükle</span><small>Önceki StudyFlow yedeğini yükle</small></div><label class="btn small" for="importFile">↑ Dosya seç</label><input type="file" id="importFile" accept="application/json,.json" class="hide"></div><div class="setting-line"><div><span>Tarayıcı verileri</span><small>Bu cihazda saklanan çalışma kayıtları</small></div><span class="tag" style="color:var(--green)">Yerel</span></div></div>
-<div class="card setting-card"><h3>Görünüm</h3><p>Panelin görünümünü ve bildirimlerini yönet.</p><div class="setting-line"><div><span>Koyu görünüm</span><small>Gece ve düşük ışık için</small></div><input id="settingTheme" type="checkbox" class="toggle" checked></div><div class="setting-line"><div><span>Oturum bitiş uyarısı</span><small>Zamanlayıcı tamamlanınca kısa ses</small></div><input id="settingSound" type="checkbox" class="toggle" checked></div></div>
-<div class="card setting-card"><h3>Çalışma prensibin</h3><p>İstikrar, tek bir kusursuz günden daha değerlidir.</p><div class="inline-help">• Sıkılınca masadan kalkmadan bloğun sonuna kadar dayan. <br>• Çalışma sırasında bilgisayarı ve dikkat dağıtıcıları uzaklaştır. <br>• Her bloğun başında yalnızca o bloğun küçük hedefini yaz. <br>• Gün sonunda kaç kutu doldurduğuna bak; eksikler için suçluluk biriktirme.</div><div class="divider"></div><button class="btn danger small" id="resetToday">Bugünün ilerlemesini sıfırla</button></div>
-</div>
-<p class="inline-help" style="margin:17px 2px">Gizlilik notu: StudyFlow sunucuya veri göndermez. Veriler bu tarayıcının yerel depolamasında kalır. Tarayıcı verilerini temizlersen yedeklemediğin kayıtlar silinebilir.</p>
-</section>
+<main>
+ <header class="topbar"><div class="crumb">ROTA　/　<b id="crumb">Genel Bakış</b></div><div class="top-actions"><div class="pill" id="todayDate"></div><button class="icon-btn" id="themeButton" title="Temayı değiştir">☾</button></div></header>
+ <section class="page active" id="page-home">
+  <div class="grid hero-grid"><div class="card welcome"><div class="eyebrow">BUGÜNÜN PLANI</div><h1 id="welcomeTitle">Bugün kendin için<br><span>bir adım daha at.</span></h1><p>Her büyük hedef, tamamlanan küçük çalışma parçalarının toplamıdır. Bugün tek yapman gereken, sıradaki adıma başlamak.</p><div class="welcome-meta"><span class="tag">25 dk odak / 5 dk mola</span><span class="tag">4 ders bloğu</span></div></div><div class="card progress-card"><div><div class="card-title">Günün ilerlemesi</div><div class="caption">Tamamlanan çalışma parçaları</div><div class="ring-row"><div class="ring" id="dayRing"><div class="ring-in"><b id="dayPercent">0%</b><span>TAMAMLANDI</span></div></div><div class="progress-copy"><b id="doneText">0 / 11 parça</b><p id="doneMessage">İlk tikini at, ritmini yakala.</p></div></div></div><div class="progress-bottom"><span>Planlı odak</span><b id="plannedText">0 / 260 dk</b></div></div></div>
+  <div class="grid stats"><div class="card stat"><div class="stat-ico">◷</div><div><div class="stat-value" id="focusStat">0 dk</div><div class="stat-label">Kaydedilen odak</div></div></div><div class="card stat"><div class="stat-ico">✎</div><div><div class="stat-value" id="questionStat">0</div><div class="stat-label">Çözülen soru</div></div></div><div class="card stat"><div class="stat-ico">◎</div><div><div class="stat-value" id="accuracyStat">—</div><div class="stat-label">Doğruluk oranı</div></div></div><div class="card stat"><div class="stat-ico">✓</div><div><div class="stat-value" id="blockStat">0 / 11</div><div class="stat-label">Biten parça</div></div></div></div>
+  <div class="grid dash-grid"><div class="card timer-card"><div class="card-head" style="padding-left:0;padding-right:0"><div><div class="card-title">Odak istasyonu</div><div class="caption">Tek bir işe odaklan; gerisini sonra düşün.</div></div><span class="tag" id="timerState">HAZIR</span></div><div class="tabs"><button class="tab active" data-mode="focus">Odak</button><button class="tab" data-mode="short">Kısa mola</button><button class="tab" data-mode="long">Uzun mola</button></div><div class="timer-wrap"><div class="timer-ring" id="timerRing"><div class="timer-center"><div class="timer-time" id="timerTime">25:00</div><div class="timer-mode" id="timerMode">ODAK ZAMANI</div></div></div><div class="timer-task" id="timerTask">Aktif blok seçilmedi</div><div class="timer-goal" id="timerGoal">Ders programından bir blok seçerek başlayabilirsin.</div><div class="timer-actions"><button class="btn primary" id="timerStart">▶ Başlat</button><button class="btn" id="timerReset">↺ Sıfırla</button><button class="btn soft" id="timerComplete">✓ Bloğu tamamla</button></div><p class="tip" id="timerTip">20. dakikada sıkılırsan masadan kalkma; yalnızca bloğun bitmesine odaklan.</p><div class="timer-setting">Odak <b id="focusDuration">25</b> dk　·　Kısa mola <b id="breakDuration">5</b> dk</div></div></div>
+   <div style="display:grid;gap:14px;align-content:start"><div class="card"><div class="card-head"><div><div class="card-title">Sıradaki adımlar</div><div class="caption">Bugünkü programından</div></div><button class="link" data-page="schedule">Tüm program →</button></div><div class="next-list" id="nextList"></div><div class="next-foot"><div class="next-foot-top"><span>Günlük ilerleme</span><b id="miniDone">0 / 11</b></div><div class="bar"><i id="miniBar"></i></div></div></div><div class="card awareness"><div class="eyebrow">FARKINDALIK</div><div class="awareness-line"><div><div class="awareness-num" id="escapeCount">0</div><div class="caption">Takılma / kaçamak kaydı</div></div><button class="btn small" id="escapeAdd">＋ Kaydet</button></div><p>Bu bir suçluluk sayacı değil. Dikkatinin dağıldığını fark etmek, yeniden odaklanmanın ilk adımı.</p><button class="link" id="escapeReset">Sayacı sıfırla</button></div></div>
+  </div>
+ </section>
+ <section class="page" id="page-schedule"><div class="page-head"><div><div class="eyebrow">GÜNLÜK RUTİN</div><h1 class="title">Ders programın.</h1><p class="sub">Bir parçaya tıklayarak aktif blok yap. Her çalışma parçasına küçük hedef ekleyebilirsin.</p></div><span class="tag">09:00 — 15:20　·　260 dk odak / 120 dk mola</span></div><div class="card block-card"><div class="block-grid"><div><div class="eyebrow">AKTİF BLOK</div><div class="active-name" id="activeName" style="font-size:15px;font-weight:800;margin:4px 0">AYT Matematik · Konu / formül tekrarı</div><div class="helper" id="activeTime">09:00 – 09:25 · 25 dakika</div><p class="hint" style="margin:7px 0 0">Bir çalışma satırına dokunarak aktif bloğu değiştirebilirsin.</p></div><div class="field-wrap"><label class="label" for="activeGoal">Blok hedefi</label><input class="field" id="activeGoal" placeholder="Örn. 15 soru çöz"></div></div></div><div class="group-list" id="scheduleGroups"></div></section>
+ <section class="page" id="page-questions"><div class="page-head"><div><div class="eyebrow">SORU TAKİBİ</div><h1 class="title">Soru & yanlış defteri.</h1><p class="sub">Çözdüğün soruları kaydet; takıldıklarını tekrar listene al.</p></div></div><div class="grid mini-stat-grid"><div class="mini-stat"><b id="qTotal">0</b><span>Toplam soru</span></div><div class="mini-stat"><b id="qCorrect" style="color:var(--green)">0</b><span>Doğru</span></div><div class="mini-stat"><b id="qWrong" style="color:var(--red)">0</b><span>Yanlış</span></div><div class="mini-stat"><b id="qBlank" style="color:var(--amber)">0</b><span>Boş</span></div></div><div class="grid two-col"><form class="card form-card form-stack" id="questionForm"><div><div class="card-title">Soru oturumu ekle</div><div class="caption">Dersini ve sonuçlarını gir.</div></div><div class="field-wrap"><label class="label" for="qSubject">Ders</label><select id="qSubject"><option>AYT Matematik</option><option>TYT Matematik</option><option>Paragraf</option><option>Edebiyat</option><option>Diğer</option></select></div><div class="three-col"><div class="field-wrap"><label class="label" for="qCorrect">Doğru</label><input class="field" id="qCorrect" type="number" min="0" value="0"></div><div class="field-wrap"><label class="label" for="qWrong">Yanlış</label><input class="field" id="qWrong" type="number" min="0" value="0"></div><div class="field-wrap"><label class="label" for="qBlank">Boş</label><input class="field" id="qBlank" type="number" min="0" value="0"></div></div><div class="field-wrap"><label class="label" for="qNote">Kısa not · İsteğe bağlı</label><input class="field" id="qNote" placeholder="Örn. Problemlerde işlem hatası yaptım"></div><button class="btn primary" type="submit">＋ Soru kaydını ekle</button></form><form class="card form-card form-stack" id="mistakeForm"><div><div class="card-title">Tekrar edilecek soru</div><div class="caption">Yanlış veya boş bıraktığın sorunun nedenini yaz.</div></div><div class="field-wrap"><label class="label" for="mSubject">Ders / konu</label><input class="field" id="mSubject" placeholder="Örn. AYT Matematik · Limit" required></div><div class="field-wrap"><label class="label" for="mWhy">Nerede takıldım?</label><textarea id="mWhy" rows="3" placeholder="Soruda hangi noktayı kaçırdın?" required></textarea></div><button class="btn" type="submit">Tekrar listeme ekle</button></form></div><div class="card" style="margin-top:14px"><div class="card-head"><div><div class="card-title">Tekrar listem</div><div class="caption">Çözdüğünde işaretle, ihtiyacın kalmadıysa sil.</div></div><span class="tag" id="mistakeCount">0 kayıt</span></div><div class="record-list" id="mistakeList"><div class="empty">Henüz tekrar kaydı yok.</div></div></div><div class="card" style="margin-top:14px"><div class="card-head"><div><div class="card-title">Soru oturumları</div><div class="caption">Günlük ve genel soru sonuçların</div></div></div><div class="record-list" id="questionHistory"><div class="empty">Henüz soru oturumu eklemedin.</div></div></div></section>
+ <section class="page" id="page-notes"><div class="page-head"><div><div class="eyebrow">KENDİNE NOTLAR</div><h1 class="title">Not defterin.</h1><p class="sub">Bugün öğrendiklerini, zorlandıklarını ve yarınki ilk adımını yaz.</p></div><span class="tag" id="noteStatus">Otomatik kaydedilir</span></div><div class="grid notes-grid"><div class="card" style="padding:17px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><div class="card-title">Günlük çalışma notu</div><button class="btn small" id="clearNotes">Temizle</button></div><textarea class="notes-area" id="dailyNotes" placeholder="Bugün öğrendiklerim…&#10;&#10;AYT Matematik:&#10;TYT Matematik:&#10;Paragraf:&#10;Edebiyat:&#10;&#10;Zorlandığım konu:&#10;&#10;Yarın ilk yapacağım şey:"></textarea><div style="display:flex;justify-content:space-between;margin-top:9px"><span class="hint">Yalnızca bu tarayıcıda saklanır.</span><span class="hint" id="noteChars">0 karakter</span></div></div><div><div class="card note-box"><div class="eyebrow">BLOK BAŞI</div><h3>Hedefi küçült.</h3><p>“15 soru çöz”, “1 sayfa özet çıkar” veya “3 formülü tekrar et.” Bu blokta yalnızca tek bir küçük hedef seç.</p></div><div class="card note-box"><div class="eyebrow" style="color:var(--green)">BLOK SONU</div><h3>Öğrendiğini fark et.</h3><p>Ne öğrendim? Nerede zorlandım? Bir sonraki çalışmada neyi farklı yapacağım?</p></div><div class="card note-box"><div class="eyebrow" style="color:var(--amber)">GÜN SONU</div><h3>Kendine yüklenme.</h3><p>Tamamladığın kutulara bak. Eksik kalanları yarının ilk küçük adımı olarak belirle.</p></div></div></div></section>
+ <section class="page" id="page-analytics"><div class="page-head"><div><div class="eyebrow">DÜZENLİ İLERLEME</div><h1 class="title">İlerleme analizi.</h1><p class="sub">Kendi kayıtlarından oluşan son 7 günlük çalışma özeti.</p></div><span class="tag">Son 7 gün</span></div><div class="grid stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="card stat"><div class="stat-ico">◷</div><div><div class="stat-value" id="weekFocus">0 dk</div><div class="stat-label">Odak süresi</div></div></div><div class="card stat"><div class="stat-ico">✓</div><div><div class="stat-value" id="weekBlocks">0</div><div class="stat-label">Tamamlanan parça</div></div></div><div class="card stat"><div class="stat-ico">✎</div><div><div class="stat-value" id="weekQuestions">0</div><div class="stat-label">Çözülen soru</div></div></div></div><div class="grid analysis-grid"><div class="card chart-card"><div class="card-title">Günlük odak dakikası</div><div class="caption">Zamanlayıcıda kaydedilen süreler</div><div class="chart" id="weekChart"></div><div class="legend"><i></i>Odak süresi　 <span style="color:var(--amber)">- -</span> Günlük hedef <span id="goalLegend">150 dk</span></div></div><div class="card"><div class="card-head"><div><div class="card-title">Küçük içgörüler</div><div class="caption">Kayıtlarına göre</div></div></div><div class="insights" id="insights"></div></div></div><div class="card" style="margin-top:14px"><div class="card-head"><div><div class="card-title">Ders bazlı dağılım</div><div class="caption">Son 7 günde kaydedilen soru sayıları</div></div></div><div class="subject-list" id="subjectDistribution"></div></div></section>
+ <section class="page" id="page-settings"><div class="page-head"><div><div class="eyebrow">KİŞİSELLEŞTİR</div><h1 class="title">Ayarlar & yedekleme.</h1><p class="sub">Sürelerini düzenle ve kayıtlarını düzenli olarak yedekle.</p></div></div><div class="grid settings-grid"><div class="card setting-card"><h3>Zamanlayıcı ve hedefler</h3><p>Çalışma ritmine göre süreleri belirle.</p><div class="setting-row"><div><span>Odak süresi</span><small>Varsayılan 25 dakika</small></div><input class="field setting-number" id="setFocus" type="number" min="1" max="180"></div><div class="setting-row"><div><span>Kısa mola</span><small>Varsayılan 5 dakika</small></div><input class="field setting-number" id="setShort" type="number" min="1" max="60"></div><div class="setting-row"><div><span>Uzun mola</span><small>Varsayılan 25 dakika</small></div><input class="field setting-number" id="setLong" type="number" min="1" max="120"></div><div class="setting-row"><div><span>Günlük odak hedefi</span><small>Grafikte gösterilen hedef</small></div><input class="field setting-number" id="setGoal" type="number" min="1" max="600"></div><button class="btn primary" id="saveSettings" style="margin-top:10px">Ayarları kaydet</button></div><div class="card setting-card"><h3>Görünüm ve uyarılar</h3><p>Çalışma alanını tercihine göre düzenle.</p><div class="setting-row"><div><span>Koyu tema</span><small>Varsayılan görünüm açıktır.</small></div><input class="toggle" type="checkbox" id="setDark"></div><div class="setting-row"><div><span>Süre bitiş sesi</span><small>Harici ses dosyası kullanılmaz.</small></div><input class="toggle" type="checkbox" id="setSound"></div><div class="setting-row"><div><span>Hatırlatıcı metinleri</span><small>Odak ve mola sırasında gösterilir.</small></div><input class="toggle" type="checkbox" id="setTips"></div></div><div class="card setting-card"><h3>Verilerini yedekle</h3><p>Veriler bu tarayıcıda saklanır. JSON yedeğini güvenli bir yerde tut.</p><div class="setting-row"><div><span>Dışa aktar</span><small>Tüm kayıtları JSON indir.</small></div><button class="btn small" id="exportData">↓ İndir</button></div><div class="setting-row"><div><span>Geri yükle</span><small>Önceki JSON yedeğini içe aktar.</small></div><label class="btn small" for="importData">↑ Dosya seç</label><input class="hidden" type="file" id="importData" accept="application/json,.json"></div><div class="security" style="margin-top:10px">Gerçek hesap veya GitHub bulut kaydı bu tek dosyalık sürümde yoktur. Veriler cihazındaki tarayıcıda saklanır.</div></div><div class="card setting-card"><h3>Veri yönetimi</h3><p>Sıfırlama işlemleri geri alınamaz. Önce yedek almanı öneririz.</p><div class="setting-row"><div><span>Bugünü sıfırla</span><small>Bugünkü kayıtları temizler.</small></div><button class="btn small danger" id="resetToday">Bugünü sıfırla</button></div><div class="setting-row"><div><span>Tüm verileri sil</span><small>Bu tarayıcıdaki tüm kayıtları kaldırır.</small></div><button class="btn small danger" id="deleteAll">Tümünü sil</button></div></div></div></section>
 </main>
 </div>
-
-<nav class="mobile-nav" aria-label="Mobil menü">
-<button class="active" data-page="home"><span>⌂</span>Özet</button>
-<button data-page="schedule"><span>▦</span>Program</button>
-<button data-page="questions"><span>✎</span>Sorular</button>
-<button data-page="notes"><span>▤</span>Notlar</button>
-<button data-page="analytics"><span>◷</span>Analiz</button>
-<button data-page="settings"><span>⚙</span>Ayarlar</button>
-</nav>
+<nav class="mobile-nav"><button class="active" data-page="home"><i>⌂</i>Özet</button><button data-page="schedule"><i>▦</i>Program</button><button data-page="questions"><i>✎</i>Sorular</button><button data-page="notes"><i>▤</i>Notlar</button><button data-page="analytics"><i>◷</i>Analiz</button><button data-page="settings"><i>⚙</i>Ayarlar</button></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script>
-(() => {
+(()=>{
 'use strict';
-
-const $ = (s, root=document) => root.querySelector(s);
-const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-const STORE='studyflow-v2-data';
-const DEFAULT_SETTINGS={focus:25,short:5,long:25,dailyGoal:150,dark:true,sound:true};
-
-const subjects={
-ayt:{name:'AYT Matematik',color:'#8d9fff'},
-tyt:{name:'TYT Matematik',color:'#64d9ee'},
-par:{name:'Paragraf',color:'#57d6a0'},
-ed:{name:'Edebiyat',color:'#ffc978'}
-};
-
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],KEY='rota-yks-local-v1';
+const SUBJECT={ayt:{name:'AYT Matematik',color:'#8797ed'},tyt:{name:'TYT Matematik',color:'#168c91'},par:{name:'Paragraf',color:'#23835d'},ed:{name:'Edebiyat',color:'#a96d19'}};
 const schedule=[
-{id:'a1',start:'09:00',end:'09:25',subject:'ayt',title:'Konu ve formül tekrarı',desc:'Tek bir alt başlık seç. Formülleri ve çözümlü örnekleri gözden geçir.',goal:'1 alt başlığı tekrar et',kind:'study',minutes:25},
-{id:'b1',start:'09:25',end:'09:30',title:'Kısa mola',desc:'Masadan kalk, esne ve ekrana bakma.',kind:'break',minutes:5},
-{id:'a2',start:'09:30',end:'09:55',subject:'ayt',title:'Temel / orta seviye test',desc:'Seçtiğin konudan sakin tempoda soru çöz.',goal:'15 soru çöz',kind:'study',minutes:25},
-{id:'b2',start:'09:55',end:'10:00',title:'Kısa mola',desc:'Biraz hareket et ve su iç.',kind:'break',minutes:5},
-{id:'a3',start:'10:00',end:'10:25',subject:'ayt',title:'Test ve yanlış analizi',desc:'Testi sürdür veya yanlış / boş soruların nedenini bul.',goal:'Yanlışlarını analiz et',kind:'study',minutes:25},
-{id:'b3',start:'10:25',end:'10:30',title:'Kısa mola',desc:'Gözlerini dinlendir.',kind:'break',minutes:5},
-{id:'a4',start:'10:30',end:'10:50',subject:'ayt',title:'Kapanış ve günün notu',desc:'1–2 soru tipi daha çöz, AYT Matematik notunu deftere yaz.',goal:'1 kısa özet çıkar',kind:'study',minutes:20},
-{id:'long1',start:'10:50',end:'11:15',title:'Uzun mola',desc:'Su, kahve veya atıştırmalık. Gözlerini dinlendir; bilgisayara dönme.',kind:'long',minutes:25},
-{id:'t1',start:'11:15',end:'11:40',subject:'tyt',title:'İşlem / problem / konu testi',desc:'Süre baskısı olmadan, sakin bir tempoyla başla.',goal:'15 soru çöz',kind:'study',minutes:25},
-{id:'b4',start:'11:40',end:'11:45',title:'Kısa mola',desc:'Kısa bir nefes arası.',kind:'break',minutes:5},
-{id:'t2',start:'11:45',end:'12:10',subject:'tyt',title:'Soru çözümüne devam',desc:'Aynı konu üzerinden soru pratiğini sürdür.',goal:'15 soru daha çöz',kind:'study',minutes:25},
-{id:'b5',start:'12:10',end:'12:15',title:'Kısa mola',desc:'Su iç ve masanı toparla.',kind:'break',minutes:5},
-{id:'t3',start:'12:15',end:'12:30',subject:'tyt',title:'Yapılamayan sorular',desc:'Takıldığın sorulara yeniden bak, kısa çözüm notu al.',goal:'2 sorunun çözümünü öğren',kind:'study',minutes:15},
-{id:'lunch',start:'12:30',end:'13:30',title:'Öğle arası',desc:'Yemek ye ve dersten tamamen uzaklaş.',kind:'long',minutes:60},
-{id:'p1',start:'13:30',end:'13:55',subject:'par',title:'Paragraf soru bloğu',desc:'Her sorunun neden doğru veya yanlış olduğunu fark et.',goal:'20 paragraf sorusu çöz',kind:'study',minutes:25},
-{id:'b6',start:'13:55',end:'14:00',title:'Kısa mola',desc:'Ayağa kalk, omuzlarını gevşet.',kind:'break',minutes:5},
-{id:'p2',start:'14:00',end:'14:20',subject:'par',title:'İkinci paragraf bloğu',desc:'Yeni sorular çöz ve yanlışlarını analiz et.',goal:'Yanlışlarını incele',kind:'study',minutes:20},
-{id:'e1',start:'14:20',end:'14:45',subject:'ed',title:'Dönem / yazar / eser tekrarı',desc:'Önceden çıkardığın özet veya defter üzerinden tekrar yap.',goal:'1 dönem veya başlık tekrar et',kind:'study',minutes:25},
-{id:'b7',start:'14:45',end:'14:50',title:'Kısa mola',desc:'Son çalışma parçasından önce kısa mola.',kind:'break',minutes:5},
-{id:'e2',start:'14:50',end:'15:20',subject:'ed',title:'Edebiyat testi ve kavramlar',desc:'Test çöz; karıştırdığın isim ve kavramları deftere yaz.',goal:'15 soru çöz + kavramları yaz',kind:'study',minutes:30}
+{id:'a1',group:'AYT Matematik',start:'09:00',end:'09:25',subject:'ayt',title:'Konu / formül / çözümlü örnek tekrarı',desc:'Tek bir alt başlık seç; formülleri ve çözümlü örnekleri gözden geçir.',goal:'1 alt başlığı tekrar et',kind:'study',min:25},
+{id:'br1',group:'AYT Matematik',start:'09:25',end:'09:30',title:'Kısa mola',desc:'Masadan kalk, esne; ekrana bakma.',kind:'break',min:5},
+{id:'a2',group:'AYT Matematik',start:'09:30',end:'09:55',subject:'ayt',title:'Temel / orta seviye test çözümü',desc:'Seçtiğin konudan sakin tempoda soru çöz.',goal:'15 soru çöz',kind:'study',min:25},
+{id:'br2',group:'AYT Matematik',start:'09:55',end:'10:00',title:'Kısa mola',desc:'Biraz hareket et ve su iç.',kind:'break',min:5},
+{id:'a3',group:'AYT Matematik',start:'10:00',end:'10:25',subject:'ayt',title:'Test devamı veya yanlış analizi',desc:'Testi sürdür veya yanlış / boş soruların nedenini bul.',goal:'Yanlışlarını analiz et',kind:'study',min:25},
+{id:'br3',group:'AYT Matematik',start:'10:25',end:'10:30',title:'Kısa mola',desc:'Gözlerini dinlendir.',kind:'break',min:5},
+{id:'a4',group:'AYT Matematik',start:'10:30',end:'10:50',subject:'ayt',title:'Kapanış ve kısa gün notu',desc:'1–2 soru tipi daha çöz ve AYT Matematik notunu yaz.',goal:'1 kısa özet çıkar',kind:'study',min:20},
+{id:'long1',group:'Ara',start:'10:50',end:'11:15',title:'Uzun mola',desc:'Su / kahve / atıştırma ve göz dinlendirme; bilgisayar yok.',kind:'long',min:25},
+{id:'t1',group:'TYT Matematik',start:'11:15',end:'11:40',subject:'tyt',title:'İşlem / problem / konu testi',desc:'Süre baskısı olmadan, sakin tempoda başla.',goal:'15 soru çöz',kind:'study',min:25},
+{id:'br4',group:'TYT Matematik',start:'11:40',end:'11:45',title:'Kısa mola',desc:'Kısa bir nefes arası.',kind:'break',min:5},
+{id:'t2',group:'TYT Matematik',start:'11:45',end:'12:10',subject:'tyt',title:'Soru çözümüne devam',desc:'Aynı konu üzerinden soru pratiğini sürdür.',goal:'15 soru daha çöz',kind:'study',min:25},
+{id:'br5',group:'TYT Matematik',start:'12:10',end:'12:15',title:'Kısa mola',desc:'Su iç ve masanı toparla.',kind:'break',min:5},
+{id:'t3',group:'TYT Matematik',start:'12:15',end:'12:30',subject:'tyt',title:'Yapılamayan sorular',desc:'Takıldığın sorulara yeniden bak, kısa çözüm notu al.',goal:'2 sorunun çözümünü öğren',kind:'study',min:15},
+{id:'lunch',group:'Öğle arası',start:'12:30',end:'13:30',title:'Öğle arası',desc:'Yemek ye ve dersten tamamen uzaklaş.',kind:'long',min:60},
+{id:'p1',group:'Paragraf',start:'13:30',end:'13:55',subject:'par',title:'Paragraf soru bloğu',desc:'Her sorunun neden doğru veya yanlış olduğunu bir cümleyle fark et.',goal:'20 paragraf sorusu çöz',kind:'study',min:25},
+{id:'br6',group:'Paragraf',start:'13:55',end:'14:00',title:'Kısa mola',desc:'Ayağa kalk, omuzlarını gevşet.',kind:'break',min:5},
+{id:'p2',group:'Paragraf',start:'14:00',end:'14:20',subject:'par',title:'İkinci paragraf bloğu ve yanlış analizi',desc:'Yeni sorular çöz ve yanlışlarını analiz et.',goal:'Yanlışlarını incele',kind:'study',min:20},
+{id:'e1',group:'Edebiyat',start:'14:20',end:'14:45',subject:'ed',title:'Dönem / yazar-eser / konu tekrarı',desc:'Önceden çıkardığın özet veya defter üzerinden tekrar yap.',goal:'1 dönem veya başlık tekrar et',kind:'study',min:25},
+{id:'br7',group:'Edebiyat',start:'14:45',end:'14:50',title:'Kısa mola',desc:'Son çalışma parçasından önce kısa mola.',kind:'break',min:5},
+{id:'e2',group:'Edebiyat',start:'14:50',end:'15:20',subject:'ed',title:'Test çözümü ve karıştırılan kavramlar',desc:'İlgili başlıktan test çöz; karıştırdığın isim ve kavramları yaz.',goal:'15 soru çöz + kavramları yaz',kind:'study',min:30}
 ];
-
-const studyTasks=schedule.filter(x=>x.kind==='study');
-
-function localDateKey(d=new Date()){
-const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
-return `${y}-${m}-${day}`;
-}
-
-function freshDay(){
-return {completed:[],goals:{},focusMinutes:0,questions:{correct:0,wrong:0,blank:0},questionEntries:[],mistakes:[],notes:''};
-}
-
-let state=loadState();
-
-function loadState(){
-try{
-const v=JSON.parse(localStorage.getItem(STORE));
-if(v&&typeof v==='object')return {...v,settings:{...DEFAULT_SETTINGS,...v.settings},days:v.days||{}};
-}catch(e){}
-
-try{
-const old=JSON.parse(localStorage.getItem('studyflow-personal-v1'));
-if(old&&typeof old==='object'){
-const migrated={settings:{...DEFAULT_SETTINGS,dark:old.theme!=='light'},days:{}};
-const idMap={'ayt-1':'a1','ayt-2':'a2','ayt-3':'a3','ayt-4':'a4','tyt-1':'t1','tyt-2':'t2','tyt-3':'t3','par-1':'p1','par-2':'p2','edebiyat-1':'e1','edebiyat-2':'e2'};
-Object.entries(old.history||{}).forEach(([key,value])=>{const d=freshDay();d.focusMinutes=Math.max(0,Number(value)||0);migrated.days[key]=d});
-const key=old.day||localDateKey(),d=migrated.days[key]||freshDay();
-d.completed=Array.isArray(old.done)?old.done.map(id=>idMap[id]).filter(Boolean):[];
-Object.entries(old.goals||{}).forEach(([id,value])=>{if(idMap[id])d.goals[idMap[id]]=String(value||'')});
-const n=old.notes||{},parts=[];
-if(old.dailyGoal)parts.push('Günün hedefi\n'+old.dailyGoal);
-if(n.learned)parts.push('Bugün öğrendiklerim\n'+n.learned);
-if(n.hard)parts.push('Zorlandığım konular\n'+n.hard);
-if(n.tomorrow)parts.push('Yarın ilk yapacağım\n'+n.tomorrow);
-d.notes=parts.join('\n\n');migrated.days[key]=d;
-try{localStorage.setItem(STORE,JSON.stringify(migrated))}catch(e){}
-return migrated;
-}
-}catch(e){}
-return {settings:{...DEFAULT_SETTINGS},days:{}};
-}
-
-function saveState(){
-try{localStorage.setItem(STORE,JSON.stringify(state));}
-catch(e){toast('Depolama alanı dolu olabilir. Yedek almayı dene.')}
-}
-
-function getDay(key=localDateKey()){
-if(!state.days[key])state.days[key]=freshDay();
-if(!state.days[key].goals)state.days[key].goals={};
-return state.days[key];
-}
-
-let day=getDay();
-let timer={mode:'focus',duration:state.settings.focus*60,remaining:state.settings.focus*60,running:false,startedAt:0,interval:null};
-let activeTaskId=null;
-
-function toast(msg){
-const el=$('#toast');
-el.textContent=msg;
-el.classList.add('show');
-clearTimeout(toast.t);
-toast.t=setTimeout(()=>el.classList.remove('show'),2400);
-}
-
-function fmtMin(n){
-n=Math.max(0,Math.round(n));
-return n<60?`${n} dk`:`${Math.floor(n/60)} sa ${n%60?`${n%60} dk`:''}`.trim();
-}
-
-function niceDate(d=new Date()){
-return new Intl.DateTimeFormat('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
-}
-
-function escapeHTML(s=''){
-return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-function progress(){
-const done=day.completed.length,total=studyTasks.length,percent=Math.round(done/total*100);
-const planned=studyTasks.filter(t=>day.completed.includes(t.id)).reduce((a,t)=>a+t.minutes,0);
-return {done,total,percent,planned};
-}
-
-function currentScheduleItem(){
-const now=new Date(),mins=now.getHours()*60+now.getMinutes();
-return schedule.find(t=>{
-const [sh,sm]=t.start.split(':').map(Number),[eh,em]=t.end.split(':').map(Number);
-return mins>=sh*60+sm&&mins<eh*60+em;
-})||null;
-}
-
-function nextStudyTask(){
-const now=new Date(),mins=now.getHours()*60+now.getMinutes();
-return studyTasks.find(t=>{
-const [h,m]=t.start.split(':').map(Number);
-return h*60+m>=mins&&!day.completed.includes(t.id);
-})||studyTasks.find(t=>!day.completed.includes(t.id))||null;
-}
-
-function renderDate(){
-const d=new Date();
-$('#datePill').textContent=niceDate(d);
-$('#welcomeEyebrow').textContent=`BUGÜNÜN PLANI · ${new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long'}).format(d).toLocaleUpperCase('tr-TR')}`;
-const hr=d.getHours();
-$('#welcomeTitle').innerHTML=hr<11?'Güne güzel bir başlangıç yap.<br><span>İlk adımını şimdi at.</span>':hr<17?'Bugün kendin için<br><span>bir adım daha at.</span>':'Bugünü güzelce tamamla.<br><span>Yarın yeniden devam.</span>';
-}
-
-function renderHome(){
-const p=progress();
-$('#dayRing').style.setProperty('--p',p.percent);
-$('#dayPercent').textContent=p.percent+'%';
-$('#taskProgressText').textContent=`${p.done} / ${p.total} parça`;
-$('#progressFoot').textContent=`${p.planned} / 260 dk planlı`;
-$('#progressLabel').textContent=p.percent===100?'TAMAMLANDI':p.percent>=50?'GÜZEL GİDİYOR':p.percent?'DEVAM':'BAŞLANGIÇ';
-$('#progressMessage').textContent=p.percent===100?'Bugünkü planını tamamladın. Eline sağlık!':p.done?`${p.total-p.done} küçük adım daha var.`:'İlk tikini at, ritmini yakala.';
-$('#statFocus').textContent=fmtMin(day.focusMinutes);
-const q=day.questions,qt=q.correct+q.wrong+q.blank,acc=q.correct+q.wrong?Math.round(q.correct/(q.correct+q.wrong)*100):null;
-$('#statQuestions').textContent=qt;
-$('#statAccuracy').textContent=acc===null?'—':acc+'%';
-$('#statDone').textContent=`${p.done} / ${p.total}`;
-renderUpcoming();
-$('#miniPlanProgress').textContent=`${p.done} / ${p.total} tamamlandı`;
-$('#miniPlanBar').style.width=p.percent+'%';
-}
-
-function renderUpcoming(){
-const next=nextStudyTask();
-const now=new Date(),mins=now.getHours()*60+now.getMinutes();
-let upcoming=studyTasks.filter(t=>{
-const [h,m]=t.start.split(':').map(Number);
-return h*60+m>=mins&&!day.completed.includes(t.id);
-}).slice(0,4);
-if(!upcoming.length)upcoming=studyTasks.filter(t=>!day.completed.includes(t.id)).slice(0,4);
-$('#upcomingList').innerHTML=upcoming.length?upcoming.map(t=>`<div class="task-row"><div class="task-time">${t.start}<br>${t.end}</div><div class="task-dot" style="--task-color:${subjects[t.subject].color}"></div><div><div class="task-name">${subjects[t.subject].name}</div><div class="task-detail">${t.title}</div></div><button class="task-check ${day.completed.includes(t.id)?'done':''}" data-complete="${t.id}" title="Tamamlandı">✓</button></div>`).join(''):'<div class="empty">Harika! Bugünkü çalışma parçalarını tamamladın.</div>';
-$('#nextTaskTitle').textContent=next?`${subjects[next.subject].name} · ${next.title}`:'Bugünkü program tamamlandı';
-$('#nextTaskTime').textContent=next?`${next.start} – ${next.end} · ${day.goals[next.id]||next.goal}`:'Kendine iyi bir mola ver.';
-$('#startNext').disabled=!next;
-$('#startNext').onclick=()=>{
-if(next){
-activeTaskId=next.id;
-setMode('focus',false);
-$('#timerTask').textContent=`${subjects[next.subject].name}: ${next.goal}`;
-startTimer();
-window.scrollTo({top:0,behavior:'smooth'});
-}
-};
-}
-
-function renderSchedule(){
-const done=progress();
-$('#scheduleDoneTag').textContent=`${done.done} / ${done.total} bitti`;
-$('#fullSchedule').innerHTML=schedule.map(t=>{
-const isStudy=t.kind==='study',isDone=day.completed.includes(t.id),now=currentScheduleItem()?.id===t.id;
-const label=t.kind==='study'?subjects[t.subject].name:t.kind==='break'?'Kısa mola':t.title;
-const c=isStudy?subjects[t.subject].color:t.kind==='break'?'#91a0ba':'#ffc978';
-return `<div class="schedule-item ${isDone?'is-done':''} ${now?'is-now':''}" style="--task-color:${c}"><div class="schedule-time">${t.start}<br><span class="muted">${t.end}</span></div><div class="schedule-line"><i class="schedule-dot"></i></div><div><div class="schedule-subject">${escapeHTML(label)} · ${escapeHTML(t.title)}</div><div class="schedule-desc">${escapeHTML(t.desc)}</div><div class="schedule-meta"><span class="mini-chip">${t.minutes} dk</span>${t.goal?`<input class="goal-input" data-goal="${t.id}" aria-label="${escapeHTML(t.title)} küçük hedefi" placeholder="Bu blok için küçük hedefin..." value="${escapeHTML(day.goals[t.id]??t.goal)}">`:''}${now?'<span class="mini-chip" style="color:var(--cyan)">ŞİMDİ</span>':''}</div></div>${isStudy?`<button class="task-check ${isDone?'done':''}" data-complete="${t.id}" title="Tamamlandı olarak işaretle">✓</button>`:'<span style="width:23px"></span>'}</div>`;
-}).join('');
-}
-
-function renderQuestions(){
-const q=day.questions,total=q.correct+q.wrong+q.blank,acc=q.correct+q.wrong?Math.round(q.correct/(q.correct+q.wrong)*100):0;
-$('#qTotal').textContent=total;
-$('#qCorrect').textContent=q.correct;
-$('#qWrong').textContent=q.wrong;
-$('#qBlank').textContent=q.blank;
-$('#accuracyBar').style.width=acc+'%';
-$('#accuracyText').textContent=total?`Cevapladığın sorularda doğruluk oranın %${acc}. Her yanlış, tekrar edeceğin yeri gösterir.`:'İlk soru kaydını eklediğinde doğruluk oranın burada görünecek.';
-let html='';
-day.questionEntries.slice().reverse().forEach(e=>{
-html+=`<div class="q-entry"><div><strong>${escapeHTML(e.subject)} · ${e.total} soru</strong><p>${e.correct} doğru · ${e.wrong} yanlış · ${e.blank} boş · ${escapeHTML(e.detail||'Not eklenmedi')}</p></div><span class="q-tag ${e.wrong===0?'correct':''}">${e.wrong?`${e.wrong} yanlış`:'Temiz kayıt'}</span></div>`;
-});
-day.mistakes.slice().reverse().forEach(e=>{
-html+=`<div class="q-entry"><div><strong>↳ ${escapeHTML(e.subject)}</strong><p>${escapeHTML(e.why)}</p></div><span class="q-tag">TEKRAR</span></div>`;
-});
-$('#questionEntries').innerHTML=html||'<div class="empty">Henüz kayıt yok. İlk çalışmanı ekleyebilirsin.</div>';
-}
-
-function renderNotes(){
-if(document.activeElement!==$('#dailyNotes'))$('#dailyNotes').value=day.notes||'';
-$('#noteCount').textContent=(day.notes||'').length+' karakter';
-}
-
-function getLast7(){
-const out=[];
-for(let i=6;i>=0;i--){
-const d=new Date();d.setDate(d.getDate()-i);
-const key=localDateKey(d);
-out.push({key,label:new Intl.DateTimeFormat('tr-TR',{weekday:'short'}).format(d).replace('.',''),data:state.days[key]||freshDay()});
-}
-return out;
-}
-
-function renderAnalytics(){
-const days=getLast7(),max=Math.max(60,...days.map(x=>x.data.focusMinutes||0));
-$('#weekChart').innerHTML=days.map(x=>{
-const v=x.data.focusMinutes||0;
-return `<div class="chart-col"><span class="chart-value">${v} dk</span><div class="chart-track"><div class="chart-fill" style="height:${Math.max(v?3:0,v/max*100)}%"></div></div><span class="chart-day">${escapeHTML(x.label)}</span></div>`;
-}).join('');
-const focus=days.reduce((a,x)=>a+(x.data.focusMinutes||0),0);
-const tasks=days.reduce((a,x)=>a+(x.data.completed||[]).length,0);
-const questions=days.reduce((a,x)=>a+(x.data.questions?.correct||0)+(x.data.questions?.wrong||0)+(x.data.questions?.blank||0),0);
-$('#weekFocus').textContent=fmtMin(focus);
-$('#weekTasks').textContent=tasks;
-$('#weekQuestions').textContent=questions;
-$('#chartGoalLabel').textContent=`Günlük hedef: ${state.settings.dailyGoal||150} dk`;
-const most=days.reduce((a,x)=>x.data.focusMinutes>a.data.focusMinutes?x:a,days[0]);
-const insights=[
-['◷','Odak ritmin',focus?`Son 7 günde toplam ${fmtMin(focus)} odak süresi kaydettin.`:'Zamanlayıcıyla tamamladığın ilk odak oturumu burada görünecek.'],
-['✦','En verimli gün',focus?`${most.label} günü ${fmtMin(most.data.focusMinutes)} odak süresiyle öne çıktı.`:'İlerlemeni görmek için zamanlayıcıyı kullan.'],
-['✓','İstikrar',`${tasks} çalışma parçasını tamamladın. Küçük adımlar birikerek ilerleme oluşturur.`]
-];
-$('#insights').innerHTML=insights.map(x=>`<div class="insight"><div class="insight-icon">${x[0]}</div><div><strong>${x[1]}</strong><p>${x[2]}</p></div></div>`).join('');
-$('#subjectProgress').innerHTML=Object.entries(subjects).map(([id,s])=>{
-const total=studyTasks.filter(t=>t.subject===id),done=total.filter(t=>day.completed.includes(t.id)).length,pct=Math.round(done/total.length*100);
-return `<div class="subject-card" style="padding:10px 0;border:0"><div class="subject-top"><span class="subject-name">${s.name}</span><span class="subject-time">${done} / ${total.length} parça · %${pct}</span></div><div class="bar"><i style="width:${pct}%;background:${s.color}"></i></div></div>`;
-}).join('');
-}
-
-function streak(){
-let count=0,d=new Date();
-for(let i=0;i<365;i++){
-const k=localDateKey(d),v=state.days[k];
-if(v&&(v.completed?.length||v.focusMinutes||((v.questions?.correct||0)+(v.questions?.wrong||0)+(v.questions?.blank||0))))count++;
-else if(i>0)break;
-d.setDate(d.getDate()-1);
-}
-$('#streakNum').textContent=count;
-}
-
-function renderAll(){
-day=getDay();
-renderDate();
-renderHome();
-renderSchedule();
-renderQuestions();
-renderNotes();
-renderAnalytics();
-streak();
-$('#focusSettingLabel').textContent=state.settings.focus;
-$('#breakSettingLabel').textContent=state.settings.short;
-}
-
-function setPage(name){
-const pageNames={home:'Genel Bakış',schedule:'Ders Programı',questions:'Soru & Yanlış Defteri',notes:'Not Defteri',analytics:'İlerleme Analizi',settings:'Ayarlar & Yedekleme'};
-$$('.page').forEach(p=>p.classList.toggle('active',p.id===`page-${name}`));
-$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
-$('#crumbName').textContent=pageNames[name]||'Genel Bakış';
-if(name==='analytics')renderAnalytics();
-if(name==='schedule')renderSchedule();
-window.scrollTo({top:0,behavior:'smooth'});
-}
-
-$$('[data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
-$('#quickHome').addEventListener('click',()=>setPage('home'));
-
-document.addEventListener('input',e=>{
-const g=e.target.closest('[data-goal]');
-if(!g)return;
-day.goals[g.dataset.goal]=g.value;
-saveState();
-});
-
-document.addEventListener('click',e=>{
-const b=e.target.closest('[data-complete]');
-if(!b)return;
-const id=b.dataset.complete;
-if(day.completed.includes(id))day.completed=day.completed.filter(x=>x!==id);
-else day.completed.push(id);
-saveState();
-renderHome();
-renderSchedule();
-renderAnalytics();
-streak();
-toast(day.completed.includes(id)?'Çalışma parçası tamamlandı. Güzel iş!':'Tamamlandı işareti kaldırıldı.');
-});
-
-function modeDuration(mode){
-return mode==='focus'?state.settings.focus*60:mode==='short'?state.settings.short*60:state.settings.long*60;
-}
-
-function setMode(mode,reset=true){
-if(timer.running)stopTimer(false);
-timer.mode=mode;
-timer.duration=modeDuration(mode);
-if(reset)timer.remaining=timer.duration;
-$$('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
-$('#timerMode').textContent=mode==='focus'?'ODAK ZAMANI':mode==='short'?'KISA MOLA':'UZUN MOLA';
-$('#timerHint').textContent=mode==='focus'?'Tek bir işe odaklan. Bildirimleri sessize al.':'Biraz hareket et, su iç ve zihnini dinlendir.';
-renderTimer();
-}
-
-function renderTimer(){
-const sec=Math.max(0,timer.remaining);
-const m=String(Math.floor(sec/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');
-$('#timerTime').textContent=`${m}:${s}`;
-$('#timerRing').style.setProperty('--p',timer.duration?timer.remaining/timer.duration*100:0);
-$('#timerStatus').textContent=timer.running?'ÇALIŞIYOR':'HAZIR';
-$('#timerStart').textContent=timer.running?'Ⅱ Duraklat':'▶ Başlat';
-$('#timerStart').classList.toggle('primary',!timer.running);
-}
-
-function startTimer(){
-if(timer.running){stopTimer();return}
-if(timer.remaining<=0)timer.remaining=timer.duration;
-timer.running=true;
-timer.startedAt=Date.now();
-$('#timerHint').textContent='Güzel gidiyorsun. Bu süre senin.';
-timer.interval=setInterval(()=>{
-timer.remaining=Math.max(0,timer.remaining-1);
-renderTimer();
-if(timer.remaining<=0)finishTimer();
-},1000);
-renderTimer();
-}
-
-function stopTimer(showHint=true){
-if(timer.interval)clearInterval(timer.interval);
-timer.interval=null;
-timer.running=false;
-renderTimer();
-if(showHint)$('#timerHint').textContent='Sayaç duraklatıldı. Hazır olduğunda devam et.';
-}
-
-function resetTimer(){
-stopTimer(false);
-timer.remaining=timer.duration;
-renderTimer();
-$('#timerHint').textContent='Sayaç sıfırlandı. Hazır olduğunda başla.';
-}
-
-function finishTimer(){
-stopTimer(false);
-timer.remaining=0;
-renderTimer();
-if(timer.mode==='focus'){
-day.focusMinutes+=Math.round(timer.duration/60);
-saveState();
-renderHome();
-renderAnalytics();
-toast(`${Math.round(timer.duration/60)} dakikalık odak tamamlandı. Harika!`);
-if(state.settings.sound)beep();
-setMode('short');
-}else{
-toast('Molan bitti. Hazırsan yeni bir odak turu başlat.');
-if(state.settings.sound)beep();
-setMode('focus');
-}
-}
-
-function beep(){
-try{
-const ctx=new(window.AudioContext||window.webkitAudioContext)(),osc=ctx.createOscillator(),gain=ctx.createGain();
-osc.connect(gain);gain.connect(ctx.destination);
-osc.frequency.value=660;
-gain.gain.setValueAtTime(.0001,ctx.currentTime);
-gain.gain.exponentialRampToValueAtTime(.08,ctx.currentTime+.03);
-gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.35);
-osc.start();osc.stop(ctx.currentTime+.36);
-osc.onended=()=>ctx.close();
-}catch(e){}
-}
-
-$$('.tab-btn').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+const STUDY=schedule.filter(x=>x.kind==='study');
+const DEFAULT={focus:25,short:5,long:25,dailyGoal:150,dark:false,sound:true,tips:true};
+const dateKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const freshDay=()=>({completed:[],goals:{},focusSeconds:0,questions:[],mistakes:[],notes:'',escapes:0});
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.days)return{settings:{...DEFAULT,...x.settings},days:x.days,activeId:x.activeId||'a1',timer:x.timer||null};}catch(e){}return{settings:{...DEFAULT},days:{},activeId:'a1',timer:null};}
+let state=load(),day=getDay(),timer={mode:'focus',duration:state.settings.focus*60,remaining:state.settings.focus*60,running:false,endAt:null,credited:0,interval:null};
+function getDay(k=dateKey()){if(!state.days[k])state.days[k]=freshDay();const d=state.days[k];d.completed=d.completed||[];d.goals=d.goals||{};d.questions=d.questions||[];d.mistakes=d.mistakes||[];d.focusSeconds=d.focusSeconds||0;d.escapes=d.escapes||0;return d;}
+function persist(){try{state.timer=timer&&timer.running?{mode:timer.mode,duration:timer.duration,remaining:remaining(),endAt:timer.endAt,startedAt:timer.startedAt,credited:timer.credited}:null;localStorage.setItem(KEY,JSON.stringify(state));}catch(e){notify('Tarayıcı depolama alanı dolu olabilir. Yedek al.');}}
+function notify(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(notify.t);notify.t=setTimeout(()=>el.classList.remove('show'),2300);}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const fmt=n=>n<60?`${Math.round(n)} dk`:`${Math.floor(n/60)} sa ${Math.round(n%60)} dk`;
+const totals=()=>({done:day.completed.length,total:STUDY.length,minutes:STUDY.filter(x=>day.completed.includes(x.id)).reduce((a,x)=>a+x.min,0)});
+function selected(){return schedule.find(x=>x.id===state.activeId)||STUDY[0];}
+function renderDate(){const d=new Date();$('#todayDate').textContent=new Intl.DateTimeFormat('tr-TR',{weekday:'long',day:'numeric',month:'long'}).format(d);const h=d.getHours();$('#welcomeTitle').innerHTML=h<11?'Güne güzel bir başlangıç yap.<br><span>İlk adımını şimdi at.</span>':h<17?'Bugün kendin için<br><span>bir adım daha at.</span>':'Bugünü güzelce tamamla.<br><span>Yarın yeniden devam.</span>';}
+function renderHome(){const p=totals(),percent=Math.round(p.done/p.total*100),q=questionTotals([day]);$('#dayRing').style.setProperty('--p',percent);$('#dayPercent').textContent=percent+'%';$('#doneText').textContent=`${p.done} / ${p.total} parça`;$ ('#doneMessage').textContent=percent===100?'Bugünkü planını tamamladın. Eline sağlık!':p.done?`${p.total-p.done} küçük adım daha var.`:'İlk tikini at, ritmini yakala.';$('#plannedText').textContent=`${p.minutes} / 260 dk`;$ ('#focusStat').textContent=fmt(day.focusSeconds/60);$('#questionStat').textContent=q.total;$('#accuracyStat').textContent=q.correct+q.wrong?Math.round(q.correct/(q.correct+q.wrong)*100)+'%':'—';$('#blockStat').textContent=`${p.done} / ${p.total}`;renderNext();$('#escapeCount').textContent=day.escapes;}
+function renderNext(){const now=new Date(),mins=now.getHours()*60+now.getMinutes();let list=STUDY.filter(x=>{const [h,m]=x.start.split(':').map(Number);return h*60+m>=mins&&!day.completed.includes(x.id)}).slice(0,4);if(!list.length)list=STUDY.filter(x=>!day.completed.includes(x.id)).slice(0,4);$('#nextList').innerHTML=list.length?list.map(x=>`<div class="next-row"><div class="next-time">${x.start}<br>${x.end}</div><i class="dot" style="--c:${SUBJECT[x.subject].color}"></i><div><div class="next-name">${SUBJECT[x.subject].name}</div><div class="next-desc">${esc(x.title)}</div></div><button class="check ${day.completed.includes(x.id)?'done':''}" data-check="${x.id}">✓</button></div>`).join(''):'<div class="empty">Bugünkü çalışma parçalarını tamamladın.</div>';$('#miniDone').textContent=`${totals().done} / ${STUDY.length}`;$('#miniBar').style.width=totals().done/STUDY.length*100+'%';}
+function renderSchedule(){const groups=[...new Set(schedule.map(x=>x.group))];$('#scheduleGroups').innerHTML=groups.map(g=>{const items=schedule.filter(x=>x.group===g);const studyM=items.filter(x=>x.kind==='study').reduce((a,x)=>a+x.min,0);return `<div class="card group"><div class="group-head"><div><b>${g}</b><small>${items[0].start} – ${items.at(-1).end}</small></div><span class="tag">${studyM?studyM+' dk odak':items.reduce((a,x)=>a+x.min,0)+' dk ara'}</span></div><div class="items">${items.map(x=>{const st=x.kind==='study',done=day.completed.includes(x.id),active=state.activeId===x.id,c=st?SUBJECT[x.subject].color:x.kind==='break'?'#91a0b6':'#d7a452';return `<div class="item ${done?'done':''} ${active?'selected':''}" data-select="${x.id}" style="--c:${c}"><div class="item-time">${x.start}<br>${x.end}</div><i class="item-node"></i><div><div class="item-title">${esc(x.title)}</div><div class="item-desc">${esc(x.desc)}</div><div class="item-meta"><span class="tag">${x.min} dk ${st?'odak':'ara'}</span>${st?`<input class="goal-input" data-goal="${x.id}" value="${esc(day.goals[x.id]??x.goal)}" placeholder="Blok hedefin..." aria-label="Blok hedefi">`:''}</div></div>${st?`<button class="check ${done?'done':''}" data-check="${x.id}" aria-label="Tamamlandı">✓</button>`:'<span></span>'}</div>`}).join('')}</div></div>`}).join('');const a=selected();$('#activeName').textContent=a.subject?`${SUBJECT[a.subject].name} · ${a.title}`:a.title;$('#activeTime').textContent=`${a.start} – ${a.end} · ${a.min} dakika`;$ ('#activeGoal').value=day.goals[a.id]??a.goal??'';renderTimerLabels();}
+function questionTotals(days){return days.reduce((a,d)=>{(d.questions||[]).forEach(q=>{a.correct+=q.correct;a.wrong+=q.wrong;a.blank+=q.blank;a.total+=q.total||q.correct+q.wrong+q.blank;});return a;},{correct:0,wrong:0,blank:0,total:0});}
+function renderQuestions(){const t=questionTotals([day]);$('#qTotal').textContent=t.total;$('#qCorrect').textContent=t.correct;$('#qWrong').textContent=t.wrong;$('#qBlank').textContent=t.blank;const mistakes=Object.entries(state.days).flatMap(([k,d])=>(d.mistakes||[]).map(m=>({...m,date:k}))).sort((a,b)=>b.created-a.created);$('#mistakeCount').textContent=mistakes.filter(x=>!x.resolved).length+' açık kayıt';$('#mistakeList').innerHTML=mistakes.length?mistakes.map(x=>`<div class="record ${x.resolved?'resolved':''}"><div><b>${esc(x.subject)}</b><p>${esc(x.why)} · ${x.date}</p></div><div class="record-actions"><button class="btn small" data-resolve="${x.id}">${x.resolved?'Geri al':'Tekrar çözüldü'}</button><button class="btn small danger" data-delete="${x.id}">Sil</button></div></div>`).join(''):'<div class="empty">Henüz tekrar kaydı yok.</div>';const sessions=Object.entries(state.days).flatMap(([k,d])=>(d.questions||[]).map(q=>({...q,date:k}))).sort((a,b)=>b.created-a.created);$('#questionHistory').innerHTML=sessions.length?sessions.slice(0,20).map(q=>`<div class="record"><div><b>${esc(q.subject)} · ${q.total} soru</b><p>${q.correct} doğru · ${q.wrong} yanlış · ${q.blank} boş${q.note?' · '+esc(q.note):''}</p></div><span class="tag">${q.date}</span></div>`).join(''):'<div class="empty">Henüz soru oturumu eklemedin.</div>';}
+function renderNotes(){if(document.activeElement!==$('#dailyNotes'))$('#dailyNotes').value=day.notes||'';$('#noteChars').textContent=(day.notes||'').length+' karakter';}
+function recentDays(){const out=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);out.push({key:dateKey(d),label:new Intl.DateTimeFormat('tr-TR',{weekday:'short'}).format(d).replace('.',''),data:state.days[dateKey(d)]||freshDay()});}return out;}
+function renderAnalytics(){const days=recentDays(),max=Math.max(state.settings.dailyGoal,...days.map(x=>x.data.focusSeconds/60),30),qs=days.reduce((a,x)=>a+questionTotals([x.data]).total,0),focus=days.reduce((a,x)=>a+x.data.focusSeconds/60,0),blocks=days.reduce((a,x)=>a+x.data.completed.length,0);$('#weekFocus').textContent=fmt(focus);$('#weekBlocks').textContent=blocks;$('#weekQuestions').textContent=qs;$('#goalLegend').textContent=state.settings.dailyGoal+' dk';$('#weekChart').innerHTML=days.map(x=>{const v=Math.round(x.data.focusSeconds/60),h=Math.max(v?2:0,v/max*100),line=state.settings.dailyGoal/max*142;return `<div class="chart-col"><span class="chart-value">${v}</span><div class="chart-track"><i class="goal-line" style="bottom:${line}px"></i><i class="chart-fill" style="height:${h}%"></i></div><span class="chart-day">${esc(x.label)}</span></div>`}).join('');const best=days.reduce((a,x)=>x.data.focusSeconds>a.data.focusSeconds?x:a,days[0]);$('#insights').innerHTML=`<div class="insight"><i class="insight-icon">◷</i><div><b>Haftalık odak</b><p>Son 7 günde ${fmt(focus)} odak süresi kaydettin.</p></div></div><div class="insight"><i class="insight-icon">✦</i><div><b>En verimli gün</b><p>${best.label} günü ${fmt(best.data.focusSeconds/60)} ile öne çıktı.</p></div></div><div class="insight"><i class="insight-icon">✓</i><div><b>İstikrar</b><p>${blocks} çalışma parçasını tamamladın. Küçük adımlar birikir.</p></div></div>`;const names=['AYT Matematik','TYT Matematik','Paragraf','Edebiyat','Diğer'];$('#subjectDistribution').innerHTML=names.map(n=>{const count=days.reduce((a,x)=>a+(x.data.questions||[]).filter(q=>q.subject===n).reduce((s,q)=>s+q.total,0),0);return `<div class="subject-row"><div class="subject-row-top"><span>${n}</span><b>${count} soru</b></div><div class="bar"><i style="width:${qs?count/Math.max(1,...names.map(z=>days.reduce((a,x)=>a+(x.data.questions||[]).filter(q=>q.subject===z).reduce((s,q)=>s+q.total,0),0)))*100:0}%"></i></div></div>`}).join('');}
+function renderAll(){day=getDay();renderDate();renderHome();renderSchedule();renderQuestions();renderNotes();renderAnalytics();fillSettings();}
+function page(name){const names={home:'Genel Bakış',schedule:'Ders Programı',questions:'Soru & Yanlış Defteri',notes:'Not Defteri',analytics:'İlerleme Analizi',settings:'Ayarlar & Yedekleme'};$$('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+name));$$('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===name));$('#crumb').textContent=names[name];if(name==='analytics')renderAnalytics();scrollTo({top:0,behavior:'smooth'});}
+$$('[data-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+document.addEventListener('click',e=>{const check=e.target.closest('[data-check]');if(check){e.stopPropagation();const id=check.dataset.check;day.completed=day.completed.includes(id)?day.completed.filter(x=>x!==id):[...day.completed,id];persist();renderHome();renderSchedule();renderAnalytics();notify('İlerlemen kaydedildi.');return;}const item=e.target.closest('[data-select]');if(item){state.activeId=item.dataset.select;persist();renderSchedule();drawTimer();}});
+document.addEventListener('input',e=>{const g=e.target.closest('[data-goal]');if(g){day.goals[g.dataset.goal]=g.value;persist();if(g.dataset.goal===state.activeId)$('#timerGoal').textContent=g.value||'Bu blok için hedefini belirle.';}});
+$('#activeGoal').addEventListener('input',e=>{day.goals[state.activeId]=e.target.value;const input=$(`[data-goal="${state.activeId}"]`);if(input)input.value=e.target.value;$('#timerGoal').textContent=e.target.value||'Bu blok için hedefini belirle.';persist();});
+function duration(mode){return(mode==='focus'?state.settings.focus:mode==='short'?state.settings.short:state.settings.long)*60;}
+function remaining(){return timer.running&&timer.endAt?Math.max(0,Math.ceil((timer.endAt-Date.now())/1000)):timer.remaining;}
+function modeLabel(){return timer.mode==='focus'?'ODAK ZAMANI':timer.mode==='short'?'KISA MOLA':'UZUN MOLA';}
+function renderTimerLabels(){const a=selected();$('#timerTask').textContent=a.subject?`${SUBJECT[a.subject].name} · ${a.title}`:a.title;$('#timerGoal').textContent=day.goals[a.id]||a.goal||'Bu blok için küçük hedefini belirle.';}
+function drawTimer(){const r=remaining();$('#timerTime').textContent=String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0');$('#timerRing').style.setProperty('--p',timer.duration?100*r/timer.duration:0);$('#timerState').textContent=timer.running?'ÇALIŞIYOR':'HAZIR';$('#timerStart').textContent=timer.running?'Ⅱ Duraklat':'▶ Başlat';$('#timerMode').textContent=modeLabel();$$('[data-mode]').forEach(x=>x.classList.toggle('active',x.dataset.mode===timer.mode));renderTimerLabels();$('#timerTip').textContent=timer.mode==='focus'?'20. dakikada sıkılırsan masadan kalkma; yalnızca bloğun bitmesine odaklan.':'Kısa molalarda ekrana veya bilgisayara dalma; biraz hareket et ve zihnini dinlendir.';}
+function creditFocus(seconds){if(timer.mode==='focus'&&seconds>0){day.focusSeconds+=seconds;persist();renderHome();renderAnalytics();}}
+function stopTimer(credit=true){const left=remaining();if(timer.interval)clearInterval(timer.interval);timer.interval=null;if(timer.running&&credit&&timer.mode==='focus'){const elapsed=Math.max(0,(timer.segmentStartRemaining??timer.remaining)-left);timer.credited+=elapsed;creditFocus(elapsed);}timer.remaining=left;timer.running=false;timer.endAt=null;persist();drawTimer();}
+function startTimer(){if(timer.running){stopTimer(true);return;}if(timer.remaining<=0)timer.remaining=timer.duration;timer.running=true;timer.segmentStartRemaining=timer.remaining;timer.startedAt=Date.now();timer.endAt=Date.now()+timer.remaining*1000;persist();drawTimer();timer.interval=setInterval(()=>{drawTimer();if(remaining()<=0)finishTimer();},250);}
+function resetTimer(){stopTimer(false);timer.remaining=timer.duration;timer.credited=0;timer.endAt=null;persist();drawTimer();notify('Zamanlayıcı sıfırlandı.');}
+function finishTimer(){const mode=timer.mode;if(timer.interval)clearInterval(timer.interval);timer.interval=null;if(mode==='focus'){const spent=Math.max(0,timer.duration-timer.credited);creditFocus(spent);notify('Odak süren tamamlandı. Eline sağlık.');}else notify('Mola tamamlandı. Hazırsan devam et.');if(state.settings.sound)beep();timer.running=false;timer.endAt=null;timer.mode=mode==='focus'?'short':'focus';timer.duration=duration(timer.mode);timer.remaining=timer.duration;timer.credited=0;persist();drawTimer();}
+function completeActive(){stopTimer(true);const id=state.activeId;if(!day.completed.includes(id))day.completed.push(id);persist();renderHome();renderSchedule();notify('Aktif blok tamamlandı. Güzel iş.');}
+function beep(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=620;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.055,c.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.3);o.start();o.stop(c.currentTime+.31);o.onended=()=>c.close();}catch(e){}}
+$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{stopTimer(true);timer.mode=b.dataset.mode;timer.duration=duration(timer.mode);timer.remaining=timer.duration;timer.credited=0;persist();drawTimer();}));
 $('#timerStart').addEventListener('click',startTimer);
 $('#timerReset').addEventListener('click',resetTimer);
-
-$('#questionForm').addEventListener('submit',e=>{
-e.preventDefault();
-const correct=Number($('#qCorrectInput').value)||0,wrong=Number($('#qWrongInput').value)||0,blank=Number($('#qBlankInput').value)||0;
-if(correct+wrong+blank<=0){toast('En az bir soru sayısı girmelisin.');return}
-day.questions.correct+=correct;
-day.questions.wrong+=wrong;
-day.questions.blank+=blank;
-day.questionEntries.push({subject:$('#qSubject').value,correct,wrong,blank,total:correct+wrong+blank,detail:$('#qDetail').value.trim(),at:Date.now()});
-saveState();
-e.target.reset();
-$('#qCorrectInput').value=$('#qWrongInput').value=$('#qBlankInput').value=0;
-renderQuestions();
-renderHome();
-renderAnalytics();
-toast('Soru kaydın eklendi.');
-});
-
-$('#mistakeForm').addEventListener('submit',e=>{
-e.preventDefault();
-const subject=$('#mistakeSubject').value.trim(),why=$('#mistakeWhy').value.trim();
-if(!subject||!why){toast('Ders / konu ve açıklama alanını doldur.');return}
-day.mistakes.push({subject,why,at:Date.now()});
-saveState();
-e.target.reset();
-renderQuestions();
-toast('Yanlış notun kaydedildi.');
-});
-
-$('#dailyNotes').addEventListener('input',e=>{
-day.notes=e.target.value;
-saveState();
-renderNotesCount();
-});
-
-function renderNotesCount(){
-$('#noteCount').textContent=$('#dailyNotes').value.length+' karakter';
-$('#notesSaved').textContent='Kaydedildi ✓';
-}
-
-$('#clearNotes').addEventListener('click',()=>{
-if(confirm('Bugünün notlarını tamamen temizlemek istiyor musun?')){
-day.notes='';
-saveState();
-renderNotes();
-$('#notesSaved').textContent='Notlar temizlendi';
-}
-});
-
-function applyTheme(dark){
-state.settings.dark=dark;
-document.body.classList.toggle('light',!dark);
-document.documentElement.style.colorScheme=dark?'dark':'light';
-$('#themeBtn').textContent=dark?'☼':'☾';
-$('#settingTheme').checked=dark;
-}
-
-$('#themeBtn').addEventListener('click',()=>{
-applyTheme(!state.settings.dark);
-saveState();
-});
-
-$('#settingTheme').addEventListener('change',e=>{
-applyTheme(e.target.checked);
-saveState();
-});
-
-$('#saveSettings').addEventListener('click',()=>{
-const f=Number($('#settingFocus').value),b=Number($('#settingBreak').value),l=Number($('#settingLong').value),g=Number($('#settingGoal').value);
-if(!Number.isFinite(f)||f<5||f>90||!Number.isFinite(b)||b<1||b>30||!Number.isFinite(l)||l<5||l>60||!Number.isFinite(g)||g<15||g>600){
-toast('Süreleri ve günlük hedefi belirtilen aralıklarda gir.');
-return;
-}
-state.settings.focus=f;
-state.settings.short=b;
-state.settings.long=l;
-state.settings.dailyGoal=g;
-state.settings.sound=$('#settingSound').checked;
-saveState();
-setMode(timer.mode);
-$('#focusSettingLabel').textContent=f;
-$('#breakSettingLabel').textContent=b;
-toast('Ayarların kaydedildi.');
-});
-
-function downloadFile(name,content,type){
-const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
-a.href=url;a.download=name;a.click();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-$('#exportBtn').addEventListener('click',()=>{
-const payload={app:'StudyFlow',version:2,exportedAt:new Date().toISOString(),...state};
-downloadFile(`studyflow-yedek-${localDateKey()}.json`,JSON.stringify(payload,null,2),'application/json');
-toast('Yedek dosyan hazır.');
-});
-
-$('#importFile').addEventListener('change',async e=>{
-const file=e.target.files[0];
-if(!file)return;
-try{
-const data=JSON.parse(await file.text());
-if(!data||typeof data!=='object'||!data.days||!data.settings)throw new Error('format');
-if(!confirm('Bu yedek mevcut StudyFlow verilerinin yerine yüklenecek. Devam edilsin mi?'))return;
-state={settings:{...DEFAULT_SETTINGS,...data.settings},days:data.days};
-saveState();
+$('#timerComplete').addEventListener('click',completeActive);
+$('#escapeAdd').addEventListener('click',()=>{day.escapes++;persist();$('#escapeCount').textContent=day.escapes;notify('Fark ettin, kaydettin ve devam edebilirsin.');});
+$('#escapeReset').addEventListener('click',()=>{day.escapes=0;persist();$('#escapeCount').textContent='0';});
+function n(id){return Math.max(0,Number($(id).value)||0);}
+$('#questionForm').addEventListener('submit',e=>{e.preventDefault();const correct=n('#qCorrect'),wrong=n('#qWrong'),blank=n('#qBlank');if(correct+wrong+blank===0){notify('En az bir soru sayısı girmelisin.');return;}day.questions.push({id:cryptoId(),subject:$('#qSubject').value,correct,wrong,blank,total:correct+wrong+blank,note:$('#qNote').value.trim(),created:Date.now()});persist();e.target.reset();$('#qCorrect').value=$('#qWrong').value=$('#qBlank').value=0;renderQuestions();renderHome();renderAnalytics();notify('Soru kaydı eklendi.');});
+$('#mistakeForm').addEventListener('submit',e=>{e.preventDefault();const subject=$('#mSubject').value.trim(),why=$('#mWhy').value.trim();if(!subject||!why)return;day.mistakes.push({id:cryptoId(),subject,why,resolved:false,created:Date.now()});persist();e.target.reset();renderQuestions();notify('Tekrar kaydı eklendi.');});
+$('#mistakeList').addEventListener('click',e=>{const r=e.target.closest('[data-resolve]'),d=e.target.closest('[data-delete]');if(r||d){for(const x of Object.values(state.days)){if(r){const m=(x.mistakes||[]).find(y=>y.id===r.dataset.resolve);if(m)m.resolved=!m.resolved;}if(d)x.mistakes=(x.mistakes||[]).filter(y=>y.id!==d.dataset.delete);}persist();renderQuestions();}});
+$('#dailyNotes').addEventListener('input',()=>{day.notes=$('#dailyNotes').value;persist();$('#noteChars').textContent=day.notes.length+' karakter';$('#noteStatus').textContent='Kaydedildi ✓';});
+$('#clearNotes').addEventListener('click',()=>{if(confirm('Bugünün notlarını silmek istiyor musun?')){day.notes='';persist();renderNotes();notify('Notlar temizlendi.');}});
+function applyTheme(dark){state.settings.dark=dark;document.body.classList.toggle('dark',dark);document.documentElement.style.colorScheme=dark?'dark':'light';$('#themeButton').textContent=dark?'☼':'☾';$('#setDark').checked=dark;}
+$('#themeButton').addEventListener('click',()=>{applyTheme(!state.settings.dark);persist();});
+$('#setDark').addEventListener('change',e=>{applyTheme(e.target.checked);persist();});
+$('#setSound').addEventListener('change',e=>{state.settings.sound=e.target.checked;persist();});
+$('#setTips').addEventListener('change',e=>{state.settings.tips=e.target.checked;persist();});
+function fillSettings(){$('#setFocus').value=state.settings.focus;$('#setShort').value=state.settings.short;$('#setLong').value=state.settings.long;$('#setGoal').value=state.settings.dailyGoal;$('#setDark').checked=state.settings.dark;$('#setSound').checked=state.settings.sound;$('#setTips').checked=state.settings.tips;}
+$('#saveSettings').addEventListener('click',()=>{const f=n('#setFocus'),s=n('#setShort'),l=n('#setLong'),g=n('#setGoal');if(f<1||f>180||s<1||s>60||l<1||l>120||g<1||g>600){notify('Süreleri belirtilen aralıklarda gir.');return;}state.settings.focus=f;state.settings.short=s;state.settings.long=l;state.settings.dailyGoal=g;applyTheme($('#setDark').checked);if(!timer.running){timer.duration=duration(timer.mode);timer.remaining=timer.duration;}persist();drawTimer();$('#focusDuration').textContent=f;$('#breakDuration').textContent=s;renderAnalytics();notify('Ayarlar kaydedildi.');});
+function cryptoId(){try{return crypto.randomUUID();}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2);}}
+$('#exportData').addEventListener('click',()=>{persist();const data={app:'Rota-YKS',version:1,exportedAt:new Date().toISOString(),...state};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rota-yks-yedek-'+dateKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);notify('Yedek dosyası indirildi.');});
+$('#importData').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(data.app!=='Rota-YKS'||!data.days||!data.settings)throw Error('format');if(!confirm('Yedek mevcut kayıtların yerine yüklenecek. Devam edilsin mi?'))return;state={settings:{...DEFAULT,...data.settings},days:data.days,activeId:data.activeId||'a1',timer:null};day=getDay();timer={mode:'focus',duration:state.settings.focus*60,remaining:state.settings.focus*60,running:false,endAt:null,credited:0,interval:null};persist();applyTheme(state.settings.dark);renderAll();drawTimer();notify('Yedek geri yüklendi.');}catch(err){notify('Geçerli bir Rota yedeği seçmelisin.');}finally{e.target.value='';}});
+$('#resetToday').addEventListener('click',()=>{if(!confirm('Bugünkü tikler, süre, sorular, yanlışlar, notlar ve kaçamak sayacı silinsin mi?'))return;stopTimer(false);state.days[dateKey()]=freshDay();day=getDay();persist();renderAll();drawTimer();notify('Bugünün kayıtları sıfırlandı.');});
+$('#deleteAll').addEventListener('click',()=>{if(!confirm('Bu tarayıcıdaki TÜM Rota verileri silinsin mi?'))return;if(!confirm('Bu işlem geri alınamaz. Emin misin?'))return;stopTimer(false);localStorage.removeItem(KEY);state={settings:{...DEFAULT},days:{},activeId:'a1',timer:null};day=getDay();timer={mode:'focus',duration:1500,remaining:1500,running:false,endAt:null,credited:0,interval:null};applyTheme(false);persist();renderAll();drawTimer();notify('Tüm veriler silindi.');});
+function restoreTimer(){const t=state.timer;if(!t||!t.running||!t.endAt)return;timer.mode=['focus','short','long'].includes(t.mode)?t.mode:'focus';timer.duration=Number(t.duration)||duration(timer.mode);timer.remaining=Math.max(0,Math.ceil((t.endAt-Date.now())/1000));timer.endAt=t.endAt;timer.running=true;timer.startedAt=Date.now();timer.segmentStartRemaining=timer.remaining;timer.credited=Number(t.credited)||0;if(timer.remaining<=0){finishTimer();return;}timer.interval=setInterval(()=>{drawTimer();if(remaining()<=0)finishTimer();},250);drawTimer();}
+let today=dateKey();
+setInterval(()=>{const k=dateKey();if(k!==today){today=k;day=getDay();renderAll();notify('Yeni gün başladı. Yeni çalışma sayfan hazır.');}},15000);
+window.addEventListener('beforeunload',()=>{if(timer.running&&timer.mode==='focus'){const el=Math.max(0,(timer.segmentStartRemaining??timer.remaining)-remaining());timer.credited+=el;day.focusSeconds+=el;}persist();});
 applyTheme(state.settings.dark);
-day=getDay();
-$('#settingFocus').value=state.settings.focus;
-$('#settingBreak').value=state.settings.short;
-$('#settingLong').value=state.settings.long;
-$('#settingGoal').value=state.settings.dailyGoal||150;
-$('#settingSound').checked=state.settings.sound;
+fillSettings();
 renderAll();
-setMode('focus');
-toast('Yedek başarıyla yüklendi.');
-}catch(err){
-toast('Bu dosya geçerli bir StudyFlow yedeği değil.');
-}finally{
-e.target.value='';
-}
-});
-
-$('#resetToday').addEventListener('click',()=>{
-if(confirm('Bugünün tamamlanma, süre, soru ve yanlış kayıtları silinecek. Notların da temizlenecek. Emin misin?')){
-state.days[localDateKey()]=freshDay();
-day=getDay();
-saveState();
-renderAll();
-toast('Bugünün ilerlemesi sıfırlandı.');
-}
-});
-
-$('#settingFocus').value=state.settings.focus;
-$('#settingBreak').value=state.settings.short;
-$('#settingLong').value=state.settings.long;
-$('#settingGoal').value=state.settings.dailyGoal||150;
-$('#settingSound').checked=state.settings.sound;
-applyTheme(state.settings.dark);
-setMode('focus');
-renderAll();
-
-let dayKey=localDateKey();
-setInterval(()=>{
-const k=localDateKey();
-if(k!==dayKey){
-dayKey=k;
-day=getDay();
-renderAll();
-toast('Yeni gün başladı. Yeni programın hazır.');
-}
-},30000);
+drawTimer();
+restoreTimer();
 })();
 </script>
 </body>
