@@ -3,33 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070d18">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="ROTA — Kişisel, kış temalı çalışma ve odak alanı.">
   <title>ROTA — Kişisel Çalışma Alanı</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #070c16;
-      --bg-deep: #050912;
-      --surface: #0c1422;
-      --surface-raised: #101c2d;
-      --surface-soft: #142238;
-      --surface-hover: #172840;
-      --line: rgba(164, 198, 232, .12);
-      --line-strong: rgba(164, 198, 232, .2);
-      --text: #edf6ff;
-      --text-soft: #c4d5e8;
-      --muted: #8599b1;
-      --muted-2: #61758e;
-      --blue: #a8d8ff;
-      --blue-strong: #73baff;
-      --blue-deep: #397fbd;
-      --blue-wash: rgba(116, 186, 255, .12);
-      --cyan: #a2edf5;
+      --bg: #000000;
+      --bg-deep: #000000;
+      --surface: #080a0d;
+      --surface-raised: #0e1218;
+      --surface-soft: #111820;
+      --surface-hover: #17212c;
+      --line: rgba(174, 211, 242, .13);
+      --line-strong: rgba(174, 211, 242, .24);
+      --text: #f0f7ff;
+      --text-soft: #cadced;
+      --muted: #8999aa;
+      --muted-2: #627386;
+      --blue: #c8e8ff;
+      --blue-strong: #8dcaff;
+      --blue-deep: #4c9ad7;
+      --blue-wash: rgba(130, 195, 248, .13);
+      --cyan: #c0f0ff;
       --green: #87d8bd;
       --red: #f09aa8;
       --amber: #edca8d;
-      --shadow: 0 18px 55px rgba(0, 0, 0, .28);
+      --shadow: 0 18px 55px rgba(0, 0, 0, .62);
+      --sidebar-width: 76px;
+      --sidebar-expanded-width: 264px;
       --radius-xl: 23px;
       --radius-lg: 17px;
       --radius-md: 12px;
@@ -453,6 +455,278 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
+
+
+    /* ARCTIC BLACK OVERRIDE — black first, icy blue as the single accent */
+    :root {
+      --bg: #000000;
+      --bg-deep: #000000;
+      --surface: #08090c;
+      --surface-raised: #0d1015;
+      --surface-soft: #11161d;
+      --surface-hover: #17212c;
+      --line: rgba(187, 218, 245, .13);
+      --line-strong: rgba(187, 218, 245, .25);
+      --text: #f1f7fd;
+      --text-soft: #cbdceb;
+      --muted: #8d9aa8;
+      --muted-2: #667484;
+      --blue: #d1ecff;
+      --blue-strong: #91ceff;
+      --blue-deep: #4f9fdc;
+      --blue-wash: rgba(145, 206, 255, .12);
+      --shadow: 0 18px 55px rgba(0, 0, 0, .72);
+      --sidebar-width: 76px;
+      --sidebar-expanded-width: 264px;
+    }
+    body {
+      background: #000 !important;
+      color: var(--text);
+    }
+    .app-shell { position: relative; z-index: 1; }
+    #snow-canvas { opacity: .96; }
+
+    /* Sidebar stays as an icon rail; hover or keyboard focus reveals the full panel. */
+    @media (min-width: 761px) {
+      .sidebar {
+        width: var(--sidebar-width) !important;
+        padding: 22px 10px 16px !important;
+        overflow: hidden;
+        background: rgba(3, 4, 6, .97) !important;
+        border-right: 1px solid rgba(157, 207, 247, .18) !important;
+        box-shadow: 8px 0 30px rgba(0,0,0,.35);
+        transition: width .28s cubic-bezier(.2,.75,.2,1), padding .28s ease, box-shadow .28s ease;
+      }
+      .sidebar:hover, .sidebar:focus-within {
+        width: var(--sidebar-expanded-width) !important;
+        padding: 22px 16px 16px !important;
+        box-shadow: 20px 0 55px rgba(0,0,0,.68), 0 0 30px rgba(89,164,225,.08);
+      }
+      main { margin-left: var(--sidebar-width) !important; }
+      .brand { justify-content: center; gap: 12px; padding: 4px 0 27px; transition: padding .2s ease; }
+      .brand > div { display: none; }
+      .sidebar:hover .brand, .sidebar:focus-within .brand { justify-content: flex-start; padding: 4px 10px 27px; }
+      .sidebar:hover .brand > div, .sidebar:focus-within .brand > div { display: block; }
+      .nav-label, .sidebar-note, .sidebar-foot { display: none; }
+      .sidebar:hover .nav-label, .sidebar:focus-within .nav-label,
+      .sidebar:hover .sidebar-note, .sidebar:focus-within .sidebar-note,
+      .sidebar:hover .sidebar-foot, .sidebar:focus-within .sidebar-foot { display: block; }
+      .nav-group { gap: 7px; margin-bottom: 19px; }
+      .nav-link {
+        justify-content: center;
+        gap: 0;
+        min-height: 46px;
+        padding: 9px 0;
+        overflow: hidden;
+        white-space: nowrap;
+        font-size: 0;
+        transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease, padding .2s ease;
+      }
+      .nav-link svg { width: 19px; height: 19px; }
+      .sidebar:hover .nav-link, .sidebar:focus-within .nav-link {
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 9px 12px;
+        font-size: 11px;
+      }
+      .sidebar:hover .sidebar-spacer, .sidebar:focus-within .sidebar-spacer { min-height: 12px; }
+    }
+
+    /* Keep every surface genuinely black; blue is reserved for actions and detail. */
+    .card, .progress-card, .setting-card, .note-editor, .chart-card, .schedule-group,
+    .form-card, .note-box, .timer-card, .sidebar-note {
+      background: linear-gradient(145deg, #0b0d10, #050607 78%) !important;
+      border-color: rgba(177, 211, 239, .13) !important;
+    }
+    .hero {
+      background:
+        radial-gradient(ellipse at 92% 5%, rgba(104, 179, 239, .10), transparent 35%),
+        linear-gradient(125deg, #0a0c0f, #020304 78%) !important;
+      border-color: rgba(167, 211, 246, .2) !important;
+    }
+    .hero h1 span, .quick-focus-time, .eyebrow, .hero-kicker { color: var(--blue) !important; }
+    .hero p, .progress-copy p, .page-subtitle { color: #9aa8b7 !important; }
+    .active-block, .quick-focus {
+      background: linear-gradient(110deg, #0b0e12, #030405 85%) !important;
+      border-color: rgba(153, 207, 249, .23) !important;
+    }
+    .field, select, textarea, .goal-input {
+      color: var(--text) !important;
+      background: #030405 !important;
+      border-color: rgba(174, 211, 242, .18) !important;
+    }
+    .date-pill, .top-icon, .mobile-more-menu {
+      color: var(--text-soft) !important;
+      background: rgba(7, 9, 12, .96) !important;
+      border-color: rgba(174, 211, 242, .2) !important;
+    }
+
+    /* Frosted blue controls with fine snow-like sparkle. */
+    .btn:not(.ghost) {
+      position: relative;
+      overflow: hidden;
+      color: #06111c !important;
+      border-color: rgba(209, 236, 255, .72) !important;
+      background-color: #a9d9fa !important;
+      background-image:
+        radial-gradient(circle at 12% 26%, rgba(255,255,255,.9) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 78% 68%, rgba(255,255,255,.72) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 46% 82%, rgba(255,255,255,.55) 0 .8px, transparent 1.6px),
+        linear-gradient(135deg, #d8efff, #91c9f2 72%, #bde4ff) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 5px 18px rgba(104,177,231,.12);
+    }
+    .btn:not(.ghost):hover {
+      color: #020a11 !important;
+      background-image:
+        radial-gradient(circle at 12% 26%, #fff 0 1.2px, transparent 2px),
+        radial-gradient(circle at 78% 68%, #fff 0 1px, transparent 1.8px),
+        linear-gradient(135deg, #eff9ff, #b4e0ff 72%, #d5efff) !important;
+      box-shadow: 0 8px 25px rgba(105,181,238,.24);
+    }
+    .btn.ghost { color: var(--blue) !important; }
+    .btn.primary { color: #03101b !important; }
+    .btn.danger:not(.ghost) {
+      color: #ffdce2 !important;
+      border-color: rgba(239, 145, 163, .38) !important;
+      background: linear-gradient(135deg, #451923, #1e0d12) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .btn.danger:not(.ghost):hover { background: linear-gradient(135deg, #61202e, #2c1018) !important; }
+    .top-icon, #snow-toggle {
+      color: var(--blue) !important;
+      border-color: rgba(161, 211, 250, .28) !important;
+      box-shadow: inset 0 0 16px rgba(115,183,235,.07);
+    }
+    .timer-tab.active, .nav-link.active, .dock-link.active {
+      color: #07131f !important;
+      border-color: rgba(206, 235, 255, .65) !important;
+      background: linear-gradient(135deg, #d6efff, #8fc8f3) !important;
+      box-shadow: 0 5px 20px rgba(110,181,237,.16);
+    }
+    .nav-link.active svg, .dock-link.active svg { color: #07131f !important; }
+    .check:checked { background: #bfe5ff !important; border-color: #d8f0ff !important; }
+    .check:checked::after { color: #04101b !important; }
+    .tag.blue { color: var(--blue) !important; border-color: rgba(148,204,248,.3) !important; background: rgba(87,153,207,.12) !important; }
+    .ring, .progress-ring { filter: drop-shadow(0 0 12px rgba(121,190,243,.12)); }
+
+    /* Schedule: clearly separated sessions and stronger time hierarchy. */
+    .schedule-summary { gap: 7px; }
+    .schedule-summary .tag { color: #c4d4e3; background: #090c10; }
+    .group-list { gap: 16px; }
+    .schedule-group { border-radius: 18px; }
+    .group-head { padding: 17px 20px; background: linear-gradient(90deg, rgba(121,190,243,.08), transparent 78%); }
+    .group-head strong { color: #eaf5ff; font-size: 12px; letter-spacing: .015em; }
+    .group-head small { color: #8395a7; }
+    .schedule-item { grid-template-columns: 92px 9px minmax(0,1fr) auto; gap: 13px; padding: 15px 20px; }
+    .schedule-time { color: #a9c5dc; font-size: 10px; line-height: 1.65; }
+    .schedule-item-title { color: #edf6ff; font-size: 11px; }
+    .schedule-item-desc { max-width: 760px; color: #91a0af; font-size: 10px; }
+    .schedule-item.break { background: rgba(255,255,255,.012); }
+    .schedule-item.break .schedule-item-title { color: #9caab8; }
+    .schedule-item.selected { background: rgba(116,184,235,.09); box-shadow: inset 3px 0 0 #9bd4ff; }
+    .goal-input { max-width: 330px; min-height: 31px; padding: 6px 10px; }
+
+    /* Dense but soft snowfall: many near and far snow layers. */
+    #snow-canvas { opacity: .98 !important; }
+    @media (max-width: 760px) {
+      .sidebar { display: none !important; }
+      main { margin-left: 0 !important; }
+      .mobile-dock { background: rgba(0,0,0,.96) !important; border-top-color: rgba(160,208,245,.2) !important; }
+      .schedule-item { grid-template-columns: 58px 7px minmax(0,1fr) auto; gap: 8px; padding: 12px 11px; }
+      .schedule-time { font-size: 8px; }
+      .schedule-item-title { font-size: 10px; }
+      .schedule-item-desc { font-size: 9px; }
+    }
+
+    /* ROTA polish pass: sidebar must not trap focus or cover page content. */
+    @media (min-width: 761px) {
+      :root { --sidebar-width: 78px; --sidebar-expanded-width: 258px; }
+      .sidebar {
+        width: var(--sidebar-width) !important;
+        z-index: 40 !important;
+        transition: width .24s ease, padding .24s ease, box-shadow .24s ease;
+      }
+      .sidebar:hover, .sidebar:focus-within {
+        width: var(--sidebar-expanded-width) !important;
+      }
+      main {
+        margin-left: var(--sidebar-width) !important;
+        transition: margin-left .24s ease;
+        min-width: 0;
+      }
+      .sidebar:hover ~ main, .sidebar:focus-within ~ main {
+        margin-left: var(--sidebar-expanded-width) !important;
+      }
+    }
+
+    .topbar {
+      display: grid !important;
+      grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+      align-items: center;
+      gap: 18px;
+      min-height: 44px;
+    }
+    .crumb { justify-self: start; min-width: 0; }
+    .clock-display {
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 5px 13px;
+      border: 1px solid rgba(169, 211, 245, .11);
+      border-radius: 12px;
+      background: rgba(5, 7, 10, .48);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .clock-display-time {
+      color: rgba(211, 234, 251, .78);
+      font-size: 14px;
+      font-weight: 720;
+      letter-spacing: .12em;
+      font-variant-numeric: tabular-nums;
+    }
+    .clock-display-date {
+      padding-left: 11px;
+      border-left: 1px solid rgba(169, 211, 245, .13);
+      color: rgba(148, 167, 186, .72);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .045em;
+      text-transform: capitalize;
+    }
+    .topbar-right { justify-self: end; }
+    .assistant-hero {
+      background:
+        radial-gradient(ellipse at 94% 0%, rgba(145,206,255,.07), transparent 38%),
+        linear-gradient(135deg, #080a0d, #020304 82%) !important;
+    }
+    .assistant-hero h2 { color: #eaf5ff; }
+    .assistant-hero p { color: #93a2b1; }
+    .prompt-output { min-height: 390px; }
+    .prompt-disclaimer { max-width: 850px; }
+    #prompt-status { min-width: 76px; justify-content: center; }
+
+    @media (max-width: 940px) {
+      .topbar { grid-template-columns: minmax(0,1fr) auto; }
+      .clock-display { justify-self: start; grid-column: 1; grid-row: 2; margin-top: 4px; }
+      .topbar-right { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+      .topbar { row-gap: 4px; }
+    }
+    @media (max-width: 760px) {
+      .topbar { grid-template-columns: minmax(0,1fr) auto; min-height: 42px; }
+      .crumb { display: none; }
+      .clock-display { grid-column: 1; grid-row: 1; justify-self: start; }
+      .topbar-right { grid-column: 2; grid-row: 1; }
+      .clock-display-time { font-size: 13px; }
+      .clock-display-date { font-size: 8px; }
+    }
+    @media (max-width: 420px) {
+      .clock-display { gap: 7px; padding: 5px 9px; }
+      .clock-display-date { padding-left: 7px; }
+    }
+
   </style>
 </head>
 <body>
@@ -489,18 +763,18 @@
       </div>
       <div class="nav-label">Çalışma alanı</div>
       <nav class="nav-group">
-        <button class="nav-link active" data-page="home"><svg><use href="#i-home"/></svg>Genel bakış</button>
-        <button class="nav-link" data-page="schedule"><svg><use href="#i-calendar"/></svg>Ders programı</button>
-        <button class="nav-link" data-page="focus"><svg><use href="#i-timer"/></svg>Odak istasyonu</button>
-        <button class="nav-link" data-page="questions"><svg><use href="#i-pen"/></svg>Soru & yanlış defteri</button>
-        <button class="nav-link" data-page="notes"><svg><use href="#i-book"/></svg>Not defteri</button>
-        <button class="nav-link" data-page="assistant"><svg><use href="#i-sparkles"/></svg>AI çalışma asistanı</button>
-        <button class="nav-link" data-page="analytics"><svg><use href="#i-chart"/></svg>İlerleme analizi</button>
+        <button class="nav-link active" data-page="home" title="Genel bakış"><svg><use href="#i-home"/></svg>Genel bakış</button>
+        <button class="nav-link" data-page="schedule" title="Ders programı"><svg><use href="#i-calendar"/></svg>Ders programı</button>
+        <button class="nav-link" data-page="focus" title="Odak istasyonu"><svg><use href="#i-timer"/></svg>Odak istasyonu</button>
+        <button class="nav-link" data-page="questions" title="Soru ve yanlış defteri"><svg><use href="#i-pen"/></svg>Soru & yanlış defteri</button>
+        <button class="nav-link" data-page="notes" title="Not defteri"><svg><use href="#i-book"/></svg>Not defteri</button>
+        <button class="nav-link" data-page="assistant" title="AI çalışma asistanı"><svg><use href="#i-sparkles"/></svg>AI çalışma asistanı</button>
+        <button class="nav-link" data-page="analytics" title="İlerleme analizi"><svg><use href="#i-chart"/></svg>İlerleme analizi</button>
       </nav>
       <div class="sidebar-spacer"></div>
       <div class="nav-label">Kişisel alan</div>
       <nav class="nav-group">
-        <button class="nav-link" data-page="settings"><svg><use href="#i-settings"/></svg>Ayarlar & yedekleme</button>
+        <button class="nav-link" data-page="settings" title="Ayarlar ve yedekleme"><svg><use href="#i-settings"/></svg>Ayarlar & yedekleme</button>
       </nav>
       <div class="sidebar-note">
         <div class="sidebar-note-top"><svg width="15" height="15"><use href="#i-snow"/></svg> KENDİ TEMPOUNDA</div>
@@ -513,8 +787,11 @@
       <div class="main-inner">
         <header class="topbar">
           <div class="crumb">ROTA <span style="padding:0 7px;color:#405873">/</span> <strong id="breadcrumb">Genel bakış</strong></div>
+          <div class="clock-display" aria-label="Canlı tarih ve saat">
+            <span class="clock-display-time" id="clock-time">--:--:--</span>
+            <span class="clock-display-date" id="clock-date">Tarih yükleniyor</span>
+          </div>
           <div class="topbar-right">
-            <div class="date-pill"><svg><use href="#i-calendar"/></svg><span id="date-pill">—</span></div>
             <button class="top-icon" id="snow-toggle" type="button" title="Kar yağışını aç / kapat" aria-label="Kar yağışını aç / kapat"><svg><use href="#i-snow"/></svg></button>
           </div>
         </header>
@@ -535,9 +812,9 @@
               <div class="progress-card-head"><div><div class="section-title">Günün ilerlemesi</div><div class="section-caption">Tamamlanan çalışma blokları</div></div><span class="tag blue">BUGÜN</span></div>
               <div class="progress-layout">
                 <div class="progress-ring" id="day-ring"><div class="progress-ring-inner"><strong id="day-percent">0%</strong><span>TAMAMLANDI</span></div></div>
-                <div class="progress-copy"><strong id="done-text">0 / 11 blok</strong><p id="done-message">İlk küçük adımını at.</p></div>
+                <div class="progress-copy"><strong id="done-text">0 / 8 blok</strong><p id="done-message">İlk küçük adımını at.</p></div>
               </div>
-              <div class="progress-foot"><span>Planlanan odak</span><strong id="planned-text">0 / 260 dk</strong></div>
+              <div class="progress-foot"><span>Planlanan odak</span><strong id="planned-text">0 / 265 dk</strong></div>
             </div>
           </div>
 
@@ -545,14 +822,14 @@
             <div class="card stat-card"><div class="stat-icon"><svg><use href="#i-clock"/></svg></div><div><div class="stat-value" id="focus-stat">0 dk</div><div class="stat-label">Toplam odak süresi</div></div></div>
             <div class="card stat-card"><div class="stat-icon"><svg><use href="#i-pen"/></svg></div><div><div class="stat-value" id="question-stat">0</div><div class="stat-label">Çözülen soru</div></div></div>
             <div class="card stat-card"><div class="stat-icon"><svg><use href="#i-target"/></svg></div><div><div class="stat-value" id="accuracy-stat">—</div><div class="stat-label">Doğruluk oranı</div></div></div>
-            <div class="card stat-card"><div class="stat-icon"><svg><use href="#i-check"/></svg></div><div><div class="stat-value" id="block-stat">0 / 11</div><div class="stat-label">Tamamlanan blok</div></div></div>
+            <div class="card stat-card"><div class="stat-icon"><svg><use href="#i-check"/></svg></div><div><div class="stat-value" id="block-stat">0 / 8</div><div class="stat-label">Tamamlanan blok</div></div></div>
           </div>
 
           <div class="grid dashboard-grid">
             <div class="card">
               <div class="card-head"><div><div class="section-title">Sıradaki adımlar</div><div class="section-caption">Bugünkü çalışma akışın</div></div><button class="btn ghost small" data-page="schedule">Tüm program <span aria-hidden="true">→</span></button></div>
               <div class="next-list" id="next-list"></div>
-              <div class="card-foot"><div class="card-foot-top"><span>Günlük program</span><strong id="mini-done">0 / 11</strong></div><div class="bar"><i id="mini-bar"></i></div></div>
+              <div class="card-foot"><div class="card-foot-top"><span>Günlük program</span><strong id="mini-done">0 / 8</strong></div><div class="bar"><i id="mini-bar"></i></div></div>
             </div>
             <div class="quick-panel">
               <div class="card quick-focus">
@@ -573,9 +850,9 @@
 
         <!-- SCHEDULE -->
         <section class="page" id="page-schedule">
-          <div class="page-head"><div><div class="eyebrow">GÜNLÜK RUTİN</div><h1 class="page-title">Ders programın.</h1><p class="page-subtitle">Bir çalışma bloğu seç, hedefini belirle ve tamamladıkça işaretle.</p></div><div class="schedule-summary"><span class="tag blue">09:00 — 15:20</span><span class="tag">260 dk planlı odak</span><span class="tag">120 dk ara</span></div></div>
+          <div class="page-head"><div><div class="eyebrow">GÜNLÜK RUTİN</div><h1 class="page-title">Ders programın.</h1><p class="page-subtitle">Bir çalışma bloğu seç, hedefini belirle ve tamamladıkça işaretle.</p></div><div class="schedule-summary"><span class="tag blue">09:00 — 15:20</span><span class="tag">265 dk net çalışma</span><span class="tag">115 dk mola</span><span class="tag">8 çalışma bloğu</span></div></div>
           <div class="card active-block">
-            <div><div class="eyebrow">AKTİF ÇALIŞMA BLOĞU</div><div class="active-block-name" id="active-name">AYT Matematik</div><div class="active-block-time" id="active-time">09:00 – 09:25 · 25 dakika</div></div>
+            <div><div class="eyebrow">AKTİF ÇALIŞMA BLOĞU</div><div class="active-block-name" id="active-name">AYT Matematik</div><div class="active-block-time" id="active-time">09:00 – 09:15 · 15 dakika</div></div>
             <div class="field-stack"><label class="label" for="active-goal">Bu blok için küçük hedefin</label><input class="field" id="active-goal" placeholder="Örn. 15 soru çöz"></div>
           </div>
           <div class="group-list" id="schedule-groups"></div>
@@ -597,7 +874,7 @@
               </div>
             </div>
             <div class="timer-side">
-              <div class="card"><div class="card-head"><div><div class="section-title">Bugünkü blokların</div><div class="section-caption">Hızlıca aktif blok seç</div></div><span class="tag" id="focus-block-count">0 / 11</span></div><div class="focus-task-list" id="focus-task-list"></div><div class="card-foot"><button class="btn ghost small" data-page="schedule">Programın tamamını aç →</button></div></div>
+              <div class="card"><div class="card-head"><div><div class="section-title">Bugünkü blokların</div><div class="section-caption">Hızlıca aktif blok seç</div></div><span class="tag" id="focus-block-count">0 / 8</span></div><div class="focus-task-list" id="focus-task-list"></div><div class="card-foot"><button class="btn ghost small" data-page="schedule">Programın tamamını aç →</button></div></div>
               <div class="card focus-tip"><div class="eyebrow">KÜÇÜK BİR HATIRLATMA</div><div class="section-title" style="margin-top:6px">Mola da çalışmanın parçası.</div><p>Dinlenmek zaman kaybı değildir. Kısa bir yürüyüş, su içmek ve gözlerini ekrandan ayırmak sonraki bloğa daha iyi başlamana yardım eder.</p></div>
             </div>
           </div>
@@ -655,22 +932,22 @@
         <!-- AI ASSISTANT -->
         <section class="page" id="page-assistant">
           <div class="page-head"><div><div class="eyebrow">DAHA VERİMLİ ÖĞREN</div><h1 class="page-title">AI çalışma asistanı.</h1><p class="page-subtitle">Ne çalışacağını seç; sana özel, ayrıntılı bir ChatGPT istemi hazırlayalım.</p></div><span class="tag blue">CHATGPT İLE KULLAN</span></div>
-          <div class="card assistant-hero"><div class="hero-kicker"><svg width="15" height="15"><use href="#i-sparkles"/></svg> AKILLI ÇALIŞMA ARAÇLARI</div><h2>Doğru soruyu sor, daha iyi öğren.</h2><p>Konu anlatımı, sınav tarzı mini quiz, yanlış analizi veya kişisel çalışma planı için hazır bir istem oluştur. İstemi kopyalayıp ChatGPT'ye aktarabilirsin.</p></div>
+          <div class="card assistant-hero"><div class="hero-kicker"><svg width="15" height="15"><use href="#i-sparkles"/></svg> KİŞİYE ÖZEL ÇALIŞMA MODU</div><h2>Bu kez gerçekten neye ihtiyacın varsa onu çalış.</h2><p>Görev türünü, dersini ve konunu seç. Her görev için farklı bir çalışma yönergesi hazırlanır. Konu belirsizse ChatGPT'den tahmin yürütmek yerine sana soru sormasını ister.</p></div>
           <div class="grid assistant-grid">
-            <form class="card form-card form-stack" id="assistant-form">
-              <div><div class="section-title">Çalışma isteğini oluştur</div><div class="section-caption">Birkaç ayrıntı girmen yeterli.</div></div>
-              <div><label class="label" for="ai-purpose">Ne yapmak istiyorsun?</label><select id="ai-purpose"><option value="explain">Bir konuyu öğrenmek</option><option value="quiz">Quiz / mini deneme hazırlamak</option><option value="mistakes">Yanlışlarımı analiz etmek</option><option value="plan">Çalışma planı hazırlamak</option><option value="summary">Konu özeti çıkarmak</option></select></div>
+            <form class="card form-card form-stack" id="assistant-form" novalidate>
+              <div><div class="section-title">Çalışma isteğini oluştur</div><div class="section-caption">Girdiğin bilgiler oluşturulan istemin içine doğrudan eklenir.</div></div>
+              <div><label class="label" for="ai-purpose">Ne yapmak istiyorsun?</label><select id="ai-purpose"><option value="explain">Bir konuyu adım adım öğrenmek</option><option value="quiz">Sınav tarzı quiz çözmek</option><option value="mistakes">Yanlış yaptığım soruyu analiz etmek</option><option value="plan">Kişisel çalışma planı hazırlamak</option><option value="summary">Düzenli konu özeti çıkarmak</option></select></div>
               <div class="field-row"><div><label class="label" for="ai-exam">Sınav / seviye</label><select id="ai-exam"><option>TYT</option><option selected>AYT</option><option>TYT + AYT</option><option>Genel</option></select></div><div><label class="label" for="ai-subject">Ders</label><select id="ai-subject"><option>Matematik</option><option>Geometri</option><option>Türkçe</option><option>Paragraf</option><option>Edebiyat</option><option>Tarih</option><option>Coğrafya</option><option>Fizik</option><option>Kimya</option><option>Biyoloji</option><option>Diğer</option></select></div></div>
-              <div><label class="label" for="ai-topic">Konu / başlık</label><input class="field" id="ai-topic" maxlength="160" placeholder="Örn. Limit ve süreklilik"></div>
-              <div id="ai-count-wrap"><label class="label" for="ai-count">Soru sayısı</label><input class="field" id="ai-count" type="number" min="3" max="50" value="10"></div>
-              <div><label class="label" for="ai-context">Ek bilgi · İsteğe bağlı</label><textarea id="ai-context" rows="4" maxlength="1200" placeholder="Örn. Konuyu yeni öğreniyorum, orta seviyedeyim. Özellikle grafik yorumlamada zorlanıyorum."></textarea></div>
-              <button class="btn primary" type="submit"><svg><use href="#i-sparkles"/></svg> Bana özel istem oluştur</button>
+              <div><label class="label" for="ai-topic">Konu / başlık</label><input class="field" id="ai-topic" maxlength="160" required placeholder="Örn. Üçgende benzerlik, limit, fiilimsi..."></div>
+              <div id="ai-count-wrap" class="hidden"><label class="label" for="ai-count">Soru sayısı</label><input class="field" id="ai-count" type="number" min="3" max="50" value="10"></div>
+              <div><label class="label" id="ai-context-label" for="ai-context">Ek bilgi · İsteğe bağlı</label><textarea id="ai-context" rows="4" maxlength="1800" placeholder="Seviyeni, zorlandığın noktayı veya nasıl anlatılmasını istediğini yaz."></textarea><div class="section-caption" id="ai-context-hint">Seviyeni, zorlandığın noktayı veya özellikle istediğin anlatım biçimini yazabilirsin.</div></div>
+              <button class="btn primary" type="submit"><svg><use href="#i-sparkles"/></svg> Bana özel çalışma istemi oluştur</button>
             </form>
             <div class="card card-pad">
-              <div class="note-toolbar"><div><div class="section-title">Hazırlanan çalışma istemi</div><div class="section-caption">İçeriği kontrol et, kopyala ve ChatGPT'de kullan.</div></div><span class="tag blue">HAZIR</span></div>
-              <textarea class="field prompt-output" id="prompt-output" readonly aria-label="Oluşturulan ChatGPT istemi" placeholder="İstemin burada görünecek."></textarea>
-              <div class="prompt-actions"><button class="btn primary" id="copy-prompt" type="button"><svg><use href="#i-copy"/></svg> İstemi kopyala</button><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><svg><use href="#i-external"/></svg> ChatGPT'yi aç</a></div>
-              <p class="prompt-disclaimer">Not: Bu bölüm güvenli bir istem hazırlayıcıdır; doğrudan yapay zekâ yanıtı üretmez. Hazırlanan metni ChatGPT'ye göndererek yanıt alabilirsin. API anahtarını GitHub Pages gibi herkese açık istemci kodlarına koyma.</p>
+              <div class="note-toolbar"><div><div class="section-title">Hazırlanan çalışma istemi</div><div class="section-caption" id="prompt-caption">Formu doldurup oluşturduğunda burada görünecek.</div></div><span class="tag blue" id="prompt-status">BEKLİYOR</span></div>
+              <textarea class="field prompt-output" id="prompt-output" readonly aria-label="Oluşturulan ChatGPT istemi" placeholder="Henüz bir istem oluşturulmadı."></textarea>
+              <div class="prompt-actions"><button class="btn primary" id="copy-prompt" type="button"><svg><use href="#i-copy"/></svg> İstemi kopyala</button><button class="btn" id="open-chatgpt" type="button"><svg><use href="#i-external"/></svg> Kopyala ve ChatGPT'yi aç</button></div>
+              <p class="prompt-disclaimer">Önemli: Bu GitHub Pages sitesi kendi başına ChatGPT cevabı üretemez. Burada seçtiklerine göre farklı ve ayrıntılı bir istem hazırlanır. “Kopyala ve ChatGPT'yi aç” düğmesi metni kopyalar; ChatGPT'de mesaj alanına yapıştırıp gönderdiğinde gerçek yanıtı alırsın.</p>
             </div>
           </div>
         </section>
@@ -758,26 +1035,20 @@
     };
     const DEFAULT_SETTINGS = { focus: 25, short: 5, long: 25, dailyGoal: 150, snow: true, sound: true };
     const SCHEDULE = [
-      { id:'a1', group:'AYT Matematik', start:'09:00', end:'09:25', subject:'ayt', title:'Konu / formül / çözümlü örnek tekrarı', desc:'Tek bir alt başlık seç; formülleri ve çözümlü örnekleri gözden geçir.', goal:'1 alt başlığı tekrar et', kind:'study', minutes:25 },
-      { id:'br1', group:'AYT Matematik', start:'09:25', end:'09:30', title:'Kısa mola', desc:'Masadan kalk, esne ve gözlerini dinlendir.', kind:'break', minutes:5 },
-      { id:'a2', group:'AYT Matematik', start:'09:30', end:'09:55', subject:'ayt', title:'Temel / orta seviye test çözümü', desc:'Seçtiğin konudan temel ve orta seviye sorular çöz.', goal:'15 soru çöz', kind:'study', minutes:25 },
-      { id:'br2', group:'AYT Matematik', start:'09:55', end:'10:00', title:'Kısa mola', desc:'Kısa bir hareket ve su molası.', kind:'break', minutes:5 },
-      { id:'a3', group:'AYT Matematik', start:'10:00', end:'10:25', subject:'ayt', title:'Test devamı / yanlış analizi', desc:'Testi sürdür veya yanlış / boş sorularının nedenini bul.', goal:'Yanlışlarını analiz et', kind:'study', minutes:25 },
-      { id:'br3', group:'AYT Matematik', start:'10:25', end:'10:30', title:'Kısa mola', desc:'Gözlerini ekrandan ayır.', kind:'break', minutes:5 },
-      { id:'a4', group:'AYT Matematik', start:'10:30', end:'10:50', subject:'ayt', title:'Kapanış ve kısa gün notu', desc:'1–2 soru tipi daha çöz; AYT Matematik notunu yaz.', goal:'1 kısa özet çıkar', kind:'study', minutes:20 },
-      { id:'long1', group:'Ara', start:'10:50', end:'11:15', title:'Uzun mola', desc:'Su, kahve veya atıştırmalık; çalışma masasından uzaklaş.', kind:'long', minutes:25 },
-      { id:'t1', group:'TYT Matematik', start:'11:15', end:'11:40', subject:'tyt', title:'İşlem / problem / konu testi', desc:'Süre baskısı olmadan, sakin tempoda başla.', goal:'15 soru çöz', kind:'study', minutes:25 },
-      { id:'br4', group:'TYT Matematik', start:'11:40', end:'11:45', title:'Kısa mola', desc:'Kısa bir nefes arası.', kind:'break', minutes:5 },
-      { id:'t2', group:'TYT Matematik', start:'11:45', end:'12:10', subject:'tyt', title:'Soru çözümüne devam', desc:'Aynı konu üzerinden soru pratiğini sürdür.', goal:'15 soru daha çöz', kind:'study', minutes:25 },
-      { id:'br5', group:'TYT Matematik', start:'12:10', end:'12:15', title:'Kısa mola', desc:'Su iç ve masanı toparla.', kind:'break', minutes:5 },
-      { id:'t3', group:'TYT Matematik', start:'12:15', end:'12:30', subject:'tyt', title:'Yapılamayan sorular', desc:'Takıldığın sorulara yeniden bak; kısa çözüm notu al.', goal:'2 sorunun çözümünü öğren', kind:'study', minutes:15 },
-      { id:'lunch', group:'Öğle arası', start:'12:30', end:'13:30', title:'Öğle arası', desc:'Yemek ye ve dersten tamamen uzaklaş.', kind:'long', minutes:60 },
-      { id:'p1', group:'Paragraf', start:'13:30', end:'13:55', subject:'par', title:'Paragraf soru bloğu', desc:'Her sorunun doğru veya yanlış olma nedenini fark et.', goal:'20 paragraf sorusu çöz', kind:'study', minutes:25 },
-      { id:'br6', group:'Paragraf', start:'13:55', end:'14:00', title:'Kısa mola', desc:'Ayağa kalk ve omuzlarını gevşet.', kind:'break', minutes:5 },
-      { id:'p2', group:'Paragraf', start:'14:00', end:'14:20', subject:'par', title:'İkinci paragraf ve yanlış analizi', desc:'İkinci paragraf bloğunu tamamla ve yanlışlarını incele.', goal:'Yanlışlarını incele', kind:'study', minutes:20 },
-      { id:'e1', group:'Edebiyat', start:'14:20', end:'14:45', subject:'ed', title:'Dönem / yazar-eser tekrarı', desc:'Önceden çıkardığın özet veya defter üzerinden tekrar yap.', goal:'1 dönem veya başlık tekrar et', kind:'study', minutes:25 },
-      { id:'br7', group:'Edebiyat', start:'14:45', end:'14:50', title:'Kısa mola', desc:'Son çalışma parçasından önce kısa mola.', kind:'break', minutes:5 },
-      { id:'e2', group:'Edebiyat', start:'14:50', end:'15:20', subject:'ed', title:'Test ve karıştırılan kavramlar', desc:'Test çöz; karıştırdığın isim ve kavramları deftere yaz.', goal:'15 soru çöz + kavramları yaz', kind:'study', minutes:30 }
+      { id:'day-plan', group:'Sabah · Derin çalışma', start:'09:00', end:'09:15', subject:'ayt', title:'Güne hazırlık ve hedef belirleme', desc:'Dünkü yanlışlarına göz at, bugünün konusunu seç ve masanı hazırla.', goal:'Bugünün 3 küçük hedefini yaz', kind:'study', minutes:15 },
+      { id:'ayt-core', group:'Sabah · Derin çalışma', start:'09:15', end:'10:00', subject:'ayt', title:'AYT Matematik · Konuyu gerçekten öğren', desc:'Tek bir alt başlığa odaklan. Kuralı, formülü ve çözümlü örnekleri kendi cümlelerinle anlat.', goal:'1 alt başlığı öğren ve 3 örnek çöz', kind:'study', minutes:45 },
+      { id:'morning-break-1', group:'Sabah · Derin çalışma', start:'10:00', end:'10:10', title:'Ekransız kısa mola', desc:'Ayağa kalk, su iç ve gözlerini dinlendir.', kind:'break', minutes:10 },
+      { id:'ayt-practice', group:'Sabah · Derin çalışma', start:'10:10', end:'10:55', subject:'ayt', title:'AYT Matematik · Soru uygulaması', desc:'Öğrendiğin başlıktan kolaydan zora ilerle. Takıldığın soruyu işaretle, çözümü hemen açma.', goal:'20–25 soru çöz', kind:'study', minutes:45 },
+      { id:'morning-break-2', group:'Sabah · Derin çalışma', start:'10:55', end:'11:10', title:'Uzun nefes molası', desc:'Kısa yürüyüş yap. Telefona dalmadan zihnini dinlendir.', kind:'break', minutes:15 },
+      { id:'tyt-practice', group:'Sabah · Derin çalışma', start:'11:10', end:'11:50', subject:'tyt', title:'TYT Matematik · Hız ve işlem pratiği', desc:'Süre tutarak problem veya işlem ağırlıklı test çöz. Hızdan önce doğru yöntemi koru.', goal:'20 soru çöz ve süreyi kaydet', kind:'study', minutes:40 },
+      { id:'lunch', group:'Öğle arası', start:'11:50', end:'12:50', title:'Öğle yemeği ve tam mola', desc:'Ders ekranından uzaklaş. Yemek ye, dinlen ve ikinci bölüme enerjini koru.', kind:'long', minutes:60 },
+      { id:'midday-reset', group:'Öğle arası', start:'12:50', end:'13:00', title:'Masaya dönüş · 10 dakikalık hazırlık', desc:'Masayı toparla, suyu hazırla ve öğleden sonraki hedefini seç.', kind:'break', minutes:10 },
+      { id:'paragraph', group:'Öğleden sonra · Soru ve tekrar', start:'13:00', end:'13:35', subject:'par', title:'Paragraf · Dikkat ve anlam', desc:'Sorunun kökünü dikkatle oku. Yanlış yaptığın soruda hangi kelimeyi kaçırdığını bul.', goal:'20 paragraf sorusu çöz', kind:'study', minutes:35 },
+      { id:'afternoon-break-1', group:'Öğleden sonra · Soru ve tekrar', start:'13:35', end:'13:45', title:'Kısa mola', desc:'Biraz hareket et ve gözlerini dinlendir.', kind:'break', minutes:10 },
+      { id:'literature', group:'Öğleden sonra · Soru ve tekrar', start:'13:45', end:'14:25', subject:'ed', title:'Edebiyat · Aktif tekrar', desc:'Yazar-eser, dönem ve edebî akımları yalnızca okumak yerine kendine sorular sorarak hatırla.', goal:'1 dönem + 15 yazar-eser tekrarı', kind:'study', minutes:40 },
+      { id:'afternoon-break-2', group:'Öğleden sonra · Soru ve tekrar', start:'14:25', end:'14:35', title:'Kısa mola', desc:'Son iki çalışma bloğu öncesi kısa bir ara ver.', kind:'break', minutes:10 },
+      { id:'weak-topic', group:'Öğleden sonra · Soru ve tekrar', start:'14:35', end:'15:05', subject:'tyt', title:'Eksik konu · Günün mini testi', desc:'Bugün en çok zorlandığın konudan kısa bir test çöz. Ders alanını ihtiyacına göre değiştirebilirsin.', goal:'15 soruluk mini test çöz', kind:'study', minutes:30 },
+      { id:'daily-review', group:'Öğleden sonra · Soru ve tekrar', start:'15:05', end:'15:20', subject:'ayt', title:'Gün sonu · Yanlış analizi ve kapanış', desc:'Yanlışlarını nedenleriyle kaydet. Yarın başlayacağın ilk küçük adımı not defterine yaz.', goal:'3 yanlışı incele ve yarını planla', kind:'study', minutes:15 }
     ];
     const STUDY_BLOCKS = SCHEDULE.filter(item => item.kind === 'study');
     const STUDY_MINUTES = STUDY_BLOCKS.reduce((sum, item) => sum + item.minutes, 0);
@@ -834,7 +1105,7 @@
         if (isObject(current) && isObject(current.days)) {
           const days = {};
           Object.entries(current.days).forEach(([key, value]) => { days[key] = normalizeDay(value); });
-          return { settings: normalizeSettings(current.settings), days, activeId: String(current.activeId || 'a1'), timer: isObject(current.timer) ? current.timer : null };
+          return { settings: normalizeSettings(current.settings), days, activeId: String(current.activeId || 'day-plan'), timer: isObject(current.timer) ? current.timer : null };
         }
       } catch (error) { console.warn('ROTA kayıtları okunamadı:', error); }
 
@@ -844,14 +1115,15 @@
         if (isObject(legacy) && isObject(legacy.days)) {
           const days = {};
           Object.entries(legacy.days).forEach(([key, value]) => { days[key] = normalizeDay(value); });
-          return { settings: normalizeSettings(legacy.settings), days, activeId: String(legacy.activeId || 'a1'), timer: isObject(legacy.timer) ? legacy.timer : null };
+          return { settings: normalizeSettings(legacy.settings), days, activeId: String(legacy.activeId || 'day-plan'), timer: isObject(legacy.timer) ? legacy.timer : null };
         }
       } catch (error) { console.warn('Eski ROTA kayıtları aktarılamadı:', error); }
 
-      return { settings: { ...DEFAULT_SETTINGS }, days: {}, activeId: 'a1', timer: null };
+      return { settings: { ...DEFAULT_SETTINGS }, days: {}, activeId: 'day-plan', timer: null };
     }
 
     let state = loadState();
+    if (!SCHEDULE.some(item => item.id === state.activeId && item.kind === 'study')) state.activeId = STUDY_BLOCKS[0].id;
     let day = getDay();
     let timer = {
       mode: 'focus', duration: state.settings.focus * 60, remaining: state.settings.focus * 60,
@@ -931,6 +1203,9 @@
       $$('.page').forEach(page => page.classList.toggle('active', page.id === `page-${name}`));
       $$('[data-page]').forEach(button => button.classList.toggle('active', button.dataset.page === name));
       $('#breadcrumb').textContent = PAGE_NAMES[name];
+      if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.sidebar')) {
+        document.activeElement.blur();
+      }
       if (name === 'schedule') renderSchedule();
       if (name === 'analytics') renderAnalytics();
       if (name === 'focus') { drawTimer(); renderFocusTasks(); }
@@ -954,9 +1229,19 @@
     });
 
     /* Date and dashboard */
+    function renderClock() {
+      const now = new Date();
+      $('#clock-time').textContent = new Intl.DateTimeFormat('tr-TR', {
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+      }).format(now);
+      $('#clock-date').textContent = new Intl.DateTimeFormat('tr-TR', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      }).format(now);
+    }
+
     function renderDate() {
       const now = new Date();
-      $('#date-pill').textContent = new Intl.DateTimeFormat('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' }).format(now);
+      renderClock();
       const hour = now.getHours();
       $('#welcome-title').innerHTML = hour < 11
         ? 'Güne sakin bir başlangıç.<br><span>İlk adımını şimdi at.</span>'
@@ -1375,48 +1660,155 @@
       return streak;
     }
 
-    /* AI prompt builder */
+    /* Context-aware AI prompt builder */
     const PURPOSES = {
-      explain: 'Bir konuyu öğrenmek', quiz: 'Quiz / mini deneme hazırlamak', mistakes: 'Yanlışlarımı analiz etmek', plan: 'Çalışma planı hazırlamak', summary: 'Konu özeti çıkarmak'
+      explain: 'konuyu adım adım öğrenme',
+      quiz: 'sınav tarzı soru çözme',
+      mistakes: 'yanlış sorunun nedenini bulma',
+      plan: 'kişisel çalışma planı',
+      summary: 'tekrar edilebilir konu özeti'
     };
+
+    const PURPOSE_GUIDANCE = {
+      explain: (exam, subject, topic, context) => `Yalnızca "${topic}" konusunu öğret. Önce bu başlığın ${subject} dersi ve ${exam} seviyesiyle uyumunu kontrol et. Uyumlu değilse veya başlık anlaşılmıyorsa tahmin yürütme; önce tek ve net bir açıklama sorusu sor.
+Öğretimi şu sırayla yap:
+1. Konunun ne olduğunu ve neden önemli olduğunu 2-3 cümlede açıkla.
+2. Ön koşul bilgileri ve temel kavramları belirle.
+3. Kuralları/formülleri sembollerin anlamını açıklayarak anlat.
+4. Kolay, orta ve sınav düzeyinde birbirinden farklı örnekleri adım adım çöz.
+5. En sık karıştırılan noktaları ve hataların nedenlerini göster.
+6. Sonunda 3 soruluk kısa kontrol yap; cevapları ben denemeden açıklama.
+Genel geçer veya konuyla ilgisiz bir ders anlatımı verme. ${context ? `Öğrenci notunu dikkate al: ${context}` : 'Seviyemi ilk kısa kontrol sorularına verdiğim yanıtlardan anlamaya çalış.'}`,
+      quiz: (exam, subject, topic, context, count) => `Bana "${topic}" başlığından tam ${count} soruluk bir ${exam} mini denemesi hazırla. Önce konu başlığının ve soru seviyesinin ${subject} ile uyumunu kontrol et; belirsizse soru sor.
+Soruların dağılımı yaklaşık %30 temel, %40 orta, %30 seçici olsun. Aynı kazanımı tekrar etme; farklı alt becerileri ölç. Soruların dili doğal ve sınav seviyesine uygun olsun. Her soruda 5 seçenek kullan; doğru seçeneklerin harflerini dengeli dağıt. Bilgi uydurma, belirsiz veya birden fazla doğru cevabı olan soru yazma.
+İlk mesajında yalnızca soruları göster; cevap anahtarını ve çözümü gösterme. Ben cevaplarımı gönderince her soruyu tek tek değerlendir, netimi hesapla ve en çok eksik olduğum alt başlığı belirt. ${context ? `Ek tercihlerim: ${context}` : 'Sorular dışında uzun açıklama ekleme.'}`,
+      mistakes: (exam, subject, topic, context) => `Aşağıda vereceğim "${topic}" konusundaki yanlışımı gerçekten teşhis et. Sadece doğru cevabı söyleyip geçme.
+Önce paylaştığım soru metnini ve seçenekleri dikkatle oku. Eksik görsel, veri veya seçenek varsa çözüm uydurma; eksik parçayı benden iste. Ardından:
+1. Sorunun ölçtüğü kazanımı belirle.
+2. Doğru çözümü gerekçeleriyle adım adım yap.
+3. Hata türünü ayır: konu eksiği, işlem hatası, yanlış okuma, kavram karışıklığı veya zaman yönetimi.
+4. Hangi adımda yanlış yola sapmış olabileceğimi açıkla; emin değilsen kesin hüküm verme.
+5. Aynı hatayı önleyecek kısa kontrol yöntemi ver.
+6. Aynı kazanımı ölçen ama sayıları/kuruluşu farklı tek bir pekiştirme sorusu sor.
+Sınav: ${exam}. Ders: ${subject}. Paylaştığım yanlış soru ve işaretlediğim cevap: ${context}`,
+      plan: (exam, subject, topic, context) => `Bana "${topic}" odağında uygulanabilir bir ${exam} çalışma planı hazırla. Ders: ${subject}.
+Planı gerçekçi ve sürdürülebilir yap; aynı güne aşırı iş yükleme. Konu öğrenme, aktif hatırlama, soru çözümü, yanlış analizi ve kısa tekrar arasında denge kur. Her blokta süre, somut görev ve tamamlanma ölçütü bulunsun. Molaları da plana ekle.
+Önce verdiğim zaman ve koşulları kullan. Zaman bilgisi vermediysem saatleri kendin kesinmiş gibi belirleme; önce günlük ayırabileceğim süreyi ve planın kaç gün olacağını sor. Planın sonunda günlük kontrol listesi ve ertesi günün ilk adımı olsun. ${context ? `Zamanım, seviyem ve hedefim: ${context}` : 'Henüz günlük çalışma süremi ve hedefimi bilmiyorsun; planı kesinleştirmeden önce bunları sor.'}`,
+      summary: (exam, subject, topic, context) => `"${topic}" başlığı için ${exam} seviyesinde, ${subject} dersine uygun bir tekrar föyü hazırla.
+Föyü şu bölümlere ayır: (1) 5-7 maddelik konu özeti, (2) temel kavram ve tanımlar, (3) gerekli formül/kural ve ne zaman kullanılacağı, (4) sık karıştırılan noktalar, (5) en az iki kısa örnek, (6) sınavda dikkat edilecek tuzaklar, (7) kendimi sınayacağım 5 soru.
+Gereksiz giriş ve motivasyon paragrafı yazma. Konuyla ilgisiz bilgi ekleme. Emin olmadığın bir ayrıntıyı uydurma; doğrulanması gerektiğini belirt. ${context ? `Özel isteğim: ${context}` : 'Özeti başlıklar ve kısa tablolarla okunabilir tut.'}`
+    };
+
     function buildPrompt() {
       const purpose = $('#ai-purpose').value;
       const exam = $('#ai-exam').value;
       const subject = $('#ai-subject').value;
-      const topic = $('#ai-topic').value.trim() || '[KONU ADINI BURAYA YAZ]';
+      const topic = $('#ai-topic').value.trim();
       const count = clampInt($('#ai-count').value, 3, 50, 10);
       const context = $('#ai-context').value.trim();
-      const common = `Sen deneyimli, sabırlı ve ölçme-değerlendirme konusunda titiz bir ${exam} eğitmenisin. Yanıtlarını Türkçe ver. Öğrencinin seviyesini gözet, gereksiz uzun girişler yapma ve bilgileri doğru, açık, adım adım sun.\n\nSınav: ${exam}\nDers: ${subject}\nKonu: ${topic}${context ? `\nÖğrencinin ek bilgisi: ${context}` : ''}`;
-      const tasks = {
-        explain: `Bu konuyu sıfırdan başlayarak öğret. Önce kısa bir yol haritası ver; ardından temel kavramları, kuralları ve gerekli formülleri örneklerle açıkla. Kolaydan zora doğru çözümlü örnekler göster. En sık yapılan hataları ayrıca belirt. Sonunda öğrendiğimi ölçmek için 5 kısa kontrol sorusu sor; cevapları ben denemeden gösterme.`,
-        quiz: `Bu konudan ${count} soruluk, ${exam} seviyesine ve sınavın soru diline uygun bir mini test hazırla. Sorular kolaydan zora dengeli dağılsın ve aynı kazanımı tekrar tekrar ölçmesin. Önce yalnızca soruları ve seçenekleri ver; cevap anahtarını ve ayrıntılı çözümleri ayrı bir bölümde, ben istediğimde paylaş. Çeldiriciler mantıklı olsun; uydurma bilgi kullanma.`,
-        mistakes: `Aşağıda paylaşacağım yanlış veya boş bıraktığım soruları öğretici biçimde analiz et. Her soru için: ölçülen kazanımı belirle, doğru çözümü adım adım göster, benim muhtemel düşünce hatamı açıkla, benzer soruda uygulayacağım kısa bir kontrol yöntemi ver ve bir pekiştirme sorusu hazırla. Eksik bilgi varsa varsayım yapmak yerine benden soruyu veya görselini iste.`,
-        plan: `Bu ders ve konu için uygulanabilir bir çalışma planı oluştur. Planı 25 dakikalık odak blokları ve kısa molalar halinde düzenle. Her blok için somut hedef, çözülecek soru aralığı ve kısa tekrar görevi yaz. Konu öğrenme, soru pratiği ve yanlış analizini dengele. Gün sonunda kendimi değerlendireceğim 3 maddelik kontrol listesi ekle.`,
-        summary: `Bu konu için sınav odaklı, düzenli ve tekrar etmesi kolay bir özet hazırla. Başlıkları hiyerarşik kullan. Tanımlar, kurallar, formüller, önemli istisnalar ve sık karıştırılan noktaları ayır. Gerektiğinde kısa örnek ekle. En sona tek sayfalık hızlı tekrar listesi ve 5 kendini denetleme sorusu koy; cevapları ayrı tut.`
+
+      if (topic.length < 2) {
+        $('#ai-topic').focus();
+        throw new Error('Önce çalışmak istediğin konu başlığını yaz.');
+      }
+      if (purpose === 'mistakes' && context.length < 12) {
+        $('#ai-context').focus();
+        throw new Error('Yanlış analizi için soru metnini ve işaretlediğin cevabı ekle.');
+      }
+
+      const guidance = PURPOSE_GUIDANCE[purpose](exam, subject, topic, context, count);
+      const identity = `ROLÜN: ${exam} hazırlığında deneyimli, sabırlı ve titiz bir ${subject} öğretmenisin.
+ÖĞRENCİNİN İSTEĞİ: ${PURPOSES[purpose]}.
+KONU: ${topic}
+SINAV / SEVİYE: ${exam}
+DERS: ${subject}`;
+
+      const responseRules = `YANIT KURALLARI:
+- Tam olarak yukarıdaki konu ve göreve odaklan; başka bir konuya kayma.
+- Önce isteği doğru anladığını kontrol et. Konu, soru veya veri eksikse cevap uydurmak yerine netleştirici soru sor.
+- Hazır, genel bir cevabı tekrar etme. Bu girdiye özgü örnek ve açıklama kullan.
+- Aynı bilgiyi farklı cümlelerle tekrar tekrar yazma.
+- Türkçe, açık ve öğretici anlat. Gereksiz övgü, uzun giriş ve boş motivasyon cümleleri kullanma.
+- Matematiksel işlem yaparken ara adımları göster ve sonucu kontrol et.
+- Sınavın resmî sorusu olduğunu iddia etme; özgün alıştırma üretiyorsan bunu açıkça belirt.`;
+
+      return `${identity}\n\nGÖREV:\n${guidance}\n\n${responseRules}`;
+    }
+
+    function updateAssistantFields() {
+      const purpose = $('#ai-purpose').value;
+      $('#ai-count-wrap').classList.toggle('hidden', purpose !== 'quiz');
+      const hints = {
+        explain: ['Ek bilgi · İsteğe bağlı', 'Seviyeni, zorlandığın noktayı veya nasıl anlatılmasını istediğini yaz.'],
+        quiz: ['Ek bilgi · İsteğe bağlı', 'İstersen kolay/orta/zor dağılımı veya özellikle çalışmak istediğin alt başlıkları belirt.'],
+        mistakes: ['Yanlış sorunun bilgileri · Gerekli', 'Soru metnini, seçenekleri ve işaretlediğin cevabı buraya yaz. Görseli ChatGPT sohbetine ayrıca ekleyebilirsin.'],
+        plan: ['Zamanın ve hedefin · İsteğe bağlı', 'Günde kaç saat ayırabileceğini, kaç günlük plan istediğini ve hedefini yaz.'],
+        summary: ['Özet tercihi · İsteğe bağlı', 'Özellikle istediğin alt başlığı, seviyeni veya kısa/ayrıntılı tercihını yaz.']
       };
-      return `${common}\n\nİSTEDİĞİM ÇALIŞMA: ${PURPOSES[purpose]}\n\nGÖREVİN:\n${tasks[purpose]}\n\nÖNEMLİ: Bilmediğin veya emin olmadığın bilgiyi kesinmiş gibi sunma. Önce öğret, sonra ölç. Yanıtın sonunda bir sonraki mantıklı çalışma adımını öner.`;
+      $('#ai-context-label').textContent = hints[purpose][0];
+      $('#ai-context-hint').textContent = hints[purpose][1];
+      $('#ai-context').placeholder = hints[purpose][1];
+    }
+
+    function markPromptOutdated() {
+      const output = $('#prompt-output');
+      if (output.value.trim()) {
+        output.value = '';
+        $('#prompt-status').textContent = 'GÜNCELLE';
+        $('#prompt-caption').textContent = 'Form değişti. Yeni seçimlerine göre tekrar oluştur.';
+      }
     }
 
     $('#assistant-form').addEventListener('submit', event => {
       event.preventDefault();
-      $('#prompt-output').value = buildPrompt();
-      notify('Sana özel çalışma istemi hazırlandı.');
+      try {
+        $('#prompt-output').value = buildPrompt();
+        $('#prompt-status').textContent = 'HAZIR';
+        $('#prompt-caption').textContent = 'Bu metin, seçtiğin göreve ve verdiğin bilgilere göre oluşturuldu.';
+        notify('İsteğine özel çalışma istemi oluşturuldu.');
+      } catch (error) {
+        notify(error.message || 'İstemi oluştururken bir hata oluştu.');
+      }
     });
-    $('#ai-purpose').addEventListener('change', () => {
-      $('#ai-count-wrap').classList.toggle('hidden', !['quiz'].includes($('#ai-purpose').value));
+
+    $('#assistant-form').addEventListener('input', markPromptOutdated);
+    $('#assistant-form').addEventListener('change', () => {
+      updateAssistantFields();
+      markPromptOutdated();
     });
-    $('#ai-count-wrap').classList.add('hidden');
-    $('#copy-prompt').addEventListener('click', async () => {
+    updateAssistantFields();
+
+    async function copyCurrentPrompt(showMessage = true) {
       const output = $('#prompt-output');
-      if (!output.value.trim()) { output.value = buildPrompt(); }
+      if (!output.value.trim()) {
+        notify('Önce formu doldurup “çalışma istemi oluştur” düğmesine bas.');
+        return false;
+      }
       try {
         await navigator.clipboard.writeText(output.value);
-        notify('Çalışma istemi panoya kopyalandı.');
+        if (showMessage) notify('Sana özel istem panoya kopyalandı.');
+        return true;
       } catch (error) {
         output.focus(); output.select();
         const copied = document.execCommand('copy');
-        notify(copied ? 'Çalışma istemi panoya kopyalandı.' : 'Metni seçip Ctrl+C ile kopyalayabilirsin.');
+        if (showMessage) notify(copied ? 'İstem panoya kopyalandı.' : 'Metni seçip Ctrl+C ile kopyalayabilirsin.');
+        return copied;
       }
+    }
+
+    $('#copy-prompt').addEventListener('click', () => { copyCurrentPrompt(); });
+    $('#open-chatgpt').addEventListener('click', async () => {
+      if (!$('#prompt-output').value.trim()) {
+        notify('Önce kendine özel istem oluştur.');
+        return;
+      }
+      const chatWindow = window.open('https://chatgpt.com/', '_blank');
+      if (chatWindow) chatWindow.opener = null;
+      const copied = await copyCurrentPrompt(false);
+      notify(copied
+        ? 'İstem kopyalandı. ChatGPT sekmesine yapıştırıp gönder.'
+        : 'ChatGPT açıldı. İstemi sağdaki kutudan seçip kopyala.');
+      if (!chatWindow) notify('Açılır pencere engellendi. İstemi kopyala ve ChatGPT’yi kendin aç.');
     });
 
     /* Settings and backup */
@@ -1478,7 +1870,8 @@
         if (timer.running) pauseTimer(true);
         const days = {};
         Object.entries(imported.days).forEach(([key, value]) => { days[key] = normalizeDay(value); });
-        state = { settings: normalizeSettings(imported.settings), days, activeId: String(imported.activeId || 'a1'), timer: isObject(imported.timer) ? imported.timer : null };
+        state = { settings: normalizeSettings(imported.settings), days, activeId: String(imported.activeId || 'day-plan'), timer: isObject(imported.timer) ? imported.timer : null };
+        if (!SCHEDULE.some(item => item.id === state.activeId && item.kind === 'study')) state.activeId = STUDY_BLOCKS[0].id;
         day = getDay();
         timer = { mode: 'focus', duration: getDuration('focus'), remaining: getDuration('focus'), running: false, endAt: null, segmentStart: getDuration('focus'), interval: null };
         renderAll(); restoreTimer(); save();
@@ -1502,7 +1895,7 @@
       if (timer.interval) clearInterval(timer.interval);
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(LEGACY_KEY);
-      state = { settings: { ...DEFAULT_SETTINGS }, days: {}, activeId: 'a1', timer: null };
+      state = { settings: { ...DEFAULT_SETTINGS }, days: {}, activeId: 'day-plan', timer: null };
       day = getDay();
       timer = { mode: 'focus', duration: 1500, remaining: 1500, running: false, endAt: null, segmentStart: 1500, interval: null };
       renderAll(); save(); notify('Tüm ROTA verileri silindi.');
@@ -1540,24 +1933,53 @@
       snowWidth = window.innerWidth; snowHeight = window.innerHeight;
       canvas.width = Math.round(snowWidth * ratio); canvas.height = Math.round(snowHeight * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const count = Math.min(82, Math.max(24, Math.round(snowWidth / 19)));
-      flakes = Array.from({ length: count }, () => ({ x: Math.random() * snowWidth, y: Math.random() * snowHeight, radius: .55 + Math.random() * 1.55, speed: .22 + Math.random() * .58, drift: -.15 + Math.random() * .3, alpha: .12 + Math.random() * .27, phase: Math.random() * Math.PI * 2 }));
+      const count = Math.min(270, Math.max(150, Math.round(snowWidth / 7)));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * snowWidth,
+        y: Math.random() * snowHeight,
+        radius: .55 + Math.pow(Math.random(), 1.65) * 2.6,
+        speed: .38 + Math.random() * 1.12,
+        drift: -.34 + Math.random() * .68,
+        alpha: .24 + Math.random() * .58,
+        phase: Math.random() * Math.PI * 2,
+        depth: Math.random()
+      }));
       drawSnow();
     }
 
     function drawSnow() {
       if (!state.settings.snow) { context.clearRect(0, 0, snowWidth, snowHeight); return; }
       context.clearRect(0, 0, snowWidth, snowHeight);
-      const time = Date.now() * .00022;
+      const time = Date.now() * .00028;
       for (const flake of flakes) {
-        const x = flake.x + Math.sin(time + flake.phase) * 7;
-        context.beginPath(); context.arc(x, flake.y, flake.radius, 0, Math.PI * 2);
-        context.fillStyle = `rgba(209, 232, 255, ${flake.alpha})`; context.fill();
+        const x = flake.x + Math.sin(time + flake.phase) * (5 + flake.radius * 3);
+        context.beginPath();
+        context.arc(x, flake.y, flake.radius, 0, Math.PI * 2);
+        context.fillStyle = `rgba(225, 242, 255, ${flake.alpha})`;
+        if (flake.radius > 2.15) {
+          context.shadowBlur = 7;
+          context.shadowColor = 'rgba(178, 222, 255, .65)';
+        } else {
+          context.shadowBlur = 0;
+        }
+        context.fill();
+        context.shadowBlur = 0;
+        if (flake.radius > 2.45) {
+          context.beginPath();
+          context.moveTo(x - flake.radius * 1.7, flake.y);
+          context.lineTo(x + flake.radius * 1.7, flake.y);
+          context.moveTo(x, flake.y - flake.radius * 1.7);
+          context.lineTo(x, flake.y + flake.radius * 1.7);
+          context.strokeStyle = `rgba(218, 239, 255, ${flake.alpha * .5})`;
+          context.lineWidth = .65;
+          context.stroke();
+        }
         if (!reduceMotion) {
-          flake.y += flake.speed; flake.x += flake.drift;
-          if (flake.y > snowHeight + 5) { flake.y = -5; flake.x = Math.random() * snowWidth; }
-          if (flake.x > snowWidth + 5) flake.x = -5;
-          if (flake.x < -5) flake.x = snowWidth + 5;
+          flake.y += flake.speed;
+          flake.x += flake.drift;
+          if (flake.y > snowHeight + 8) { flake.y = -8; flake.x = Math.random() * snowWidth; }
+          if (flake.x > snowWidth + 8) flake.x = -8;
+          if (flake.x < -8) flake.x = snowWidth + 8;
         }
       }
     }
@@ -1578,6 +2000,8 @@
       $('#break-duration').textContent = state.settings.short;
       drawTimer();
     }
+
+    setInterval(renderClock, 1000);
 
     let currentDate = dateKey();
     setInterval(() => {
